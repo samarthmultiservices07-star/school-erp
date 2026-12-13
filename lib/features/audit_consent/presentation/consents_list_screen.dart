@@ -8,6 +8,7 @@ import 'package:school_erp/core/theme/app_theme.dart';
 import 'package:school_erp/core/theme/tokens.dart';
 import 'package:school_erp/features/audit_consent/domain/consent.dart';
 import 'package:school_erp/features/audit_consent/presentation/consents_providers.dart';
+import 'package:school_erp/core/router_context.dart';
 
 /// Dumb consents list view (Module 3). Read-only table with date + user filters.
 class ConsentsListScreen extends ConsumerWidget {
@@ -16,7 +17,7 @@ class ConsentsListScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final institutionId = int.tryParse(
-      context.queryParameters['inst'] ?? '0',
+      context.queryParameters['inst'] ?? "0",
     ) ??
         0;
 

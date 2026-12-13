@@ -5,6 +5,7 @@ import 'package:school_erp/core/theme/app_theme.dart';
 import 'package:school_erp/core/theme/tokens.dart';
 import 'package:school_erp/features/students/domain/student.dart';
 import 'package:school_erp/features/students/presentation/students_providers.dart';
+import 'package:school_erp/core/router_context.dart';
 
 /// Dumb students list view (Module 5). Watches one Notifier and routes
 /// intents via ref.read. Identity carried in path param (/students?inst=1).
@@ -14,7 +15,7 @@ class StudentsListScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final institutionId = int.tryParse(
-      context.queryParameters['inst'] ?? '0',
+      context.queryParameters['inst'] ?? "0",
     ) ??
         0;
 

@@ -7,6 +7,7 @@ import 'package:school_erp/core/theme/app_theme.dart';
 import 'package:school_erp/core/theme/tokens.dart';
 import 'package:school_erp/features/exams/domain/exam.dart';
 import 'package:school_erp/features/exams/presentation/exams_providers.dart';
+import 'package:school_erp/core/router_context.dart';
 
 /// Dumb exams list view (Module 11).
 /// Tabs: Exam, Question Paper, Marks Entry, Results.
@@ -16,7 +17,7 @@ class ExamsListScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final institutionId = int.tryParse(
-      context.queryParameters['inst'] ?? '0',
+      context.queryParameters['inst'] ?? "0",
     ) ??
         0;
 

@@ -8,6 +8,7 @@ import 'package:school_erp/core/theme/app_theme.dart';
 import 'package:school_erp/core/theme/tokens.dart';
 import 'package:school_erp/features/homework/domain/assignment.dart';
 import 'package:school_erp/features/homework/presentation/assignments_providers.dart';
+import 'package:school_erp/core/router_context.dart';
 
 /// Dumb homework list view (Module 10).
 /// Tabs: Homework, Material, Submissions. Card list: each with class, last
@@ -18,7 +19,7 @@ class HomeworkScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final institutionId = int.tryParse(
-      context.queryParameters['inst'] ?? '0',
+      context.queryParameters['inst'] ?? "0",
     ) ??
         0;
 

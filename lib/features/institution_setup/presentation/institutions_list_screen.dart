@@ -5,6 +5,7 @@ import 'package:school_erp/core/theme/app_theme.dart';
 import 'package:school_erp/core/theme/tokens.dart';
 import 'package:school_erp/features/institution_setup/domain/institution.dart';
 import 'package:school_erp/features/institution_setup/presentation/institutions_providers.dart';
+import 'package:school_erp/core/router_context.dart';
 
 /// Dumb institutions list view (Module 1).
 class InstitutionsListScreen extends ConsumerWidget {
@@ -13,7 +14,7 @@ class InstitutionsListScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final institutionId = int.tryParse(
-      context.queryParameters['inst'] ?? '0',
+      context.queryParameters['inst'] ?? "0",
     ) ??
         0;
 

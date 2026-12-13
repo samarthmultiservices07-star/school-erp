@@ -7,6 +7,7 @@ import 'package:school_erp/core/theme/app_theme.dart';
 import 'package:school_erp/core/theme/tokens.dart';
 import 'package:school_erp/features/timetable/domain/timetable.dart';
 import 'package:school_erp/features/timetable/presentation/timetable_providers.dart';
+import 'package:school_erp/core/router_context.dart';
 
 /// Dumb timetable grid view (Module 9).
 /// Weekly grid (day × period). Select cell with arrow keys, Enter to assign
@@ -33,11 +34,11 @@ class _TimetableScreenState extends ConsumerState<TimetableScreen> {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final institutionId = int.tryParse(
-      context.queryParameters['inst'] ?? '0',
+      context.queryParameters['inst'] ?? "0",
     ) ??
         0;
     final divisionId = int.tryParse(
-      context.queryParameters['div'] ?? '0',
+      context.queryParameters['div'] ?? "0",
     ) ??
         0;
 

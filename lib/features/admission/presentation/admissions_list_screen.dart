@@ -7,6 +7,7 @@ import 'package:school_erp/core/theme/app_theme.dart';
 import 'package:school_erp/core/theme/tokens.dart';
 import 'package:school_erp/features/admission/domain/admission.dart';
 import 'package:school_erp/features/admission/presentation/admissions_providers.dart';
+import 'package:school_erp/core/router_context.dart';
 
 /// Dumb admissions list view (Module 4).
 /// Top cards: New, Pending, Approved, Vacant Seats. Below: Admission list.
@@ -16,7 +17,7 @@ class AdmissionsListScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final institutionId = int.tryParse(
-      context.queryParameters['inst'] ?? '0',
+      context.queryParameters['inst'] ?? "0",
     ) ??
         0;
 

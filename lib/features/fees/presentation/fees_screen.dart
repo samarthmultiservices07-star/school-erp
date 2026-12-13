@@ -8,6 +8,7 @@ import 'package:school_erp/core/theme/app_theme.dart';
 import 'package:school_erp/core/theme/tokens.dart';
 import 'package:school_erp/features/fees/domain/fee.dart';
 import 'package:school_erp/features/fees/presentation/fees_providers.dart';
+import 'package:school_erp/core/router_context.dart';
 
 /// Dumb fees view (Module 15).
 /// Tabs: Fee Structure, Collection, Dues, Receipts.
@@ -18,7 +19,7 @@ class FeesScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final institutionId = int.tryParse(
-      context.queryParameters['inst'] ?? '0',
+      context.queryParameters['inst'] ?? "0",
     ) ??
         0;
 

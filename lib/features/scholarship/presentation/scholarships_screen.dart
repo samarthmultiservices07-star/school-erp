@@ -8,6 +8,7 @@ import 'package:school_erp/core/theme/app_theme.dart';
 import 'package:school_erp/core/theme/tokens.dart';
 import 'package:school_erp/features/scholarship/domain/scholarship.dart';
 import 'package:school_erp/features/scholarship/presentation/scholarships_providers.dart';
+import 'package:school_erp/core/router_context.dart';
 
 /// Dumb scholarships view (Module 16).
 /// Tabs: Scheme, Applications, Distribution. List filterable by status.
@@ -17,7 +18,7 @@ class ScholarshipsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final institutionId = int.tryParse(
-      context.queryParameters['inst'] ?? '0',
+      context.queryParameters['inst'] ?? "0",
     ) ??
         0;
 
@@ -63,7 +64,7 @@ class ScholarshipsScreen extends ConsumerWidget {
                           leading: const Icon(Icons.local_atm),
                           title: Text(s.schemeName),
                           subtitle: Text(
-                            'Approved amount ₹${s.amount?.toStringAsFixed(2) ?? '0'}',
+                            'Approved amount ₹${s.amount?.toStringAsFixed(2) ?? "0"}',
                           ),
                           trailing: const Icon(Icons.chevron_right),
                           onTap: () => context.push('/scholarships/${s.id}'),

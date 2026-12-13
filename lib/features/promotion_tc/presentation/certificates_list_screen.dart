@@ -8,6 +8,7 @@ import 'package:school_erp/core/theme/app_theme.dart';
 import 'package:school_erp/core/theme/tokens.dart';
 import 'package:school_erp/features/promotion_tc/domain/certificate.dart';
 import 'package:school_erp/features/promotion_tc/presentation/certificates_providers.dart';
+import 'package:school_erp/core/router_context.dart';
 
 /// Dumb certificates list view (Module 7).
 /// Tabs: Promotion (bulk select), TC, Bonafide, ID Card. Preview before print.
@@ -17,7 +18,7 @@ class CertificatesListScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final institutionId = int.tryParse(
-      context.queryParameters['inst'] ?? '0',
+      context.queryParameters['inst'] ?? "0",
     ) ??
         0;
 

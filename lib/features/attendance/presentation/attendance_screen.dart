@@ -9,6 +9,7 @@ import 'package:school_erp/core/theme/tokens.dart';
 import 'package:school_erp/features/attendance/domain/attendance.dart';
 import 'package:school_erp/features/attendance/presentation/attendance_providers.dart';
 import 'package:school_erp/features/students/presentation/students_providers.dart';
+import 'package:school_erp/core/router_context.dart';
 
 /// Dumb attendance grid view (Module 6).
 /// Top: Date, Class, Division. Below: student checkbox grid.
@@ -28,11 +29,11 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final institutionId = int.tryParse(
-      context.queryParameters['inst'] ?? '0',
+      context.queryParameters['inst'] ?? "0",
     ) ??
         0;
     final divisionId = int.tryParse(
-      context.queryParameters['div'] ?? '0',
+      context.queryParameters['div'] ?? "0",
     ) ??
         0;
 

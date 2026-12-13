@@ -7,6 +7,7 @@ import 'package:school_erp/core/theme/app_theme.dart';
 import 'package:school_erp/core/theme/tokens.dart';
 import 'package:school_erp/features/subjects_syllabus/domain/subject.dart';
 import 'package:school_erp/features/subjects_syllabus/presentation/subjects_providers.dart';
+import 'package:school_erp/core/router_context.dart';
 
 /// Dumb subjects list view (Module 8).
 /// Tabs: Subject, Syllabus, Lesson Plan. On class selection, subject list on
@@ -24,7 +25,7 @@ class _SubjectsListScreenState extends ConsumerState<SubjectsListScreen> {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final institutionId = int.tryParse(
-      context.queryParameters['inst'] ?? '0',
+      context.queryParameters['inst'] ?? "0",
     ) ??
         0;
 

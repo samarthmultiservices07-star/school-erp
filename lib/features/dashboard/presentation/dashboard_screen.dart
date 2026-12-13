@@ -7,13 +7,14 @@ import 'package:school_erp/core/theme/app_theme.dart';
 import 'package:school_erp/core/theme/tokens.dart';
 import 'package:school_erp/features/dashboard/domain/dashboard.dart';
 import 'package:school_erp/features/dashboard/presentation/dashboard_providers.dart';
+import 'package:school_erp/core/router_context.dart';
 
 class DashboardScreen extends ConsumerWidget {
   const DashboardScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final inst = int.tryParse(context.queryParameters['inst'] ?? '0') ?? 0;
+    final inst = int.tryParse(context.queryParameters['inst'] ?? "0") ?? 0;
 
     final reports = ref.watch(
       dashboardNotifierProvider(inst).select((s) => s.value),
