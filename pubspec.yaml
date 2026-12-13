@@ -1,0 +1,53 @@
+name: school_erp
+description: School & College Management System (Flutter)
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management & DI
+  flutter_riverpod: ^2.4.9
+
+  # Routing
+  go_router: ^14.2.0
+
+  # Local database (Drift/SQLite) — native + web
+  drift: ^2.22.0
+  drift_flutter: ^0.2.4
+
+  # HTTP client
+  dio: ^5.4.3
+
+  # Localization
+  intl: ^0.20.3
+  flutter_localizations:
+    sdk: flutter
+
+  # Utility
+  equatable: ^2.0.5
+  uuid: ^4.4.0
+  clock: ^1.1.1
+  collection: ^1.18.0
+
+  # Image / file
+  image_picker: ^1.1.1
+  file_picker: ^6.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+  very_good_analysis: ^5.1.0
+  drift_dev: ^2.22.0
+  build_runner: ^2.4.9
+
+flutter:
+  uses-material-design: true
+  generate: true
+

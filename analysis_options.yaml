@@ -1,0 +1,22 @@
+include: package:very_good_analysis/analysis_options.yaml
+
+linter:
+  rules:
+    # Promote key bug classes to errors
+    unawaited_futures: error
+    discard_futures: error
+    empty_catches: error
+    use_build_context_synchronously: error
+    cancel_subscriptions: error
+    close_sinks: error
+    avoid_dynamic_calls: error
+    exhaustive_cases: error
+    avoid_print: error
+
+analyzer:
+  exclude:
+    - lib/**/*.g.dart
+    - lib/**/*.freezed.dart
+    - lib/**/*.drift.dart
+    - build/**
+    - web/**
