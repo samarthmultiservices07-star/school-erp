@@ -3,6 +3,7 @@ import 'package:school_erp/core/error/result.dart';
 import 'package:school_erp/data/database/app_database.dart';
 import 'package:school_erp/features/transport/data/transport_repository.dart';
 import 'package:school_erp/features/transport/domain/transport.dart';
+import 'package:school_erp/core/providers/app_providers.dart';
 
 final transportRepositoryProvider = Provider<TransportRepository>((ref) { final db = ref.watch(appDatabaseProvider); return TransportRepositoryImpl(db); });
 

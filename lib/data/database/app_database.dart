@@ -21,6 +21,7 @@ class BaseTable extends Table {
 // ===========================================================================
 // Module 1 — Institution Setup
 // ===========================================================================
+@DataClassName('InstitutionsData', companion: 'InstitutionsCompanion')
 class Institutions extends BaseTable {
   TextColumn get name => text().withLength(min: 1, max: 200)();
   TextColumn get type =>
@@ -31,44 +32,34 @@ class Institutions extends BaseTable {
   TextColumn get phone => text().nullable()();
   TextColumn get yearName => text().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 
-  @override
-  List<String> get sqlCreateStatements => [
-        super.sqlCreateStatements.first,
-        'CREATE UNIQUE INDEX IF NOT EXISTS \${tableName}_reg_code_uniq '
-        'ON $tableName(reg_code, institution_id) WHERE institution_id IS NOT NULL',
-      ];
 }
 
+@DataClassName('AcademicYearsData', companion: 'AcademicYearsCompanion')
 class AcademicYears extends BaseTable {
   TextColumn get name => text().withLength(min: 1, max: 50)();
   TextColumn get yearName => text().withLength(min: 1, max: 20)();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('ClassesData', companion: 'ClassesCompanion')
 class Classes extends BaseTable {
   TextColumn get name => text().withLength(min: 1, max: 100)();
   IntColumn get academicYearId => integer().references(AcademicYears, #id)();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('DivisionsData', companion: 'DivisionsCompanion')
 class Divisions extends BaseTable {
   TextColumn get name => text().withLength(min: 1, max: 50)();
   IntColumn get classId => integer().references(Classes, #id)();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 2 — Users, Roles, Permissions
 // ===========================================================================
+@DataClassName('UsersData', companion: 'UsersCompanion')
 class Users extends BaseTable {
   TextColumn get fullName => text().withLength(min: 1, max: 200)();
   TextColumn get phone => text().withLength(min: 1, max: 20)();
@@ -77,17 +68,15 @@ class Users extends BaseTable {
   IntColumn get roleId => integer().references(Roles, #id)();
   IntColumn get isActive => integer().nullable()(); // 0/1
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('RolesData', companion: 'RolesCompanion')
 class Roles extends BaseTable {
   TextColumn get name => text().withLength(min: 1, max: 100)();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('PermissionsData', companion: 'PermissionsCompanion')
 class Permissions extends BaseTable {
   IntColumn get roleId => integer().references(Roles, #id)();
   TextColumn get module => text().withLength(min: 1, max: 100)();
@@ -96,13 +85,12 @@ class Permissions extends BaseTable {
   BoolColumn get canEdit => boolean().withDefault(const Constant(false))();
   BoolColumn get canDelete => boolean().withDefault(const Constant(false))();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 3 — Audit, Backup, Consent
 // ===========================================================================
+@DataClassName('ConsentsData', companion: 'ConsentsCompanion')
 class Consents extends BaseTable {
   IntColumn get studentId => integer().references(Students, #id)();
   TextColumn get guardianName => text().withLength(min: 1, max: 200)();
@@ -113,10 +101,9 @@ class Consents extends BaseTable {
   DateTimeColumn get consentDate => dateTime().nullable()();
   TextColumn get proofFile => text().nullable()(); // R2 path
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('AuditLogsData', companion: 'AuditLogsCompanion')
 class AuditLogs extends BaseTable {
   IntColumn get userId => integer().nullable()();
   TextColumn get action => text().withLength(min: 1, max: 100)();
@@ -124,13 +111,12 @@ class AuditLogs extends BaseTable {
   IntColumn get entityId => integer().nullable()();
   DateTimeColumn get createdAt => dateTime().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 4 — Inquiry & Admission
 // ===========================================================================
+@DataClassName('AdmissionsData', companion: 'AdmissionsCompanion')
 class Admissions extends BaseTable {
   TextColumn get applicantName => text().withLength(min: 1, max: 200)();
   DateTimeColumn get dob => dateTime().nullable()();
@@ -145,13 +131,12 @@ class Admissions extends BaseTable {
   TextColumn get status =>
       text().withLength(min: 1)(); // application / verification / temporary / confirmed
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 5 — Student Information
 // ===========================================================================
+@DataClassName('StudentsData', companion: 'StudentsCompanion')
 class Students extends BaseTable {
   TextColumn get grNo => text().withLength(min: 1, max: 100)();
   TextColumn get fullName => text().withLength(min: 1, max: 200)();
@@ -166,38 +151,29 @@ class Students extends BaseTable {
   TextColumn get tcStatus => text().nullable()();
   TextColumn get admissionStatus => text().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 
-  @override
-  List<String> get sqlCreateStatements => [
-        super.sqlCreateStatements.first,
-        'CREATE UNIQUE INDEX IF NOT EXISTS \${tableName}_gr_no_uniq '
-        'ON $tableName(gr_no, institution_id) WHERE institution_id IS NOT NULL',
-      ];
 }
 
+@DataClassName('GuardiansData', companion: 'GuardiansCompanion')
 class Guardians extends BaseTable {
   IntColumn get studentId => integer().references(Students, #id)();
   TextColumn get name => text().withLength(min: 1, max: 200)();
   TextColumn get phone => text().withLength(min: 1, max: 20)();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('StudentDocumentsData', companion: 'StudentDocumentsCompanion')
 class StudentDocuments extends BaseTable {
   IntColumn get studentId => integer().references(Students, #id)();
   TextColumn get fileUrl => text().withLength(min: 1)(); // R2 path
   TextColumn get fileType => text().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 6 — Student Attendance
 // ===========================================================================
+@DataClassName('StudentAttendanceData', companion: 'StudentAttendanceCompanion')
 class StudentAttendance extends BaseTable {
   IntColumn get studentId => integer().references(Students, #id)();
   IntColumn get divisionId => integer().references(Divisions, #id)();
@@ -206,20 +182,13 @@ class StudentAttendance extends BaseTable {
   TextColumn get status => text().withLength(min: 1)(); // P / A / L
   TextColumn get remark => text().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 
-  @override
-  List<String> get sqlCreateStatements => [
-        super.sqlCreateStatements.first,
-        'CREATE UNIQUE INDEX IF NOT EXISTS \${tableName}_student_date_period_uniq '
-        'ON $tableName(student_id, att_date, period_no)',
-      ];
 }
 
 // ===========================================================================
 // Module 7 — Promotion, TC, Certificates
 // ===========================================================================
+@DataClassName('CertificatesData', companion: 'CertificatesCompanion')
 class Certificates extends BaseTable {
   IntColumn get studentId => integer().references(Students, #id)();
   TextColumn get certType =>
@@ -230,23 +199,21 @@ class Certificates extends BaseTable {
   IntColumn get nextClassId =>
       integer().references(Classes, #id).nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('EnrollmentsData', companion: 'EnrollmentsCompanion')
 class Enrollments extends BaseTable {
   IntColumn get studentId => integer().references(Students, #id)();
   IntColumn get divisionId => integer().references(Divisions, #id)();
   IntColumn get academicYearId => integer().references(AcademicYears, #id)();
   TextColumn get status => text().withLength(min: 1)();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 8 — Subjects & Syllabus
 // ===========================================================================
+@DataClassName('SubjectsData', companion: 'SubjectsCompanion')
 class Subjects extends BaseTable {
   TextColumn get name => text().withLength(min: 1, max: 200)();
   TextColumn get code => text().withLength(min: 1, max: 100)();
@@ -256,30 +223,22 @@ class Subjects extends BaseTable {
   IntColumn get teacherId =>
       integer().references(Users, #id).nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 
-  @override
-  List<String> get sqlCreateStatements => [
-        super.sqlCreateStatements.first,
-        'CREATE UNIQUE INDEX IF NOT EXISTS \${tableName}_code_uniq '
-        'ON $tableName(code, institution_id) WHERE institution_id IS NOT NULL',
-      ];
 }
 
+@DataClassName('SyllabusUnitsData', companion: 'SyllabusUnitsCompanion')
 class SyllabusUnits extends BaseTable {
   IntColumn get subjectId => integer().references(Subjects, #id)();
   TextColumn get unitTitle => text().withLength(min: 1, max: 200)();
   IntColumn get orderNo => integer().nullable()();
   IntColumn get periods => integer().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 9 — Timetable
 // ===========================================================================
+@DataClassName('TimetableSlotsData', companion: 'TimetableSlotsCompanion')
 class TimetableSlots extends BaseTable {
   IntColumn get divisionId => integer().references(Divisions, #id)();
   TextColumn get weekday => text().withLength(min: 1, max: 20)();
@@ -290,13 +249,12 @@ class TimetableSlots extends BaseTable {
   IntColumn get teacherId => integer().references(Users, #id)();
   TextColumn get room => text().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 10 — Homework & Study Material
 // ===========================================================================
+@DataClassName('AssignmentsData', companion: 'AssignmentsCompanion')
 class Assignments extends BaseTable {
   TextColumn get title => text().withLength(min: 1, max: 200)();
   IntColumn get subjectId => integer().references(Subjects, #id)();
@@ -304,10 +262,9 @@ class Assignments extends BaseTable {
   TextColumn get fileUrl => text().nullable()(); // max 10 MB
   DateTimeColumn get dueDate => dateTime().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('AssignmentDivisionsData', companion: 'AssignmentDivisionsCompanion')
 class AssignmentDivisions extends BaseTable {
   IntColumn get assignmentId => integer().references(Assignments, #id)();
   IntColumn get divisionId => integer().references(Divisions, #id)();
@@ -316,85 +273,78 @@ class AssignmentDivisions extends BaseTable {
   Set<Column> get primaryKey => {assignmentId, divisionId};
 }
 
+@DataClassName('SubmissionsData', companion: 'SubmissionsCompanion')
 class Submissions extends BaseTable {
   IntColumn get assignmentId => integer().references(Assignments, #id)();
   IntColumn get studentId => integer().references(Students, #id)();
   TextColumn get fileUrl => text().nullable()();
   DateTimeColumn get submittedAt => dateTime().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 11 — Exams & Results
 // ===========================================================================
+@DataClassName('ExamsData', companion: 'ExamsCompanion')
 class Exams extends BaseTable {
   TextColumn get name => text().withLength(min: 1, max: 200)();
   IntColumn get classId => integer().references(Classes, #id)();
   DateTimeColumn get examDate => dateTime().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('ExamSubjectsData', companion: 'ExamSubjectsCompanion')
 class ExamSubjects extends BaseTable {
   IntColumn get examId => integer().references(Exams, #id)();
   IntColumn get subjectId => integer().references(Subjects, #id)();
   IntColumn get maxMarks => integer().nullable()();
   IntColumn get passMarks => integer().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('MarksData', companion: 'MarksCompanion')
 class Marks extends BaseTable {
   IntColumn get examSubjectId => integer().references(ExamSubjects, #id)();
   IntColumn get studentId => integer().references(Students, #id)();
   IntColumn get marksObtained => integer().nullable()();
   BoolColumn get isAbsent => boolean().withDefault(const Constant(false))();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 12-14 — College (Courses/Semesters/Credits, Internal/ATKT, Placement)
 // ===========================================================================
+@DataClassName('CoursesData', companion: 'CoursesCompanion')
 class Courses extends BaseTable {
   IntColumn get departmentId => integer().nullable()();
   TextColumn get name => text().withLength(min: 1, max: 200)();
   IntColumn get semesterCount => integer().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('SemestersData', companion: 'SemestersCompanion')
 class Semesters extends BaseTable {
   IntColumn get courseId => integer().references(Courses, #id)();
   IntColumn get semesterNo => integer().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('CourseSubjectsData', companion: 'CourseSubjectsCompanion')
 class CourseSubjects extends BaseTable {
   IntColumn get semesterId => integer().references(Semesters, #id)();
   IntColumn get subjectId => integer().references(Subjects, #id)();
   IntColumn get credits => integer().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('ElectiveChoicesData', companion: 'ElectiveChoicesCompanion')
 class ElectiveChoices extends BaseTable {
   IntColumn get studentId => integer().references(Students, #id)();
   IntColumn get courseSubjectId => integer().references(CourseSubjects, #id)();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('AssessmentsData', companion: 'AssessmentsCompanion')
 class Assessments extends BaseTable {
   IntColumn get studentId => integer().references(Students, #id)();
   IntColumn get courseSubjectId => integer().references(CourseSubjects, #id)();
@@ -403,19 +353,17 @@ class Assessments extends BaseTable {
   IntColumn get attemptNo => integer().nullable()();
   TextColumn get result => text().nullable()(); // pass / fail / atkt
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('BacklogsData', companion: 'BacklogsCompanion')
 class Backlogs extends BaseTable {
   IntColumn get studentId => integer().references(Students, #id)();
   IntColumn get courseSubjectId => integer().references(CourseSubjects, #id)();
   DateTimeColumn get createdAt => dateTime().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('PlacementDrivesData', companion: 'PlacementDrivesCompanion')
 class PlacementDrives extends BaseTable {
   TextColumn get companyName => text().withLength(min: 1, max: 200)();
   TextColumn get jobRole => text().nullable()();
@@ -423,40 +371,36 @@ class PlacementDrives extends BaseTable {
   DateTimeColumn get driveDate => dateTime().nullable()();
   RealColumn get packageLpa => real().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('PlacementApplicationsData', companion: 'PlacementApplicationsCompanion')
 class PlacementApplications extends BaseTable {
   IntColumn get studentId => integer().references(Students, #id)();
   IntColumn get driveId => integer().references(PlacementDrives, #id)();
   TextColumn get status => text().nullable()(); // applied / interview / selected
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('AlumniData', companion: 'AlumniCompanion')
 class Alumni extends BaseTable {
   IntColumn get studentId => integer().references(Students, #id)();
   TextColumn get companyName => text().nullable()();
   TextColumn get jobRole => text().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 15 — Fees
 // ===========================================================================
+@DataClassName('FeeStructuresData', companion: 'FeeStructuresCompanion')
 class FeeStructures extends BaseTable {
   TextColumn get feeHead => text().withLength(min: 1, max: 100)();
   IntColumn get classId => integer().references(Classes, #id)();
   RealColumn get amount => real().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('FeeDuesData', companion: 'FeeDuesCompanion')
 class FeeDues extends BaseTable {
   IntColumn get studentId => integer().references(Students, #id)();
   IntColumn get feeStructureId => integer().references(FeeStructures, #id)();
@@ -465,10 +409,9 @@ class FeeDues extends BaseTable {
   RealColumn get amount => real().nullable()();
   RealColumn get amountPaid => real().withDefault(const Constant(0.0))();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('FeeReceiptsData', companion: 'FeeReceiptsCompanion')
 class FeeReceipts extends BaseTable {
   IntColumn get studentId => integer().references(Students, #id)();
   IntColumn get feeDueId => integer().references(FeeDues, #id)();
@@ -478,21 +421,19 @@ class FeeReceipts extends BaseTable {
       text().withLength(min: 1)(); // cash / upi / bank / cheque
   TextColumn get refNo => text().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 16 — Scholarship
 // ===========================================================================
+@DataClassName('ScholarshipsData', companion: 'ScholarshipsCompanion')
 class Scholarships extends BaseTable {
   TextColumn get schemeName => text().withLength(min: 1, max: 200)();
   RealColumn get amount => real().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('ScholarshipApplicationsData', companion: 'ScholarshipApplicationsCompanion')
 class ScholarshipApplications extends BaseTable {
   IntColumn get studentId => integer().references(Students, #id)();
   IntColumn get scholarshipId => integer().references(Scholarships, #id)();
@@ -500,43 +441,39 @@ class ScholarshipApplications extends BaseTable {
   RealColumn get amount => real().nullable()();
   TextColumn get status => text().withLength(min: 1)();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 17 — Accounting & Expense
 // ===========================================================================
+@DataClassName('LedgersData', companion: 'LedgersCompanion')
 class Ledgers extends BaseTable {
   TextColumn get name => text().withLength(min: 1, max: 200)();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('VouchersData', companion: 'VouchersCompanion')
 class Vouchers extends BaseTable {
   TextColumn get voucherType =>
       text().withLength(min: 1)(); // receipt / payment / journal / contra
   DateTimeColumn get voucherDate => dateTime().nullable()();
   TextColumn get narration => text().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('VoucherLinesData', companion: 'VoucherLinesCompanion')
 class VoucherLines extends BaseTable {
   IntColumn get voucherId => integer().references(Vouchers, #id)();
   IntColumn get ledgerId => integer().references(Ledgers, #id)();
   RealColumn get debit => real().withDefault(const Constant(0.0))();
   RealColumn get credit => real().withDefault(const Constant(0.0))();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 18 — Staff, Leave, Payroll
 // ===========================================================================
+@DataClassName('StaffData', companion: 'StaffCompanion')
 class Staff extends BaseTable {
   TextColumn get fullName => text().withLength(min: 1, max: 200)();
   TextColumn get designation => text().nullable()();
@@ -545,58 +482,47 @@ class Staff extends BaseTable {
   RealColumn get basicPay => real().nullable()();
   TextColumn get bankEnc => text().nullable()(); // encrypted
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('StaffAttendanceData', companion: 'StaffAttendanceCompanion')
 class StaffAttendance extends BaseTable {
   IntColumn get staffId => integer().references(Staff, #id)();
   DateTimeColumn get attDate => dateTime().nullable()();
   TextColumn get status => text().nullable()(); // P / A / L
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('LeavesData', companion: 'LeavesCompanion')
 class Leaves extends BaseTable {
   IntColumn get staffId => integer().references(Staff, #id)();
   TextColumn get leaveType => text().nullable()();
   DateTimeColumn get fromDate => dateTime().nullable()();
   DateTimeColumn get toDate => dateTime().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('PayrollData', companion: 'PayrollCompanion')
 class Payroll extends BaseTable {
   IntColumn get staffId => integer().references(Staff, #id)();
   IntColumn get month => integer().nullable()();
   IntColumn get year => integer().nullable()();
   RealColumn get netPay => real().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 19 — Library
 // ===========================================================================
+@DataClassName('BooksData', companion: 'BooksCompanion')
 class Books extends BaseTable {
   TextColumn get accessionNo => text().withLength(min: 1, max: 100)();
   TextColumn get title => text().withLength(min: 1, max: 500)();
   TextColumn get author => text().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 
-  @override
-  List<String> get sqlCreateStatements => [
-        super.sqlCreateStatements.first,
-        'CREATE UNIQUE INDEX IF NOT EXISTS \${tableName}_accession_no_uniq '
-        'ON $tableName(accession_no, institution_id) WHERE institution_id IS NOT NULL',
-      ];
 }
 
+@DataClassName('BookIssuesData', companion: 'BookIssuesCompanion')
 class BookIssues extends BaseTable {
   IntColumn get bookId => integer().references(Books, #id)();
   IntColumn get memberId => integer().nullable()(); // student or staff
@@ -606,13 +532,12 @@ class BookIssues extends BaseTable {
   DateTimeColumn get dueDate => dateTime().nullable()();
   RealColumn get fine => real().withDefault(const Constant(0.0))();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 20 — Transport
 // ===========================================================================
+@DataClassName('VehiclesData', companion: 'VehiclesCompanion')
 class Vehicles extends BaseTable {
   TextColumn get vehicleNo => text().withLength(min: 1, max: 100)();
   IntColumn get capacity => integer().nullable()();
@@ -620,92 +545,72 @@ class Vehicles extends BaseTable {
   TextColumn get driverPhone => text().nullable()();
   DateTimeColumn get expiryDate => dateTime().nullable()(); // insurance/fitness
 
-  @override
-  Set<Column> get primaryKey => {id};
 
-  @override
-  List<String> get sqlCreateStatements => [
-        super.sqlCreateStatements.first,
-        'CREATE UNIQUE INDEX IF NOT EXISTS \${tableName}_vehicle_no_uniq '
-        'ON $tableName(vehicle_no, institution_id) WHERE institution_id IS NOT NULL',
-      ];
 }
 
+@DataClassName('RoutesData', companion: 'RoutesCompanion')
 class Routes extends BaseTable {
   TextColumn get name => text().withLength(min: 1, max: 200)();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('StopsData', companion: 'StopsCompanion')
 class Stops extends BaseTable {
   IntColumn get routeId => integer().references(Routes, #id)();
   TextColumn get name => text().withLength(min: 1, max: 200)();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('TransportAllocationsData', companion: 'TransportAllocationsCompanion')
 class TransportAllocations extends BaseTable {
   IntColumn get studentId => integer().references(Students, #id)();
   IntColumn get routeId => integer().references(Routes, #id)();
   IntColumn get stopId => integer().references(Stops, #id)();
   IntColumn get vehicleId => integer().references(Vehicles, #id)();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 21 — Hostel
 // ===========================================================================
+@DataClassName('RoomsData', companion: 'RoomsCompanion')
 class Rooms extends BaseTable {
   TextColumn get block => text().withLength(min: 1, max: 100)();
   TextColumn get roomNo => text().withLength(min: 1, max: 100)();
   IntColumn get beds => integer().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 
-  @override
-  List<String> get sqlCreateStatements => [
-        super.sqlCreateStatements.first,
-        'CREATE UNIQUE INDEX IF NOT EXISTS \${tableName}_block_room_uniq '
-        'ON $tableName(block, room_no, institution_id) WHERE institution_id IS NOT NULL',
-      ];
 }
 
+@DataClassName('HostelAllocationsData', companion: 'HostelAllocationsCompanion')
 class HostelAllocations extends BaseTable {
   IntColumn get studentId => integer().references(Students, #id)();
   IntColumn get roomId => integer().references(Rooms, #id)();
   DateTimeColumn get fromDate => dateTime().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('GatePassesData', companion: 'GatePassesCompanion')
 class GatePasses extends BaseTable {
   IntColumn get studentId => integer().references(Students, #id)();
   DateTimeColumn get outTime => dateTime().nullable()();
   DateTimeColumn get inTime => dateTime().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 22 — Store & Inventory
 // ===========================================================================
+@DataClassName('ItemsData', companion: 'ItemsCompanion')
 class Items extends BaseTable {
   TextColumn get name => text().withLength(min: 1, max: 200)();
   IntColumn get quantity => integer().nullable()();
   RealColumn get rate => real().nullable()();
   IntColumn get reorderLevel => integer().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('StockMovementsData', companion: 'StockMovementsCompanion')
 class StockMovements extends BaseTable {
   IntColumn get itemId => integer().references(Items, #id)();
   TextColumn get movementType =>
@@ -713,42 +618,38 @@ class StockMovements extends BaseTable {
   IntColumn get quantity => integer().nullable()();
   TextColumn get party => text().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('AssetsData', companion: 'AssetsCompanion')
 class Assets extends BaseTable {
   TextColumn get name => text().withLength(min: 1, max: 200)();
   IntColumn get quantity => integer().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 23 — Notices & Messages
 // ===========================================================================
+@DataClassName('NoticesData', companion: 'NoticesCompanion')
 class Notices extends BaseTable {
   TextColumn get title => text().withLength(min: 1, max: 200)();
   TextColumn get body => text().withLength(min: 1)();
   DateTimeColumn get sendAt => dateTime().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
+@DataClassName('MessageLogsData', companion: 'MessageLogsCompanion')
 class MessageLogs extends BaseTable {
   IntColumn get noticeId => integer().references(Notices, #id)();
   TextColumn get channel => text().nullable()(); // app / sms / whatsapp
   TextColumn get status => text().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 24 — Portal
 // ===========================================================================
+@DataClassName('PortalRequestsData', companion: 'PortalRequestsCompanion')
 class PortalRequests extends BaseTable {
   IntColumn get studentId => integer().references(Students, #id)();
   TextColumn get requestType =>
@@ -758,21 +659,18 @@ class PortalRequests extends BaseTable {
   TextColumn get details => text().nullable()();
   TextColumn get attachment => text().nullable()();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
 // Module 25 — Dashboard & Reports
 // ===========================================================================
+@DataClassName('SavedReportsData', companion: 'SavedReportsCompanion')
 class SavedReports extends BaseTable {
   TextColumn get reportType => text().withLength(min: 1, max: 100)();
   DateTimeColumn get fromDate => dateTime().nullable()();
   DateTimeColumn get toDate => dateTime().nullable()();
   TextColumn get format => text().withLength(min: 1, max: 20)();
 
-  @override
-  Set<Column> get primaryKey => {id};
 }
 
 // ===========================================================================
@@ -850,17 +748,6 @@ class AppDatabase extends _$AppDatabase {
   @override
   int get schemaVersion => 1;
 
-  /// Foreign keys everywhere. WAL is native-only (web sqlite has no WAL file).
-  @override
-  Future<void> beforeOpen() async {
-    await customStatement('PRAGMA foreign_keys = ON');
-    if (!kIsWeb) {
-      await customStatement('PRAGMA journal_mode = WAL');
-      await customStatement('PRAGMA synchronous = NORMAL');
-    }
-  }
-
-  QueryExecutor get readWrite => this;
 }
 
 QueryExecutor _openConnection() {

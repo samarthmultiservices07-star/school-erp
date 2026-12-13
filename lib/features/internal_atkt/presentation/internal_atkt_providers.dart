@@ -3,6 +3,7 @@ import 'package:school_erp/core/error/result.dart';
 import 'package:school_erp/data/database/app_database.dart';
 import 'package:school_erp/features/internal_atkt/data/internal_atkt_repository.dart';
 import 'package:school_erp/features/internal_atkt/domain/assessment.dart';
+import 'package:school_erp/core/providers/app_providers.dart';
 
 final internalAtktRepositoryProvider = Provider<InternalAtktRepository>((ref) { final db = ref.watch(appDatabaseProvider); return InternalAtktRepositoryImpl(db); });
 

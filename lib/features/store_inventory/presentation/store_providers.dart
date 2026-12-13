@@ -3,6 +3,7 @@ import 'package:school_erp/core/error/result.dart';
 import 'package:school_erp/data/database/app_database.dart';
 import 'package:school_erp/features/store_inventory/data/store_repository.dart';
 import 'package:school_erp/features/store_inventory/domain/store.dart';
+import 'package:school_erp/core/providers/app_providers.dart';
 
 final storeRepositoryProvider = Provider<StoreRepository>((ref) { final db = ref.watch(appDatabaseProvider); return StoreRepositoryImpl(db); });
 

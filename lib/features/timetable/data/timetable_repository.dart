@@ -37,7 +37,7 @@ class TimetableRepositoryImpl implements TimetableRepository {
         id: row.id,
         divisionId: row.divisionId,
         weekday: row.weekday,
-        periodNo: row.periodNo,
+        periodNo: row.periodNo ?? 0,
         startTime: row.startTime,
         endTime: row.endTime,
         subjectId: row.subjectId,
@@ -123,10 +123,10 @@ class TimetableRepositoryImpl implements TimetableRepository {
     required int institutionId,
     required int divisionId,
   }) {
-    return _db.select(_db.timetableSlots)
+    return (_db.select(_db.timetableSlots)
       ..where((t) => t.institutionId.equals(institutionId))
       ..where((t) => t.divisionId.equals(divisionId))
-      ..watch()
+      ).watch()
       .map((rows) => rows.map(_map).toList());
   }
 }

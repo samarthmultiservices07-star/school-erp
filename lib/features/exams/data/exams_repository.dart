@@ -42,9 +42,9 @@ class ExamsRepositoryImpl implements ExamsRepository {
         id: row.id,
         name: row.name,
         classId: row.classId,
-        examDate: row.examDate,
-        maxMarks: row.maxMarks,
-        passMarks: row.passMarks,
+        examDate: row.examDate ?? DateTime.now(),
+        maxMarks: null,
+        passMarks: null,
         institutionId: row.institutionId ?? 0,
       );
 
@@ -98,8 +98,6 @@ class ExamsRepositoryImpl implements ExamsRepository {
                 name: Value(exam.name),
                 classId: Value(exam.classId),
                 examDate: Value(exam.examDate),
-                maxMarks: Value(exam.maxMarks),
-                passMarks: Value(exam.passMarks),
                 institutionId: Value(exam.institutionId),
                 createdBy: const Value(null),
                 createdAt: Value(DateTime.now()),
@@ -125,8 +123,6 @@ class ExamsRepositoryImpl implements ExamsRepository {
                 name: Value(exam.name),
                 classId: Value(exam.classId),
                 examDate: Value(exam.examDate),
-                maxMarks: Value(exam.maxMarks),
-                passMarks: Value(exam.passMarks),
                 updatedAt: Value(DateTime.now()),
               ),
             );
@@ -184,9 +180,9 @@ class ExamsRepositoryImpl implements ExamsRepository {
   Stream<List<Exam>> watchExams({
     required int institutionId,
   }) {
-    return _db.select(_db.exams)
+    return (_db.select(_db.exams)
       ..where((t) => t.institutionId.equals(institutionId))
-      ..watch()
+      ).watch()
       .map((rows) => rows.map(_map).toList());
   }
 }

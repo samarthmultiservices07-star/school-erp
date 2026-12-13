@@ -184,9 +184,9 @@ class SubjectsRepositoryImpl implements SubjectsRepository {
   Stream<List<Subject>> watchSubjects({
     required int institutionId,
   }) {
-    return _db.select(_db.subjects)
+    return (_db.select(_db.subjects)
       ..where((t) => t.institutionId.equals(institutionId))
-      ..watch()
+      ).watch()
       .map((rows) => rows.map(_map).toList());
   }
 }

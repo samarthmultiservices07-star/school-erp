@@ -4,7 +4,7 @@ part of 'app_database.dart';
 
 // ignore_for_file: type=lint
 class $InstitutionsTable extends Institutions
-    with TableInfo<$InstitutionsTable, Institution> {
+    with TableInfo<$InstitutionsTable, InstitutionsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -111,7 +111,7 @@ class $InstitutionsTable extends Institutions
   String get actualTableName => $name;
   static const String $name = 'institutions';
   @override
-  VerificationContext validateIntegrity(Insertable<Institution> instance,
+  VerificationContext validateIntegrity(Insertable<InstitutionsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -176,9 +176,9 @@ class $InstitutionsTable extends Institutions
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Institution map(Map<String, dynamic> data, {String? tablePrefix}) {
+  InstitutionsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Institution(
+    return InstitutionsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -212,7 +212,8 @@ class $InstitutionsTable extends Institutions
   }
 }
 
-class Institution extends DataClass implements Insertable<Institution> {
+class InstitutionsData extends DataClass
+    implements Insertable<InstitutionsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -225,7 +226,7 @@ class Institution extends DataClass implements Insertable<Institution> {
   final String? address;
   final String? phone;
   final String? yearName;
-  const Institution(
+  const InstitutionsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -303,10 +304,10 @@ class Institution extends DataClass implements Insertable<Institution> {
     );
   }
 
-  factory Institution.fromJson(Map<String, dynamic> json,
+  factory InstitutionsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Institution(
+    return InstitutionsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -340,7 +341,7 @@ class Institution extends DataClass implements Insertable<Institution> {
     };
   }
 
-  Institution copyWith(
+  InstitutionsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -353,7 +354,7 @@ class Institution extends DataClass implements Insertable<Institution> {
           Value<String?> address = const Value.absent(),
           Value<String?> phone = const Value.absent(),
           Value<String?> yearName = const Value.absent()}) =>
-      Institution(
+      InstitutionsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -368,8 +369,8 @@ class Institution extends DataClass implements Insertable<Institution> {
         phone: phone.present ? phone.value : this.phone,
         yearName: yearName.present ? yearName.value : this.yearName,
       );
-  Institution copyWithCompanion(InstitutionsCompanion data) {
-    return Institution(
+  InstitutionsData copyWithCompanion(InstitutionsCompanion data) {
+    return InstitutionsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -389,7 +390,7 @@ class Institution extends DataClass implements Insertable<Institution> {
 
   @override
   String toString() {
-    return (StringBuffer('Institution(')
+    return (StringBuffer('InstitutionsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -412,7 +413,7 @@ class Institution extends DataClass implements Insertable<Institution> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Institution &&
+      (other is InstitutionsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -427,7 +428,7 @@ class Institution extends DataClass implements Insertable<Institution> {
           other.yearName == this.yearName);
 }
 
-class InstitutionsCompanion extends UpdateCompanion<Institution> {
+class InstitutionsCompanion extends UpdateCompanion<InstitutionsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -470,7 +471,7 @@ class InstitutionsCompanion extends UpdateCompanion<Institution> {
   })  : name = Value(name),
         type = Value(type),
         regCode = Value(regCode);
-  static Insertable<Institution> custom({
+  static Insertable<InstitutionsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -592,7 +593,7 @@ class InstitutionsCompanion extends UpdateCompanion<Institution> {
 }
 
 class $AcademicYearsTable extends AcademicYears
-    with TableInfo<$AcademicYearsTable, AcademicYear> {
+    with TableInfo<$AcademicYearsTable, AcademicYearsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -656,7 +657,7 @@ class $AcademicYearsTable extends AcademicYears
   String get actualTableName => $name;
   static const String $name = 'academic_years';
   @override
-  VerificationContext validateIntegrity(Insertable<AcademicYear> instance,
+  VerificationContext validateIntegrity(Insertable<AcademicYearsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -699,9 +700,9 @@ class $AcademicYearsTable extends AcademicYears
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  AcademicYear map(Map<String, dynamic> data, {String? tablePrefix}) {
+  AcademicYearsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return AcademicYear(
+    return AcademicYearsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -725,7 +726,8 @@ class $AcademicYearsTable extends AcademicYears
   }
 }
 
-class AcademicYear extends DataClass implements Insertable<AcademicYear> {
+class AcademicYearsData extends DataClass
+    implements Insertable<AcademicYearsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -733,7 +735,7 @@ class AcademicYear extends DataClass implements Insertable<AcademicYear> {
   final DateTime? updatedAt;
   final String name;
   final String yearName;
-  const AcademicYear(
+  const AcademicYearsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -782,10 +784,10 @@ class AcademicYear extends DataClass implements Insertable<AcademicYear> {
     );
   }
 
-  factory AcademicYear.fromJson(Map<String, dynamic> json,
+  factory AcademicYearsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return AcademicYear(
+    return AcademicYearsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -809,7 +811,7 @@ class AcademicYear extends DataClass implements Insertable<AcademicYear> {
     };
   }
 
-  AcademicYear copyWith(
+  AcademicYearsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -817,7 +819,7 @@ class AcademicYear extends DataClass implements Insertable<AcademicYear> {
           Value<DateTime?> updatedAt = const Value.absent(),
           String? name,
           String? yearName}) =>
-      AcademicYear(
+      AcademicYearsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -827,8 +829,8 @@ class AcademicYear extends DataClass implements Insertable<AcademicYear> {
         name: name ?? this.name,
         yearName: yearName ?? this.yearName,
       );
-  AcademicYear copyWithCompanion(AcademicYearsCompanion data) {
-    return AcademicYear(
+  AcademicYearsData copyWithCompanion(AcademicYearsCompanion data) {
+    return AcademicYearsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -843,7 +845,7 @@ class AcademicYear extends DataClass implements Insertable<AcademicYear> {
 
   @override
   String toString() {
-    return (StringBuffer('AcademicYear(')
+    return (StringBuffer('AcademicYearsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -861,7 +863,7 @@ class AcademicYear extends DataClass implements Insertable<AcademicYear> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is AcademicYear &&
+      (other is AcademicYearsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -871,7 +873,7 @@ class AcademicYear extends DataClass implements Insertable<AcademicYear> {
           other.yearName == this.yearName);
 }
 
-class AcademicYearsCompanion extends UpdateCompanion<AcademicYear> {
+class AcademicYearsCompanion extends UpdateCompanion<AcademicYearsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -898,7 +900,7 @@ class AcademicYearsCompanion extends UpdateCompanion<AcademicYear> {
     required String yearName,
   })  : name = Value(name),
         yearName = Value(yearName);
-  static Insertable<AcademicYear> custom({
+  static Insertable<AcademicYearsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -1378,7 +1380,7 @@ class ClassesCompanion extends UpdateCompanion<ClassesData> {
 }
 
 class $DivisionsTable extends Divisions
-    with TableInfo<$DivisionsTable, Division> {
+    with TableInfo<$DivisionsTable, DivisionsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -1442,7 +1444,7 @@ class $DivisionsTable extends Divisions
   String get actualTableName => $name;
   static const String $name = 'divisions';
   @override
-  VerificationContext validateIntegrity(Insertable<Division> instance,
+  VerificationContext validateIntegrity(Insertable<DivisionsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -1485,9 +1487,9 @@ class $DivisionsTable extends Divisions
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Division map(Map<String, dynamic> data, {String? tablePrefix}) {
+  DivisionsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Division(
+    return DivisionsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -1511,7 +1513,7 @@ class $DivisionsTable extends Divisions
   }
 }
 
-class Division extends DataClass implements Insertable<Division> {
+class DivisionsData extends DataClass implements Insertable<DivisionsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -1519,7 +1521,7 @@ class Division extends DataClass implements Insertable<Division> {
   final DateTime? updatedAt;
   final String name;
   final int classId;
-  const Division(
+  const DivisionsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -1568,10 +1570,10 @@ class Division extends DataClass implements Insertable<Division> {
     );
   }
 
-  factory Division.fromJson(Map<String, dynamic> json,
+  factory DivisionsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Division(
+    return DivisionsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -1595,7 +1597,7 @@ class Division extends DataClass implements Insertable<Division> {
     };
   }
 
-  Division copyWith(
+  DivisionsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -1603,7 +1605,7 @@ class Division extends DataClass implements Insertable<Division> {
           Value<DateTime?> updatedAt = const Value.absent(),
           String? name,
           int? classId}) =>
-      Division(
+      DivisionsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -1613,8 +1615,8 @@ class Division extends DataClass implements Insertable<Division> {
         name: name ?? this.name,
         classId: classId ?? this.classId,
       );
-  Division copyWithCompanion(DivisionsCompanion data) {
-    return Division(
+  DivisionsData copyWithCompanion(DivisionsCompanion data) {
+    return DivisionsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -1629,7 +1631,7 @@ class Division extends DataClass implements Insertable<Division> {
 
   @override
   String toString() {
-    return (StringBuffer('Division(')
+    return (StringBuffer('DivisionsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -1647,7 +1649,7 @@ class Division extends DataClass implements Insertable<Division> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Division &&
+      (other is DivisionsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -1657,7 +1659,7 @@ class Division extends DataClass implements Insertable<Division> {
           other.classId == this.classId);
 }
 
-class DivisionsCompanion extends UpdateCompanion<Division> {
+class DivisionsCompanion extends UpdateCompanion<DivisionsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -1684,7 +1686,7 @@ class DivisionsCompanion extends UpdateCompanion<Division> {
     required int classId,
   })  : name = Value(name),
         classId = Value(classId);
-  static Insertable<Division> custom({
+  static Insertable<DivisionsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -1765,7 +1767,7 @@ class DivisionsCompanion extends UpdateCompanion<Division> {
   }
 }
 
-class $RolesTable extends Roles with TableInfo<$RolesTable, Role> {
+class $RolesTable extends Roles with TableInfo<$RolesTable, RolesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -1820,7 +1822,7 @@ class $RolesTable extends Roles with TableInfo<$RolesTable, Role> {
   String get actualTableName => $name;
   static const String $name = 'roles';
   @override
-  VerificationContext validateIntegrity(Insertable<Role> instance,
+  VerificationContext validateIntegrity(Insertable<RolesData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -1857,9 +1859,9 @@ class $RolesTable extends Roles with TableInfo<$RolesTable, Role> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Role map(Map<String, dynamic> data, {String? tablePrefix}) {
+  RolesData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Role(
+    return RolesData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -1881,14 +1883,14 @@ class $RolesTable extends Roles with TableInfo<$RolesTable, Role> {
   }
 }
 
-class Role extends DataClass implements Insertable<Role> {
+class RolesData extends DataClass implements Insertable<RolesData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final String name;
-  const Role(
+  const RolesData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -1934,10 +1936,10 @@ class Role extends DataClass implements Insertable<Role> {
     );
   }
 
-  factory Role.fromJson(Map<String, dynamic> json,
+  factory RolesData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Role(
+    return RolesData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -1959,14 +1961,14 @@ class Role extends DataClass implements Insertable<Role> {
     };
   }
 
-  Role copyWith(
+  RolesData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
           Value<DateTime?> createdAt = const Value.absent(),
           Value<DateTime?> updatedAt = const Value.absent(),
           String? name}) =>
-      Role(
+      RolesData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -1975,8 +1977,8 @@ class Role extends DataClass implements Insertable<Role> {
         updatedAt: updatedAt.present ? updatedAt.value : this.updatedAt,
         name: name ?? this.name,
       );
-  Role copyWithCompanion(RolesCompanion data) {
-    return Role(
+  RolesData copyWithCompanion(RolesCompanion data) {
+    return RolesData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -1990,7 +1992,7 @@ class Role extends DataClass implements Insertable<Role> {
 
   @override
   String toString() {
-    return (StringBuffer('Role(')
+    return (StringBuffer('RolesData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -2007,7 +2009,7 @@ class Role extends DataClass implements Insertable<Role> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Role &&
+      (other is RolesData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -2016,7 +2018,7 @@ class Role extends DataClass implements Insertable<Role> {
           other.name == this.name);
 }
 
-class RolesCompanion extends UpdateCompanion<Role> {
+class RolesCompanion extends UpdateCompanion<RolesData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -2039,7 +2041,7 @@ class RolesCompanion extends UpdateCompanion<Role> {
     this.updatedAt = const Value.absent(),
     required String name,
   }) : name = Value(name);
-  static Insertable<Role> custom({
+  static Insertable<RolesData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -2112,7 +2114,7 @@ class RolesCompanion extends UpdateCompanion<Role> {
   }
 }
 
-class $UsersTable extends Users with TableInfo<$UsersTable, User> {
+class $UsersTable extends Users with TableInfo<$UsersTable, UsersData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -2216,7 +2218,7 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
   String get actualTableName => $name;
   static const String $name = 'users';
   @override
-  VerificationContext validateIntegrity(Insertable<User> instance,
+  VerificationContext validateIntegrity(Insertable<UsersData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -2281,9 +2283,9 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  User map(Map<String, dynamic> data, {String? tablePrefix}) {
+  UsersData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return User(
+    return UsersData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -2315,7 +2317,7 @@ class $UsersTable extends Users with TableInfo<$UsersTable, User> {
   }
 }
 
-class User extends DataClass implements Insertable<User> {
+class UsersData extends DataClass implements Insertable<UsersData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -2327,7 +2329,7 @@ class User extends DataClass implements Insertable<User> {
   final String passwordHash;
   final int roleId;
   final int? isActive;
-  const User(
+  const UsersData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -2395,10 +2397,10 @@ class User extends DataClass implements Insertable<User> {
     );
   }
 
-  factory User.fromJson(Map<String, dynamic> json,
+  factory UsersData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return User(
+    return UsersData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -2430,7 +2432,7 @@ class User extends DataClass implements Insertable<User> {
     };
   }
 
-  User copyWith(
+  UsersData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -2442,7 +2444,7 @@ class User extends DataClass implements Insertable<User> {
           String? passwordHash,
           int? roleId,
           Value<int?> isActive = const Value.absent()}) =>
-      User(
+      UsersData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -2456,8 +2458,8 @@ class User extends DataClass implements Insertable<User> {
         roleId: roleId ?? this.roleId,
         isActive: isActive.present ? isActive.value : this.isActive,
       );
-  User copyWithCompanion(UsersCompanion data) {
-    return User(
+  UsersData copyWithCompanion(UsersCompanion data) {
+    return UsersData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -2478,7 +2480,7 @@ class User extends DataClass implements Insertable<User> {
 
   @override
   String toString() {
-    return (StringBuffer('User(')
+    return (StringBuffer('UsersData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -2500,7 +2502,7 @@ class User extends DataClass implements Insertable<User> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is User &&
+      (other is UsersData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -2514,7 +2516,7 @@ class User extends DataClass implements Insertable<User> {
           other.isActive == this.isActive);
 }
 
-class UsersCompanion extends UpdateCompanion<User> {
+class UsersCompanion extends UpdateCompanion<UsersData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -2555,7 +2557,7 @@ class UsersCompanion extends UpdateCompanion<User> {
         phone = Value(phone),
         passwordHash = Value(passwordHash),
         roleId = Value(roleId);
-  static Insertable<User> custom({
+  static Insertable<UsersData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -2669,7 +2671,7 @@ class UsersCompanion extends UpdateCompanion<User> {
 }
 
 class $PermissionsTable extends Permissions
-    with TableInfo<$PermissionsTable, Permission> {
+    with TableInfo<$PermissionsTable, PermissionsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -2782,7 +2784,7 @@ class $PermissionsTable extends Permissions
   String get actualTableName => $name;
   static const String $name = 'permissions';
   @override
-  VerificationContext validateIntegrity(Insertable<Permission> instance,
+  VerificationContext validateIntegrity(Insertable<PermissionsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -2841,9 +2843,9 @@ class $PermissionsTable extends Permissions
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Permission map(Map<String, dynamic> data, {String? tablePrefix}) {
+  PermissionsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Permission(
+    return PermissionsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -2875,7 +2877,7 @@ class $PermissionsTable extends Permissions
   }
 }
 
-class Permission extends DataClass implements Insertable<Permission> {
+class PermissionsData extends DataClass implements Insertable<PermissionsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -2887,7 +2889,7 @@ class Permission extends DataClass implements Insertable<Permission> {
   final bool canAdd;
   final bool canEdit;
   final bool canDelete;
-  const Permission(
+  const PermissionsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -2948,10 +2950,10 @@ class Permission extends DataClass implements Insertable<Permission> {
     );
   }
 
-  factory Permission.fromJson(Map<String, dynamic> json,
+  factory PermissionsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Permission(
+    return PermissionsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -2983,7 +2985,7 @@ class Permission extends DataClass implements Insertable<Permission> {
     };
   }
 
-  Permission copyWith(
+  PermissionsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -2995,7 +2997,7 @@ class Permission extends DataClass implements Insertable<Permission> {
           bool? canAdd,
           bool? canEdit,
           bool? canDelete}) =>
-      Permission(
+      PermissionsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -3009,8 +3011,8 @@ class Permission extends DataClass implements Insertable<Permission> {
         canEdit: canEdit ?? this.canEdit,
         canDelete: canDelete ?? this.canDelete,
       );
-  Permission copyWithCompanion(PermissionsCompanion data) {
-    return Permission(
+  PermissionsData copyWithCompanion(PermissionsCompanion data) {
+    return PermissionsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -3029,7 +3031,7 @@ class Permission extends DataClass implements Insertable<Permission> {
 
   @override
   String toString() {
-    return (StringBuffer('Permission(')
+    return (StringBuffer('PermissionsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -3051,7 +3053,7 @@ class Permission extends DataClass implements Insertable<Permission> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Permission &&
+      (other is PermissionsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -3065,7 +3067,7 @@ class Permission extends DataClass implements Insertable<Permission> {
           other.canDelete == this.canDelete);
 }
 
-class PermissionsCompanion extends UpdateCompanion<Permission> {
+class PermissionsCompanion extends UpdateCompanion<PermissionsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -3104,7 +3106,7 @@ class PermissionsCompanion extends UpdateCompanion<Permission> {
     this.canDelete = const Value.absent(),
   })  : roleId = Value(roleId),
         module = Value(module);
-  static Insertable<Permission> custom({
+  static Insertable<PermissionsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -3217,7 +3219,8 @@ class PermissionsCompanion extends UpdateCompanion<Permission> {
   }
 }
 
-class $StudentsTable extends Students with TableInfo<$StudentsTable, Student> {
+class $StudentsTable extends Students
+    with TableInfo<$StudentsTable, StudentsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -3357,7 +3360,7 @@ class $StudentsTable extends Students with TableInfo<$StudentsTable, Student> {
   String get actualTableName => $name;
   static const String $name = 'students';
   @override
-  VerificationContext validateIntegrity(Insertable<Student> instance,
+  VerificationContext validateIntegrity(Insertable<StudentsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -3448,9 +3451,9 @@ class $StudentsTable extends Students with TableInfo<$StudentsTable, Student> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Student map(Map<String, dynamic> data, {String? tablePrefix}) {
+  StudentsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Student(
+    return StudentsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -3494,7 +3497,7 @@ class $StudentsTable extends Students with TableInfo<$StudentsTable, Student> {
   }
 }
 
-class Student extends DataClass implements Insertable<Student> {
+class StudentsData extends DataClass implements Insertable<StudentsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -3512,7 +3515,7 @@ class Student extends DataClass implements Insertable<Student> {
   final String? photoUrl;
   final String? tcStatus;
   final String? admissionStatus;
-  const Student(
+  const StudentsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -3622,10 +3625,10 @@ class Student extends DataClass implements Insertable<Student> {
     );
   }
 
-  factory Student.fromJson(Map<String, dynamic> json,
+  factory StudentsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Student(
+    return StudentsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -3669,7 +3672,7 @@ class Student extends DataClass implements Insertable<Student> {
     };
   }
 
-  Student copyWith(
+  StudentsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -3687,7 +3690,7 @@ class Student extends DataClass implements Insertable<Student> {
           Value<String?> photoUrl = const Value.absent(),
           Value<String?> tcStatus = const Value.absent(),
           Value<String?> admissionStatus = const Value.absent()}) =>
-      Student(
+      StudentsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -3709,8 +3712,8 @@ class Student extends DataClass implements Insertable<Student> {
             ? admissionStatus.value
             : this.admissionStatus,
       );
-  Student copyWithCompanion(StudentsCompanion data) {
-    return Student(
+  StudentsData copyWithCompanion(StudentsCompanion data) {
+    return StudentsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -3739,7 +3742,7 @@ class Student extends DataClass implements Insertable<Student> {
 
   @override
   String toString() {
-    return (StringBuffer('Student(')
+    return (StringBuffer('StudentsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -3783,7 +3786,7 @@ class Student extends DataClass implements Insertable<Student> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Student &&
+      (other is StudentsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -3803,7 +3806,7 @@ class Student extends DataClass implements Insertable<Student> {
           other.admissionStatus == this.admissionStatus);
 }
 
-class StudentsCompanion extends UpdateCompanion<Student> {
+class StudentsCompanion extends UpdateCompanion<StudentsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -3861,7 +3864,7 @@ class StudentsCompanion extends UpdateCompanion<Student> {
   })  : grNo = Value(grNo),
         fullName = Value(fullName),
         divisionId = Value(divisionId);
-  static Insertable<Student> custom({
+  static Insertable<StudentsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -4022,7 +4025,8 @@ class StudentsCompanion extends UpdateCompanion<Student> {
   }
 }
 
-class $ConsentsTable extends Consents with TableInfo<$ConsentsTable, Consent> {
+class $ConsentsTable extends Consents
+    with TableInfo<$ConsentsTable, ConsentsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -4129,7 +4133,7 @@ class $ConsentsTable extends Consents with TableInfo<$ConsentsTable, Consent> {
   String get actualTableName => $name;
   static const String $name = 'consents';
   @override
-  VerificationContext validateIntegrity(Insertable<Consent> instance,
+  VerificationContext validateIntegrity(Insertable<ConsentsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -4196,9 +4200,9 @@ class $ConsentsTable extends Consents with TableInfo<$ConsentsTable, Consent> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Consent map(Map<String, dynamic> data, {String? tablePrefix}) {
+  ConsentsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Consent(
+    return ConsentsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -4230,7 +4234,7 @@ class $ConsentsTable extends Consents with TableInfo<$ConsentsTable, Consent> {
   }
 }
 
-class Consent extends DataClass implements Insertable<Consent> {
+class ConsentsData extends DataClass implements Insertable<ConsentsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -4242,7 +4246,7 @@ class Consent extends DataClass implements Insertable<Consent> {
   final String status;
   final DateTime? consentDate;
   final String? proofFile;
-  const Consent(
+  const ConsentsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -4311,10 +4315,10 @@ class Consent extends DataClass implements Insertable<Consent> {
     );
   }
 
-  factory Consent.fromJson(Map<String, dynamic> json,
+  factory ConsentsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Consent(
+    return ConsentsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -4346,7 +4350,7 @@ class Consent extends DataClass implements Insertable<Consent> {
     };
   }
 
-  Consent copyWith(
+  ConsentsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -4358,7 +4362,7 @@ class Consent extends DataClass implements Insertable<Consent> {
           String? status,
           Value<DateTime?> consentDate = const Value.absent(),
           Value<String?> proofFile = const Value.absent()}) =>
-      Consent(
+      ConsentsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -4372,8 +4376,8 @@ class Consent extends DataClass implements Insertable<Consent> {
         consentDate: consentDate.present ? consentDate.value : this.consentDate,
         proofFile: proofFile.present ? proofFile.value : this.proofFile,
       );
-  Consent copyWithCompanion(ConsentsCompanion data) {
-    return Consent(
+  ConsentsData copyWithCompanion(ConsentsCompanion data) {
+    return ConsentsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -4395,7 +4399,7 @@ class Consent extends DataClass implements Insertable<Consent> {
 
   @override
   String toString() {
-    return (StringBuffer('Consent(')
+    return (StringBuffer('ConsentsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -4427,7 +4431,7 @@ class Consent extends DataClass implements Insertable<Consent> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Consent &&
+      (other is ConsentsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -4441,7 +4445,7 @@ class Consent extends DataClass implements Insertable<Consent> {
           other.proofFile == this.proofFile);
 }
 
-class ConsentsCompanion extends UpdateCompanion<Consent> {
+class ConsentsCompanion extends UpdateCompanion<ConsentsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -4482,7 +4486,7 @@ class ConsentsCompanion extends UpdateCompanion<Consent> {
         guardianName = Value(guardianName),
         purpose = Value(purpose),
         status = Value(status);
-  static Insertable<Consent> custom({
+  static Insertable<ConsentsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -4596,7 +4600,7 @@ class ConsentsCompanion extends UpdateCompanion<Consent> {
 }
 
 class $AuditLogsTable extends AuditLogs
-    with TableInfo<$AuditLogsTable, AuditLog> {
+    with TableInfo<$AuditLogsTable, AuditLogsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -4679,7 +4683,7 @@ class $AuditLogsTable extends AuditLogs
   String get actualTableName => $name;
   static const String $name = 'audit_logs';
   @override
-  VerificationContext validateIntegrity(Insertable<AuditLog> instance,
+  VerificationContext validateIntegrity(Insertable<AuditLogsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -4730,9 +4734,9 @@ class $AuditLogsTable extends AuditLogs
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  AuditLog map(Map<String, dynamic> data, {String? tablePrefix}) {
+  AuditLogsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return AuditLog(
+    return AuditLogsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -4760,7 +4764,7 @@ class $AuditLogsTable extends AuditLogs
   }
 }
 
-class AuditLog extends DataClass implements Insertable<AuditLog> {
+class AuditLogsData extends DataClass implements Insertable<AuditLogsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -4770,7 +4774,7 @@ class AuditLog extends DataClass implements Insertable<AuditLog> {
   final String action;
   final String entity;
   final int? entityId;
-  const AuditLog(
+  const AuditLogsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -4832,10 +4836,10 @@ class AuditLog extends DataClass implements Insertable<AuditLog> {
     );
   }
 
-  factory AuditLog.fromJson(Map<String, dynamic> json,
+  factory AuditLogsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return AuditLog(
+    return AuditLogsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -4863,7 +4867,7 @@ class AuditLog extends DataClass implements Insertable<AuditLog> {
     };
   }
 
-  AuditLog copyWith(
+  AuditLogsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -4873,7 +4877,7 @@ class AuditLog extends DataClass implements Insertable<AuditLog> {
           String? action,
           String? entity,
           Value<int?> entityId = const Value.absent()}) =>
-      AuditLog(
+      AuditLogsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -4885,8 +4889,8 @@ class AuditLog extends DataClass implements Insertable<AuditLog> {
         entity: entity ?? this.entity,
         entityId: entityId.present ? entityId.value : this.entityId,
       );
-  AuditLog copyWithCompanion(AuditLogsCompanion data) {
-    return AuditLog(
+  AuditLogsData copyWithCompanion(AuditLogsCompanion data) {
+    return AuditLogsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -4903,7 +4907,7 @@ class AuditLog extends DataClass implements Insertable<AuditLog> {
 
   @override
   String toString() {
-    return (StringBuffer('AuditLog(')
+    return (StringBuffer('AuditLogsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -4923,7 +4927,7 @@ class AuditLog extends DataClass implements Insertable<AuditLog> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is AuditLog &&
+      (other is AuditLogsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -4935,7 +4939,7 @@ class AuditLog extends DataClass implements Insertable<AuditLog> {
           other.entityId == this.entityId);
 }
 
-class AuditLogsCompanion extends UpdateCompanion<AuditLog> {
+class AuditLogsCompanion extends UpdateCompanion<AuditLogsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -4968,7 +4972,7 @@ class AuditLogsCompanion extends UpdateCompanion<AuditLog> {
     this.entityId = const Value.absent(),
   })  : action = Value(action),
         entity = Value(entity);
-  static Insertable<AuditLog> custom({
+  static Insertable<AuditLogsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -5066,7 +5070,7 @@ class AuditLogsCompanion extends UpdateCompanion<AuditLog> {
 }
 
 class $AdmissionsTable extends Admissions
-    with TableInfo<$AdmissionsTable, Admission> {
+    with TableInfo<$AdmissionsTable, AdmissionsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -5200,7 +5204,7 @@ class $AdmissionsTable extends Admissions
   String get actualTableName => $name;
   static const String $name = 'admissions';
   @override
-  VerificationContext validateIntegrity(Insertable<Admission> instance,
+  VerificationContext validateIntegrity(Insertable<AdmissionsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -5287,9 +5291,9 @@ class $AdmissionsTable extends Admissions
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Admission map(Map<String, dynamic> data, {String? tablePrefix}) {
+  AdmissionsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Admission(
+    return AdmissionsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -5327,7 +5331,7 @@ class $AdmissionsTable extends Admissions
   }
 }
 
-class Admission extends DataClass implements Insertable<Admission> {
+class AdmissionsData extends DataClass implements Insertable<AdmissionsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -5342,7 +5346,7 @@ class Admission extends DataClass implements Insertable<Admission> {
   final String? previousSchool;
   final String tcStatus;
   final String status;
-  const Admission(
+  const AdmissionsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -5422,10 +5426,10 @@ class Admission extends DataClass implements Insertable<Admission> {
     );
   }
 
-  factory Admission.fromJson(Map<String, dynamic> json,
+  factory AdmissionsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Admission(
+    return AdmissionsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -5463,7 +5467,7 @@ class Admission extends DataClass implements Insertable<Admission> {
     };
   }
 
-  Admission copyWith(
+  AdmissionsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -5478,7 +5482,7 @@ class Admission extends DataClass implements Insertable<Admission> {
           Value<String?> previousSchool = const Value.absent(),
           String? tcStatus,
           String? status}) =>
-      Admission(
+      AdmissionsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -5496,8 +5500,8 @@ class Admission extends DataClass implements Insertable<Admission> {
         tcStatus: tcStatus ?? this.tcStatus,
         status: status ?? this.status,
       );
-  Admission copyWithCompanion(AdmissionsCompanion data) {
-    return Admission(
+  AdmissionsData copyWithCompanion(AdmissionsCompanion data) {
+    return AdmissionsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -5527,7 +5531,7 @@ class Admission extends DataClass implements Insertable<Admission> {
 
   @override
   String toString() {
-    return (StringBuffer('Admission(')
+    return (StringBuffer('AdmissionsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -5565,7 +5569,7 @@ class Admission extends DataClass implements Insertable<Admission> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Admission &&
+      (other is AdmissionsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -5582,7 +5586,7 @@ class Admission extends DataClass implements Insertable<Admission> {
           other.status == this.status);
 }
 
-class AdmissionsCompanion extends UpdateCompanion<Admission> {
+class AdmissionsCompanion extends UpdateCompanion<AdmissionsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -5634,7 +5638,7 @@ class AdmissionsCompanion extends UpdateCompanion<Admission> {
         admissionType = Value(admissionType),
         tcStatus = Value(tcStatus),
         status = Value(status);
-  static Insertable<Admission> custom({
+  static Insertable<AdmissionsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -5772,7 +5776,7 @@ class AdmissionsCompanion extends UpdateCompanion<Admission> {
 }
 
 class $GuardiansTable extends Guardians
-    with TableInfo<$GuardiansTable, Guardian> {
+    with TableInfo<$GuardiansTable, GuardiansData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -5852,7 +5856,7 @@ class $GuardiansTable extends Guardians
   String get actualTableName => $name;
   static const String $name = 'guardians';
   @override
-  VerificationContext validateIntegrity(Insertable<Guardian> instance,
+  VerificationContext validateIntegrity(Insertable<GuardiansData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -5901,9 +5905,9 @@ class $GuardiansTable extends Guardians
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Guardian map(Map<String, dynamic> data, {String? tablePrefix}) {
+  GuardiansData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Guardian(
+    return GuardiansData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -5929,7 +5933,7 @@ class $GuardiansTable extends Guardians
   }
 }
 
-class Guardian extends DataClass implements Insertable<Guardian> {
+class GuardiansData extends DataClass implements Insertable<GuardiansData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -5938,7 +5942,7 @@ class Guardian extends DataClass implements Insertable<Guardian> {
   final int studentId;
   final String name;
   final String phone;
-  const Guardian(
+  const GuardiansData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -5990,10 +5994,10 @@ class Guardian extends DataClass implements Insertable<Guardian> {
     );
   }
 
-  factory Guardian.fromJson(Map<String, dynamic> json,
+  factory GuardiansData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Guardian(
+    return GuardiansData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -6019,7 +6023,7 @@ class Guardian extends DataClass implements Insertable<Guardian> {
     };
   }
 
-  Guardian copyWith(
+  GuardiansData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -6028,7 +6032,7 @@ class Guardian extends DataClass implements Insertable<Guardian> {
           int? studentId,
           String? name,
           String? phone}) =>
-      Guardian(
+      GuardiansData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -6039,8 +6043,8 @@ class Guardian extends DataClass implements Insertable<Guardian> {
         name: name ?? this.name,
         phone: phone ?? this.phone,
       );
-  Guardian copyWithCompanion(GuardiansCompanion data) {
-    return Guardian(
+  GuardiansData copyWithCompanion(GuardiansCompanion data) {
+    return GuardiansData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -6056,7 +6060,7 @@ class Guardian extends DataClass implements Insertable<Guardian> {
 
   @override
   String toString() {
-    return (StringBuffer('Guardian(')
+    return (StringBuffer('GuardiansData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -6075,7 +6079,7 @@ class Guardian extends DataClass implements Insertable<Guardian> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Guardian &&
+      (other is GuardiansData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -6086,7 +6090,7 @@ class Guardian extends DataClass implements Insertable<Guardian> {
           other.phone == this.phone);
 }
 
-class GuardiansCompanion extends UpdateCompanion<Guardian> {
+class GuardiansCompanion extends UpdateCompanion<GuardiansData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -6117,7 +6121,7 @@ class GuardiansCompanion extends UpdateCompanion<Guardian> {
   })  : studentId = Value(studentId),
         name = Value(name),
         phone = Value(phone);
-  static Insertable<Guardian> custom({
+  static Insertable<GuardiansData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -6207,7 +6211,7 @@ class GuardiansCompanion extends UpdateCompanion<Guardian> {
 }
 
 class $StudentDocumentsTable extends StudentDocuments
-    with TableInfo<$StudentDocumentsTable, StudentDocument> {
+    with TableInfo<$StudentDocumentsTable, StudentDocumentsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -6287,7 +6291,8 @@ class $StudentDocumentsTable extends StudentDocuments
   String get actualTableName => $name;
   static const String $name = 'student_documents';
   @override
-  VerificationContext validateIntegrity(Insertable<StudentDocument> instance,
+  VerificationContext validateIntegrity(
+      Insertable<StudentDocumentsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -6334,9 +6339,9 @@ class $StudentDocumentsTable extends StudentDocuments
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  StudentDocument map(Map<String, dynamic> data, {String? tablePrefix}) {
+  StudentDocumentsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return StudentDocument(
+    return StudentDocumentsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -6362,7 +6367,8 @@ class $StudentDocumentsTable extends StudentDocuments
   }
 }
 
-class StudentDocument extends DataClass implements Insertable<StudentDocument> {
+class StudentDocumentsData extends DataClass
+    implements Insertable<StudentDocumentsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -6371,7 +6377,7 @@ class StudentDocument extends DataClass implements Insertable<StudentDocument> {
   final int studentId;
   final String fileUrl;
   final String? fileType;
-  const StudentDocument(
+  const StudentDocumentsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -6427,10 +6433,10 @@ class StudentDocument extends DataClass implements Insertable<StudentDocument> {
     );
   }
 
-  factory StudentDocument.fromJson(Map<String, dynamic> json,
+  factory StudentDocumentsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return StudentDocument(
+    return StudentDocumentsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -6456,7 +6462,7 @@ class StudentDocument extends DataClass implements Insertable<StudentDocument> {
     };
   }
 
-  StudentDocument copyWith(
+  StudentDocumentsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -6465,7 +6471,7 @@ class StudentDocument extends DataClass implements Insertable<StudentDocument> {
           int? studentId,
           String? fileUrl,
           Value<String?> fileType = const Value.absent()}) =>
-      StudentDocument(
+      StudentDocumentsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -6476,8 +6482,8 @@ class StudentDocument extends DataClass implements Insertable<StudentDocument> {
         fileUrl: fileUrl ?? this.fileUrl,
         fileType: fileType.present ? fileType.value : this.fileType,
       );
-  StudentDocument copyWithCompanion(StudentDocumentsCompanion data) {
-    return StudentDocument(
+  StudentDocumentsData copyWithCompanion(StudentDocumentsCompanion data) {
+    return StudentDocumentsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -6493,7 +6499,7 @@ class StudentDocument extends DataClass implements Insertable<StudentDocument> {
 
   @override
   String toString() {
-    return (StringBuffer('StudentDocument(')
+    return (StringBuffer('StudentDocumentsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -6512,7 +6518,7 @@ class StudentDocument extends DataClass implements Insertable<StudentDocument> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is StudentDocument &&
+      (other is StudentDocumentsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -6523,7 +6529,7 @@ class StudentDocument extends DataClass implements Insertable<StudentDocument> {
           other.fileType == this.fileType);
 }
 
-class StudentDocumentsCompanion extends UpdateCompanion<StudentDocument> {
+class StudentDocumentsCompanion extends UpdateCompanion<StudentDocumentsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -6553,7 +6559,7 @@ class StudentDocumentsCompanion extends UpdateCompanion<StudentDocument> {
     this.fileType = const Value.absent(),
   })  : studentId = Value(studentId),
         fileUrl = Value(fileUrl);
-  static Insertable<StudentDocument> custom({
+  static Insertable<StudentDocumentsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -7201,7 +7207,7 @@ class StudentAttendanceCompanion
 }
 
 class $CertificatesTable extends Certificates
-    with TableInfo<$CertificatesTable, Certificate> {
+    with TableInfo<$CertificatesTable, CertificatesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -7306,7 +7312,7 @@ class $CertificatesTable extends Certificates
   String get actualTableName => $name;
   static const String $name = 'certificates';
   @override
-  VerificationContext validateIntegrity(Insertable<Certificate> instance,
+  VerificationContext validateIntegrity(Insertable<CertificatesData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -7369,9 +7375,9 @@ class $CertificatesTable extends Certificates
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Certificate map(Map<String, dynamic> data, {String? tablePrefix}) {
+  CertificatesData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Certificate(
+    return CertificatesData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -7403,7 +7409,8 @@ class $CertificatesTable extends Certificates
   }
 }
 
-class Certificate extends DataClass implements Insertable<Certificate> {
+class CertificatesData extends DataClass
+    implements Insertable<CertificatesData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -7415,7 +7422,7 @@ class Certificate extends DataClass implements Insertable<Certificate> {
   final DateTime? issueDate;
   final String? reason;
   final int? nextClassId;
-  const Certificate(
+  const CertificatesData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -7487,10 +7494,10 @@ class Certificate extends DataClass implements Insertable<Certificate> {
     );
   }
 
-  factory Certificate.fromJson(Map<String, dynamic> json,
+  factory CertificatesData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Certificate(
+    return CertificatesData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -7522,7 +7529,7 @@ class Certificate extends DataClass implements Insertable<Certificate> {
     };
   }
 
-  Certificate copyWith(
+  CertificatesData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -7534,7 +7541,7 @@ class Certificate extends DataClass implements Insertable<Certificate> {
           Value<DateTime?> issueDate = const Value.absent(),
           Value<String?> reason = const Value.absent(),
           Value<int?> nextClassId = const Value.absent()}) =>
-      Certificate(
+      CertificatesData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -7548,8 +7555,8 @@ class Certificate extends DataClass implements Insertable<Certificate> {
         reason: reason.present ? reason.value : this.reason,
         nextClassId: nextClassId.present ? nextClassId.value : this.nextClassId,
       );
-  Certificate copyWithCompanion(CertificatesCompanion data) {
-    return Certificate(
+  CertificatesData copyWithCompanion(CertificatesCompanion data) {
+    return CertificatesData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -7569,7 +7576,7 @@ class Certificate extends DataClass implements Insertable<Certificate> {
 
   @override
   String toString() {
-    return (StringBuffer('Certificate(')
+    return (StringBuffer('CertificatesData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -7591,7 +7598,7 @@ class Certificate extends DataClass implements Insertable<Certificate> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Certificate &&
+      (other is CertificatesData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -7605,7 +7612,7 @@ class Certificate extends DataClass implements Insertable<Certificate> {
           other.nextClassId == this.nextClassId);
 }
 
-class CertificatesCompanion extends UpdateCompanion<Certificate> {
+class CertificatesCompanion extends UpdateCompanion<CertificatesData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -7645,7 +7652,7 @@ class CertificatesCompanion extends UpdateCompanion<Certificate> {
   })  : studentId = Value(studentId),
         certType = Value(certType),
         certNo = Value(certNo);
-  static Insertable<Certificate> custom({
+  static Insertable<CertificatesData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -7759,7 +7766,7 @@ class CertificatesCompanion extends UpdateCompanion<Certificate> {
 }
 
 class $EnrollmentsTable extends Enrollments
-    with TableInfo<$EnrollmentsTable, Enrollment> {
+    with TableInfo<$EnrollmentsTable, EnrollmentsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -7851,7 +7858,7 @@ class $EnrollmentsTable extends Enrollments
   String get actualTableName => $name;
   static const String $name = 'enrollments';
   @override
-  VerificationContext validateIntegrity(Insertable<Enrollment> instance,
+  VerificationContext validateIntegrity(Insertable<EnrollmentsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -7910,9 +7917,9 @@ class $EnrollmentsTable extends Enrollments
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Enrollment map(Map<String, dynamic> data, {String? tablePrefix}) {
+  EnrollmentsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Enrollment(
+    return EnrollmentsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -7940,7 +7947,7 @@ class $EnrollmentsTable extends Enrollments
   }
 }
 
-class Enrollment extends DataClass implements Insertable<Enrollment> {
+class EnrollmentsData extends DataClass implements Insertable<EnrollmentsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -7950,7 +7957,7 @@ class Enrollment extends DataClass implements Insertable<Enrollment> {
   final int divisionId;
   final int academicYearId;
   final String status;
-  const Enrollment(
+  const EnrollmentsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -8005,10 +8012,10 @@ class Enrollment extends DataClass implements Insertable<Enrollment> {
     );
   }
 
-  factory Enrollment.fromJson(Map<String, dynamic> json,
+  factory EnrollmentsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Enrollment(
+    return EnrollmentsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -8036,7 +8043,7 @@ class Enrollment extends DataClass implements Insertable<Enrollment> {
     };
   }
 
-  Enrollment copyWith(
+  EnrollmentsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -8046,7 +8053,7 @@ class Enrollment extends DataClass implements Insertable<Enrollment> {
           int? divisionId,
           int? academicYearId,
           String? status}) =>
-      Enrollment(
+      EnrollmentsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -8058,8 +8065,8 @@ class Enrollment extends DataClass implements Insertable<Enrollment> {
         academicYearId: academicYearId ?? this.academicYearId,
         status: status ?? this.status,
       );
-  Enrollment copyWithCompanion(EnrollmentsCompanion data) {
-    return Enrollment(
+  EnrollmentsData copyWithCompanion(EnrollmentsCompanion data) {
+    return EnrollmentsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -8079,7 +8086,7 @@ class Enrollment extends DataClass implements Insertable<Enrollment> {
 
   @override
   String toString() {
-    return (StringBuffer('Enrollment(')
+    return (StringBuffer('EnrollmentsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -8099,7 +8106,7 @@ class Enrollment extends DataClass implements Insertable<Enrollment> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Enrollment &&
+      (other is EnrollmentsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -8111,7 +8118,7 @@ class Enrollment extends DataClass implements Insertable<Enrollment> {
           other.status == this.status);
 }
 
-class EnrollmentsCompanion extends UpdateCompanion<Enrollment> {
+class EnrollmentsCompanion extends UpdateCompanion<EnrollmentsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -8146,7 +8153,7 @@ class EnrollmentsCompanion extends UpdateCompanion<Enrollment> {
         divisionId = Value(divisionId),
         academicYearId = Value(academicYearId),
         status = Value(status);
-  static Insertable<Enrollment> custom({
+  static Insertable<EnrollmentsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -8243,7 +8250,8 @@ class EnrollmentsCompanion extends UpdateCompanion<Enrollment> {
   }
 }
 
-class $SubjectsTable extends Subjects with TableInfo<$SubjectsTable, Subject> {
+class $SubjectsTable extends Subjects
+    with TableInfo<$SubjectsTable, SubjectsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -8344,7 +8352,7 @@ class $SubjectsTable extends Subjects with TableInfo<$SubjectsTable, Subject> {
   String get actualTableName => $name;
   static const String $name = 'subjects';
   @override
-  VerificationContext validateIntegrity(Insertable<Subject> instance,
+  VerificationContext validateIntegrity(Insertable<SubjectsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -8405,9 +8413,9 @@ class $SubjectsTable extends Subjects with TableInfo<$SubjectsTable, Subject> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Subject map(Map<String, dynamic> data, {String? tablePrefix}) {
+  SubjectsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Subject(
+    return SubjectsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -8437,7 +8445,7 @@ class $SubjectsTable extends Subjects with TableInfo<$SubjectsTable, Subject> {
   }
 }
 
-class Subject extends DataClass implements Insertable<Subject> {
+class SubjectsData extends DataClass implements Insertable<SubjectsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -8448,7 +8456,7 @@ class Subject extends DataClass implements Insertable<Subject> {
   final int classId;
   final String subjectType;
   final int? teacherId;
-  const Subject(
+  const SubjectsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -8510,10 +8518,10 @@ class Subject extends DataClass implements Insertable<Subject> {
     );
   }
 
-  factory Subject.fromJson(Map<String, dynamic> json,
+  factory SubjectsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Subject(
+    return SubjectsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -8543,7 +8551,7 @@ class Subject extends DataClass implements Insertable<Subject> {
     };
   }
 
-  Subject copyWith(
+  SubjectsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -8554,7 +8562,7 @@ class Subject extends DataClass implements Insertable<Subject> {
           int? classId,
           String? subjectType,
           Value<int?> teacherId = const Value.absent()}) =>
-      Subject(
+      SubjectsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -8567,8 +8575,8 @@ class Subject extends DataClass implements Insertable<Subject> {
         subjectType: subjectType ?? this.subjectType,
         teacherId: teacherId.present ? teacherId.value : this.teacherId,
       );
-  Subject copyWithCompanion(SubjectsCompanion data) {
-    return Subject(
+  SubjectsData copyWithCompanion(SubjectsCompanion data) {
+    return SubjectsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -8587,7 +8595,7 @@ class Subject extends DataClass implements Insertable<Subject> {
 
   @override
   String toString() {
-    return (StringBuffer('Subject(')
+    return (StringBuffer('SubjectsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -8608,7 +8616,7 @@ class Subject extends DataClass implements Insertable<Subject> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Subject &&
+      (other is SubjectsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -8621,7 +8629,7 @@ class Subject extends DataClass implements Insertable<Subject> {
           other.teacherId == this.teacherId);
 }
 
-class SubjectsCompanion extends UpdateCompanion<Subject> {
+class SubjectsCompanion extends UpdateCompanion<SubjectsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -8659,7 +8667,7 @@ class SubjectsCompanion extends UpdateCompanion<Subject> {
         code = Value(code),
         classId = Value(classId),
         subjectType = Value(subjectType);
-  static Insertable<Subject> custom({
+  static Insertable<SubjectsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -8765,7 +8773,7 @@ class SubjectsCompanion extends UpdateCompanion<Subject> {
 }
 
 class $SyllabusUnitsTable extends SyllabusUnits
-    with TableInfo<$SyllabusUnitsTable, SyllabusUnit> {
+    with TableInfo<$SyllabusUnitsTable, SyllabusUnitsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -8851,7 +8859,7 @@ class $SyllabusUnitsTable extends SyllabusUnits
   String get actualTableName => $name;
   static const String $name = 'syllabus_units';
   @override
-  VerificationContext validateIntegrity(Insertable<SyllabusUnit> instance,
+  VerificationContext validateIntegrity(Insertable<SyllabusUnitsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -8902,9 +8910,9 @@ class $SyllabusUnitsTable extends SyllabusUnits
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  SyllabusUnit map(Map<String, dynamic> data, {String? tablePrefix}) {
+  SyllabusUnitsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return SyllabusUnit(
+    return SyllabusUnitsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -8932,7 +8940,8 @@ class $SyllabusUnitsTable extends SyllabusUnits
   }
 }
 
-class SyllabusUnit extends DataClass implements Insertable<SyllabusUnit> {
+class SyllabusUnitsData extends DataClass
+    implements Insertable<SyllabusUnitsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -8942,7 +8951,7 @@ class SyllabusUnit extends DataClass implements Insertable<SyllabusUnit> {
   final String unitTitle;
   final int? orderNo;
   final int? periods;
-  const SyllabusUnit(
+  const SyllabusUnitsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -9005,10 +9014,10 @@ class SyllabusUnit extends DataClass implements Insertable<SyllabusUnit> {
     );
   }
 
-  factory SyllabusUnit.fromJson(Map<String, dynamic> json,
+  factory SyllabusUnitsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return SyllabusUnit(
+    return SyllabusUnitsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -9036,7 +9045,7 @@ class SyllabusUnit extends DataClass implements Insertable<SyllabusUnit> {
     };
   }
 
-  SyllabusUnit copyWith(
+  SyllabusUnitsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -9046,7 +9055,7 @@ class SyllabusUnit extends DataClass implements Insertable<SyllabusUnit> {
           String? unitTitle,
           Value<int?> orderNo = const Value.absent(),
           Value<int?> periods = const Value.absent()}) =>
-      SyllabusUnit(
+      SyllabusUnitsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -9058,8 +9067,8 @@ class SyllabusUnit extends DataClass implements Insertable<SyllabusUnit> {
         orderNo: orderNo.present ? orderNo.value : this.orderNo,
         periods: periods.present ? periods.value : this.periods,
       );
-  SyllabusUnit copyWithCompanion(SyllabusUnitsCompanion data) {
-    return SyllabusUnit(
+  SyllabusUnitsData copyWithCompanion(SyllabusUnitsCompanion data) {
+    return SyllabusUnitsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -9076,7 +9085,7 @@ class SyllabusUnit extends DataClass implements Insertable<SyllabusUnit> {
 
   @override
   String toString() {
-    return (StringBuffer('SyllabusUnit(')
+    return (StringBuffer('SyllabusUnitsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -9096,7 +9105,7 @@ class SyllabusUnit extends DataClass implements Insertable<SyllabusUnit> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is SyllabusUnit &&
+      (other is SyllabusUnitsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -9108,7 +9117,7 @@ class SyllabusUnit extends DataClass implements Insertable<SyllabusUnit> {
           other.periods == this.periods);
 }
 
-class SyllabusUnitsCompanion extends UpdateCompanion<SyllabusUnit> {
+class SyllabusUnitsCompanion extends UpdateCompanion<SyllabusUnitsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -9141,7 +9150,7 @@ class SyllabusUnitsCompanion extends UpdateCompanion<SyllabusUnit> {
     this.periods = const Value.absent(),
   })  : subjectId = Value(subjectId),
         unitTitle = Value(unitTitle);
-  static Insertable<SyllabusUnit> custom({
+  static Insertable<SyllabusUnitsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -9239,7 +9248,7 @@ class SyllabusUnitsCompanion extends UpdateCompanion<SyllabusUnit> {
 }
 
 class $TimetableSlotsTable extends TimetableSlots
-    with TableInfo<$TimetableSlotsTable, TimetableSlot> {
+    with TableInfo<$TimetableSlotsTable, TimetableSlotsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -9358,7 +9367,7 @@ class $TimetableSlotsTable extends TimetableSlots
   String get actualTableName => $name;
   static const String $name = 'timetable_slots';
   @override
-  VerificationContext validateIntegrity(Insertable<TimetableSlot> instance,
+  VerificationContext validateIntegrity(Insertable<TimetableSlotsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -9431,9 +9440,9 @@ class $TimetableSlotsTable extends TimetableSlots
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  TimetableSlot map(Map<String, dynamic> data, {String? tablePrefix}) {
+  TimetableSlotsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return TimetableSlot(
+    return TimetableSlotsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -9469,7 +9478,8 @@ class $TimetableSlotsTable extends TimetableSlots
   }
 }
 
-class TimetableSlot extends DataClass implements Insertable<TimetableSlot> {
+class TimetableSlotsData extends DataClass
+    implements Insertable<TimetableSlotsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -9483,7 +9493,7 @@ class TimetableSlot extends DataClass implements Insertable<TimetableSlot> {
   final int subjectId;
   final int teacherId;
   final String? room;
-  const TimetableSlot(
+  const TimetableSlotsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -9564,10 +9574,10 @@ class TimetableSlot extends DataClass implements Insertable<TimetableSlot> {
     );
   }
 
-  factory TimetableSlot.fromJson(Map<String, dynamic> json,
+  factory TimetableSlotsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return TimetableSlot(
+    return TimetableSlotsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -9603,7 +9613,7 @@ class TimetableSlot extends DataClass implements Insertable<TimetableSlot> {
     };
   }
 
-  TimetableSlot copyWith(
+  TimetableSlotsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -9617,7 +9627,7 @@ class TimetableSlot extends DataClass implements Insertable<TimetableSlot> {
           int? subjectId,
           int? teacherId,
           Value<String?> room = const Value.absent()}) =>
-      TimetableSlot(
+      TimetableSlotsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -9633,8 +9643,8 @@ class TimetableSlot extends DataClass implements Insertable<TimetableSlot> {
         teacherId: teacherId ?? this.teacherId,
         room: room.present ? room.value : this.room,
       );
-  TimetableSlot copyWithCompanion(TimetableSlotsCompanion data) {
-    return TimetableSlot(
+  TimetableSlotsData copyWithCompanion(TimetableSlotsCompanion data) {
+    return TimetableSlotsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -9656,7 +9666,7 @@ class TimetableSlot extends DataClass implements Insertable<TimetableSlot> {
 
   @override
   String toString() {
-    return (StringBuffer('TimetableSlot(')
+    return (StringBuffer('TimetableSlotsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -9692,7 +9702,7 @@ class TimetableSlot extends DataClass implements Insertable<TimetableSlot> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is TimetableSlot &&
+      (other is TimetableSlotsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -9708,7 +9718,7 @@ class TimetableSlot extends DataClass implements Insertable<TimetableSlot> {
           other.room == this.room);
 }
 
-class TimetableSlotsCompanion extends UpdateCompanion<TimetableSlot> {
+class TimetableSlotsCompanion extends UpdateCompanion<TimetableSlotsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -9755,7 +9765,7 @@ class TimetableSlotsCompanion extends UpdateCompanion<TimetableSlot> {
         weekday = Value(weekday),
         subjectId = Value(subjectId),
         teacherId = Value(teacherId);
-  static Insertable<TimetableSlot> custom({
+  static Insertable<TimetableSlotsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -9885,7 +9895,7 @@ class TimetableSlotsCompanion extends UpdateCompanion<TimetableSlot> {
 }
 
 class $AssignmentsTable extends Assignments
-    with TableInfo<$AssignmentsTable, Assignment> {
+    with TableInfo<$AssignmentsTable, AssignmentsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -9977,7 +9987,7 @@ class $AssignmentsTable extends Assignments
   String get actualTableName => $name;
   static const String $name = 'assignments';
   @override
-  VerificationContext validateIntegrity(Insertable<Assignment> instance,
+  VerificationContext validateIntegrity(Insertable<AssignmentsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -10034,9 +10044,9 @@ class $AssignmentsTable extends Assignments
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Assignment map(Map<String, dynamic> data, {String? tablePrefix}) {
+  AssignmentsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Assignment(
+    return AssignmentsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -10066,7 +10076,7 @@ class $AssignmentsTable extends Assignments
   }
 }
 
-class Assignment extends DataClass implements Insertable<Assignment> {
+class AssignmentsData extends DataClass implements Insertable<AssignmentsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -10077,7 +10087,7 @@ class Assignment extends DataClass implements Insertable<Assignment> {
   final String? instructions;
   final String? fileUrl;
   final DateTime? dueDate;
-  const Assignment(
+  const AssignmentsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -10147,10 +10157,10 @@ class Assignment extends DataClass implements Insertable<Assignment> {
     );
   }
 
-  factory Assignment.fromJson(Map<String, dynamic> json,
+  factory AssignmentsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Assignment(
+    return AssignmentsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -10180,7 +10190,7 @@ class Assignment extends DataClass implements Insertable<Assignment> {
     };
   }
 
-  Assignment copyWith(
+  AssignmentsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -10191,7 +10201,7 @@ class Assignment extends DataClass implements Insertable<Assignment> {
           Value<String?> instructions = const Value.absent(),
           Value<String?> fileUrl = const Value.absent(),
           Value<DateTime?> dueDate = const Value.absent()}) =>
-      Assignment(
+      AssignmentsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -10205,8 +10215,8 @@ class Assignment extends DataClass implements Insertable<Assignment> {
         fileUrl: fileUrl.present ? fileUrl.value : this.fileUrl,
         dueDate: dueDate.present ? dueDate.value : this.dueDate,
       );
-  Assignment copyWithCompanion(AssignmentsCompanion data) {
-    return Assignment(
+  AssignmentsData copyWithCompanion(AssignmentsCompanion data) {
+    return AssignmentsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -10226,7 +10236,7 @@ class Assignment extends DataClass implements Insertable<Assignment> {
 
   @override
   String toString() {
-    return (StringBuffer('Assignment(')
+    return (StringBuffer('AssignmentsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -10247,7 +10257,7 @@ class Assignment extends DataClass implements Insertable<Assignment> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Assignment &&
+      (other is AssignmentsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -10260,7 +10270,7 @@ class Assignment extends DataClass implements Insertable<Assignment> {
           other.dueDate == this.dueDate);
 }
 
-class AssignmentsCompanion extends UpdateCompanion<Assignment> {
+class AssignmentsCompanion extends UpdateCompanion<AssignmentsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -10296,7 +10306,7 @@ class AssignmentsCompanion extends UpdateCompanion<Assignment> {
     this.dueDate = const Value.absent(),
   })  : title = Value(title),
         subjectId = Value(subjectId);
-  static Insertable<Assignment> custom({
+  static Insertable<AssignmentsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -10402,7 +10412,7 @@ class AssignmentsCompanion extends UpdateCompanion<Assignment> {
 }
 
 class $AssignmentDivisionsTable extends AssignmentDivisions
-    with TableInfo<$AssignmentDivisionsTable, AssignmentDivision> {
+    with TableInfo<$AssignmentDivisionsTable, AssignmentDivisionsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -10474,7 +10484,8 @@ class $AssignmentDivisionsTable extends AssignmentDivisions
   String get actualTableName => $name;
   static const String $name = 'assignment_divisions';
   @override
-  VerificationContext validateIntegrity(Insertable<AssignmentDivision> instance,
+  VerificationContext validateIntegrity(
+      Insertable<AssignmentDivisionsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -10523,9 +10534,10 @@ class $AssignmentDivisionsTable extends AssignmentDivisions
   @override
   Set<GeneratedColumn> get $primaryKey => {assignmentId, divisionId};
   @override
-  AssignmentDivision map(Map<String, dynamic> data, {String? tablePrefix}) {
+  AssignmentDivisionsData map(Map<String, dynamic> data,
+      {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return AssignmentDivision(
+    return AssignmentDivisionsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -10549,8 +10561,8 @@ class $AssignmentDivisionsTable extends AssignmentDivisions
   }
 }
 
-class AssignmentDivision extends DataClass
-    implements Insertable<AssignmentDivision> {
+class AssignmentDivisionsData extends DataClass
+    implements Insertable<AssignmentDivisionsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -10558,7 +10570,7 @@ class AssignmentDivision extends DataClass
   final DateTime? updatedAt;
   final int assignmentId;
   final int divisionId;
-  const AssignmentDivision(
+  const AssignmentDivisionsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -10607,10 +10619,10 @@ class AssignmentDivision extends DataClass
     );
   }
 
-  factory AssignmentDivision.fromJson(Map<String, dynamic> json,
+  factory AssignmentDivisionsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return AssignmentDivision(
+    return AssignmentDivisionsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -10634,7 +10646,7 @@ class AssignmentDivision extends DataClass
     };
   }
 
-  AssignmentDivision copyWith(
+  AssignmentDivisionsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -10642,7 +10654,7 @@ class AssignmentDivision extends DataClass
           Value<DateTime?> updatedAt = const Value.absent(),
           int? assignmentId,
           int? divisionId}) =>
-      AssignmentDivision(
+      AssignmentDivisionsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -10652,8 +10664,8 @@ class AssignmentDivision extends DataClass
         assignmentId: assignmentId ?? this.assignmentId,
         divisionId: divisionId ?? this.divisionId,
       );
-  AssignmentDivision copyWithCompanion(AssignmentDivisionsCompanion data) {
-    return AssignmentDivision(
+  AssignmentDivisionsData copyWithCompanion(AssignmentDivisionsCompanion data) {
+    return AssignmentDivisionsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -10671,7 +10683,7 @@ class AssignmentDivision extends DataClass
 
   @override
   String toString() {
-    return (StringBuffer('AssignmentDivision(')
+    return (StringBuffer('AssignmentDivisionsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -10689,7 +10701,7 @@ class AssignmentDivision extends DataClass
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is AssignmentDivision &&
+      (other is AssignmentDivisionsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -10699,7 +10711,8 @@ class AssignmentDivision extends DataClass
           other.divisionId == this.divisionId);
 }
 
-class AssignmentDivisionsCompanion extends UpdateCompanion<AssignmentDivision> {
+class AssignmentDivisionsCompanion
+    extends UpdateCompanion<AssignmentDivisionsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -10730,7 +10743,7 @@ class AssignmentDivisionsCompanion extends UpdateCompanion<AssignmentDivision> {
   })  : id = Value(id),
         assignmentId = Value(assignmentId),
         divisionId = Value(divisionId);
-  static Insertable<AssignmentDivision> custom({
+  static Insertable<AssignmentDivisionsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -10820,7 +10833,7 @@ class AssignmentDivisionsCompanion extends UpdateCompanion<AssignmentDivision> {
 }
 
 class $SubmissionsTable extends Submissions
-    with TableInfo<$SubmissionsTable, Submission> {
+    with TableInfo<$SubmissionsTable, SubmissionsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -10906,7 +10919,7 @@ class $SubmissionsTable extends Submissions
   String get actualTableName => $name;
   static const String $name = 'submissions';
   @override
-  VerificationContext validateIntegrity(Insertable<Submission> instance,
+  VerificationContext validateIntegrity(Insertable<SubmissionsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -10961,9 +10974,9 @@ class $SubmissionsTable extends Submissions
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Submission map(Map<String, dynamic> data, {String? tablePrefix}) {
+  SubmissionsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Submission(
+    return SubmissionsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -10991,7 +11004,7 @@ class $SubmissionsTable extends Submissions
   }
 }
 
-class Submission extends DataClass implements Insertable<Submission> {
+class SubmissionsData extends DataClass implements Insertable<SubmissionsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -11001,7 +11014,7 @@ class Submission extends DataClass implements Insertable<Submission> {
   final int studentId;
   final String? fileUrl;
   final DateTime? submittedAt;
-  const Submission(
+  const SubmissionsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -11064,10 +11077,10 @@ class Submission extends DataClass implements Insertable<Submission> {
     );
   }
 
-  factory Submission.fromJson(Map<String, dynamic> json,
+  factory SubmissionsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Submission(
+    return SubmissionsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -11095,7 +11108,7 @@ class Submission extends DataClass implements Insertable<Submission> {
     };
   }
 
-  Submission copyWith(
+  SubmissionsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -11105,7 +11118,7 @@ class Submission extends DataClass implements Insertable<Submission> {
           int? studentId,
           Value<String?> fileUrl = const Value.absent(),
           Value<DateTime?> submittedAt = const Value.absent()}) =>
-      Submission(
+      SubmissionsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -11117,8 +11130,8 @@ class Submission extends DataClass implements Insertable<Submission> {
         fileUrl: fileUrl.present ? fileUrl.value : this.fileUrl,
         submittedAt: submittedAt.present ? submittedAt.value : this.submittedAt,
       );
-  Submission copyWithCompanion(SubmissionsCompanion data) {
-    return Submission(
+  SubmissionsData copyWithCompanion(SubmissionsCompanion data) {
+    return SubmissionsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -11138,7 +11151,7 @@ class Submission extends DataClass implements Insertable<Submission> {
 
   @override
   String toString() {
-    return (StringBuffer('Submission(')
+    return (StringBuffer('SubmissionsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -11158,7 +11171,7 @@ class Submission extends DataClass implements Insertable<Submission> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Submission &&
+      (other is SubmissionsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -11170,7 +11183,7 @@ class Submission extends DataClass implements Insertable<Submission> {
           other.submittedAt == this.submittedAt);
 }
 
-class SubmissionsCompanion extends UpdateCompanion<Submission> {
+class SubmissionsCompanion extends UpdateCompanion<SubmissionsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -11203,7 +11216,7 @@ class SubmissionsCompanion extends UpdateCompanion<Submission> {
     this.submittedAt = const Value.absent(),
   })  : assignmentId = Value(assignmentId),
         studentId = Value(studentId);
-  static Insertable<Submission> custom({
+  static Insertable<SubmissionsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -11300,7 +11313,7 @@ class SubmissionsCompanion extends UpdateCompanion<Submission> {
   }
 }
 
-class $ExamsTable extends Exams with TableInfo<$ExamsTable, Exam> {
+class $ExamsTable extends Exams with TableInfo<$ExamsTable, ExamsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -11378,7 +11391,7 @@ class $ExamsTable extends Exams with TableInfo<$ExamsTable, Exam> {
   String get actualTableName => $name;
   static const String $name = 'exams';
   @override
-  VerificationContext validateIntegrity(Insertable<Exam> instance,
+  VerificationContext validateIntegrity(Insertable<ExamsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -11425,9 +11438,9 @@ class $ExamsTable extends Exams with TableInfo<$ExamsTable, Exam> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Exam map(Map<String, dynamic> data, {String? tablePrefix}) {
+  ExamsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Exam(
+    return ExamsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -11453,7 +11466,7 @@ class $ExamsTable extends Exams with TableInfo<$ExamsTable, Exam> {
   }
 }
 
-class Exam extends DataClass implements Insertable<Exam> {
+class ExamsData extends DataClass implements Insertable<ExamsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -11462,7 +11475,7 @@ class Exam extends DataClass implements Insertable<Exam> {
   final String name;
   final int classId;
   final DateTime? examDate;
-  const Exam(
+  const ExamsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -11518,10 +11531,10 @@ class Exam extends DataClass implements Insertable<Exam> {
     );
   }
 
-  factory Exam.fromJson(Map<String, dynamic> json,
+  factory ExamsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Exam(
+    return ExamsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -11547,7 +11560,7 @@ class Exam extends DataClass implements Insertable<Exam> {
     };
   }
 
-  Exam copyWith(
+  ExamsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -11556,7 +11569,7 @@ class Exam extends DataClass implements Insertable<Exam> {
           String? name,
           int? classId,
           Value<DateTime?> examDate = const Value.absent()}) =>
-      Exam(
+      ExamsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -11567,8 +11580,8 @@ class Exam extends DataClass implements Insertable<Exam> {
         classId: classId ?? this.classId,
         examDate: examDate.present ? examDate.value : this.examDate,
       );
-  Exam copyWithCompanion(ExamsCompanion data) {
-    return Exam(
+  ExamsData copyWithCompanion(ExamsCompanion data) {
+    return ExamsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -11584,7 +11597,7 @@ class Exam extends DataClass implements Insertable<Exam> {
 
   @override
   String toString() {
-    return (StringBuffer('Exam(')
+    return (StringBuffer('ExamsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -11603,7 +11616,7 @@ class Exam extends DataClass implements Insertable<Exam> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Exam &&
+      (other is ExamsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -11614,7 +11627,7 @@ class Exam extends DataClass implements Insertable<Exam> {
           other.examDate == this.examDate);
 }
 
-class ExamsCompanion extends UpdateCompanion<Exam> {
+class ExamsCompanion extends UpdateCompanion<ExamsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -11644,7 +11657,7 @@ class ExamsCompanion extends UpdateCompanion<Exam> {
     this.examDate = const Value.absent(),
   })  : name = Value(name),
         classId = Value(classId);
-  static Insertable<Exam> custom({
+  static Insertable<ExamsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -11734,7 +11747,7 @@ class ExamsCompanion extends UpdateCompanion<Exam> {
 }
 
 class $ExamSubjectsTable extends ExamSubjects
-    with TableInfo<$ExamSubjectsTable, ExamSubject> {
+    with TableInfo<$ExamSubjectsTable, ExamSubjectsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -11819,7 +11832,7 @@ class $ExamSubjectsTable extends ExamSubjects
   String get actualTableName => $name;
   static const String $name = 'exam_subjects';
   @override
-  VerificationContext validateIntegrity(Insertable<ExamSubject> instance,
+  VerificationContext validateIntegrity(Insertable<ExamSubjectsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -11870,9 +11883,9 @@ class $ExamSubjectsTable extends ExamSubjects
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  ExamSubject map(Map<String, dynamic> data, {String? tablePrefix}) {
+  ExamSubjectsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return ExamSubject(
+    return ExamSubjectsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -11900,7 +11913,8 @@ class $ExamSubjectsTable extends ExamSubjects
   }
 }
 
-class ExamSubject extends DataClass implements Insertable<ExamSubject> {
+class ExamSubjectsData extends DataClass
+    implements Insertable<ExamSubjectsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -11910,7 +11924,7 @@ class ExamSubject extends DataClass implements Insertable<ExamSubject> {
   final int subjectId;
   final int? maxMarks;
   final int? passMarks;
-  const ExamSubject(
+  const ExamSubjectsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -11973,10 +11987,10 @@ class ExamSubject extends DataClass implements Insertable<ExamSubject> {
     );
   }
 
-  factory ExamSubject.fromJson(Map<String, dynamic> json,
+  factory ExamSubjectsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return ExamSubject(
+    return ExamSubjectsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -12004,7 +12018,7 @@ class ExamSubject extends DataClass implements Insertable<ExamSubject> {
     };
   }
 
-  ExamSubject copyWith(
+  ExamSubjectsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -12014,7 +12028,7 @@ class ExamSubject extends DataClass implements Insertable<ExamSubject> {
           int? subjectId,
           Value<int?> maxMarks = const Value.absent(),
           Value<int?> passMarks = const Value.absent()}) =>
-      ExamSubject(
+      ExamSubjectsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -12026,8 +12040,8 @@ class ExamSubject extends DataClass implements Insertable<ExamSubject> {
         maxMarks: maxMarks.present ? maxMarks.value : this.maxMarks,
         passMarks: passMarks.present ? passMarks.value : this.passMarks,
       );
-  ExamSubject copyWithCompanion(ExamSubjectsCompanion data) {
-    return ExamSubject(
+  ExamSubjectsData copyWithCompanion(ExamSubjectsCompanion data) {
+    return ExamSubjectsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -12044,7 +12058,7 @@ class ExamSubject extends DataClass implements Insertable<ExamSubject> {
 
   @override
   String toString() {
-    return (StringBuffer('ExamSubject(')
+    return (StringBuffer('ExamSubjectsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -12064,7 +12078,7 @@ class ExamSubject extends DataClass implements Insertable<ExamSubject> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is ExamSubject &&
+      (other is ExamSubjectsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -12076,7 +12090,7 @@ class ExamSubject extends DataClass implements Insertable<ExamSubject> {
           other.passMarks == this.passMarks);
 }
 
-class ExamSubjectsCompanion extends UpdateCompanion<ExamSubject> {
+class ExamSubjectsCompanion extends UpdateCompanion<ExamSubjectsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -12109,7 +12123,7 @@ class ExamSubjectsCompanion extends UpdateCompanion<ExamSubject> {
     this.passMarks = const Value.absent(),
   })  : examId = Value(examId),
         subjectId = Value(subjectId);
-  static Insertable<ExamSubject> custom({
+  static Insertable<ExamSubjectsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -12206,7 +12220,7 @@ class ExamSubjectsCompanion extends UpdateCompanion<ExamSubject> {
   }
 }
 
-class $MarksTable extends Marks with TableInfo<$MarksTable, Mark> {
+class $MarksTable extends Marks with TableInfo<$MarksTable, MarksData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -12296,7 +12310,7 @@ class $MarksTable extends Marks with TableInfo<$MarksTable, Mark> {
   String get actualTableName => $name;
   static const String $name = 'marks';
   @override
-  VerificationContext validateIntegrity(Insertable<Mark> instance,
+  VerificationContext validateIntegrity(Insertable<MarksData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -12351,9 +12365,9 @@ class $MarksTable extends Marks with TableInfo<$MarksTable, Mark> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Mark map(Map<String, dynamic> data, {String? tablePrefix}) {
+  MarksData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Mark(
+    return MarksData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -12381,7 +12395,7 @@ class $MarksTable extends Marks with TableInfo<$MarksTable, Mark> {
   }
 }
 
-class Mark extends DataClass implements Insertable<Mark> {
+class MarksData extends DataClass implements Insertable<MarksData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -12391,7 +12405,7 @@ class Mark extends DataClass implements Insertable<Mark> {
   final int studentId;
   final int? marksObtained;
   final bool isAbsent;
-  const Mark(
+  const MarksData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -12450,10 +12464,10 @@ class Mark extends DataClass implements Insertable<Mark> {
     );
   }
 
-  factory Mark.fromJson(Map<String, dynamic> json,
+  factory MarksData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Mark(
+    return MarksData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -12481,7 +12495,7 @@ class Mark extends DataClass implements Insertable<Mark> {
     };
   }
 
-  Mark copyWith(
+  MarksData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -12491,7 +12505,7 @@ class Mark extends DataClass implements Insertable<Mark> {
           int? studentId,
           Value<int?> marksObtained = const Value.absent(),
           bool? isAbsent}) =>
-      Mark(
+      MarksData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -12504,8 +12518,8 @@ class Mark extends DataClass implements Insertable<Mark> {
             marksObtained.present ? marksObtained.value : this.marksObtained,
         isAbsent: isAbsent ?? this.isAbsent,
       );
-  Mark copyWithCompanion(MarksCompanion data) {
-    return Mark(
+  MarksData copyWithCompanion(MarksCompanion data) {
+    return MarksData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -12526,7 +12540,7 @@ class Mark extends DataClass implements Insertable<Mark> {
 
   @override
   String toString() {
-    return (StringBuffer('Mark(')
+    return (StringBuffer('MarksData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -12546,7 +12560,7 @@ class Mark extends DataClass implements Insertable<Mark> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Mark &&
+      (other is MarksData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -12558,7 +12572,7 @@ class Mark extends DataClass implements Insertable<Mark> {
           other.isAbsent == this.isAbsent);
 }
 
-class MarksCompanion extends UpdateCompanion<Mark> {
+class MarksCompanion extends UpdateCompanion<MarksData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -12591,7 +12605,7 @@ class MarksCompanion extends UpdateCompanion<Mark> {
     this.isAbsent = const Value.absent(),
   })  : examSubjectId = Value(examSubjectId),
         studentId = Value(studentId);
-  static Insertable<Mark> custom({
+  static Insertable<MarksData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -12688,7 +12702,7 @@ class MarksCompanion extends UpdateCompanion<Mark> {
   }
 }
 
-class $CoursesTable extends Courses with TableInfo<$CoursesTable, Course> {
+class $CoursesTable extends Courses with TableInfo<$CoursesTable, CoursesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -12763,7 +12777,7 @@ class $CoursesTable extends Courses with TableInfo<$CoursesTable, Course> {
   String get actualTableName => $name;
   static const String $name = 'courses';
   @override
-  VerificationContext validateIntegrity(Insertable<Course> instance,
+  VerificationContext validateIntegrity(Insertable<CoursesData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -12812,9 +12826,9 @@ class $CoursesTable extends Courses with TableInfo<$CoursesTable, Course> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Course map(Map<String, dynamic> data, {String? tablePrefix}) {
+  CoursesData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Course(
+    return CoursesData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -12840,7 +12854,7 @@ class $CoursesTable extends Courses with TableInfo<$CoursesTable, Course> {
   }
 }
 
-class Course extends DataClass implements Insertable<Course> {
+class CoursesData extends DataClass implements Insertable<CoursesData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -12849,7 +12863,7 @@ class Course extends DataClass implements Insertable<Course> {
   final int? departmentId;
   final String name;
   final int? semesterCount;
-  const Course(
+  const CoursesData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -12909,10 +12923,10 @@ class Course extends DataClass implements Insertable<Course> {
     );
   }
 
-  factory Course.fromJson(Map<String, dynamic> json,
+  factory CoursesData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Course(
+    return CoursesData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -12938,7 +12952,7 @@ class Course extends DataClass implements Insertable<Course> {
     };
   }
 
-  Course copyWith(
+  CoursesData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -12947,7 +12961,7 @@ class Course extends DataClass implements Insertable<Course> {
           Value<int?> departmentId = const Value.absent(),
           String? name,
           Value<int?> semesterCount = const Value.absent()}) =>
-      Course(
+      CoursesData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -12960,8 +12974,8 @@ class Course extends DataClass implements Insertable<Course> {
         semesterCount:
             semesterCount.present ? semesterCount.value : this.semesterCount,
       );
-  Course copyWithCompanion(CoursesCompanion data) {
-    return Course(
+  CoursesData copyWithCompanion(CoursesCompanion data) {
+    return CoursesData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -12981,7 +12995,7 @@ class Course extends DataClass implements Insertable<Course> {
 
   @override
   String toString() {
-    return (StringBuffer('Course(')
+    return (StringBuffer('CoursesData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -13000,7 +13014,7 @@ class Course extends DataClass implements Insertable<Course> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Course &&
+      (other is CoursesData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -13011,7 +13025,7 @@ class Course extends DataClass implements Insertable<Course> {
           other.semesterCount == this.semesterCount);
 }
 
-class CoursesCompanion extends UpdateCompanion<Course> {
+class CoursesCompanion extends UpdateCompanion<CoursesData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -13040,7 +13054,7 @@ class CoursesCompanion extends UpdateCompanion<Course> {
     required String name,
     this.semesterCount = const Value.absent(),
   }) : name = Value(name);
-  static Insertable<Course> custom({
+  static Insertable<CoursesData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -13130,7 +13144,7 @@ class CoursesCompanion extends UpdateCompanion<Course> {
 }
 
 class $SemestersTable extends Semesters
-    with TableInfo<$SemestersTable, Semester> {
+    with TableInfo<$SemestersTable, SemestersData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -13199,7 +13213,7 @@ class $SemestersTable extends Semesters
   String get actualTableName => $name;
   static const String $name = 'semesters';
   @override
-  VerificationContext validateIntegrity(Insertable<Semester> instance,
+  VerificationContext validateIntegrity(Insertable<SemestersData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -13242,9 +13256,9 @@ class $SemestersTable extends Semesters
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Semester map(Map<String, dynamic> data, {String? tablePrefix}) {
+  SemestersData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Semester(
+    return SemestersData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -13268,7 +13282,7 @@ class $SemestersTable extends Semesters
   }
 }
 
-class Semester extends DataClass implements Insertable<Semester> {
+class SemestersData extends DataClass implements Insertable<SemestersData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -13276,7 +13290,7 @@ class Semester extends DataClass implements Insertable<Semester> {
   final DateTime? updatedAt;
   final int courseId;
   final int? semesterNo;
-  const Semester(
+  const SemestersData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -13329,10 +13343,10 @@ class Semester extends DataClass implements Insertable<Semester> {
     );
   }
 
-  factory Semester.fromJson(Map<String, dynamic> json,
+  factory SemestersData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Semester(
+    return SemestersData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -13356,7 +13370,7 @@ class Semester extends DataClass implements Insertable<Semester> {
     };
   }
 
-  Semester copyWith(
+  SemestersData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -13364,7 +13378,7 @@ class Semester extends DataClass implements Insertable<Semester> {
           Value<DateTime?> updatedAt = const Value.absent(),
           int? courseId,
           Value<int?> semesterNo = const Value.absent()}) =>
-      Semester(
+      SemestersData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -13374,8 +13388,8 @@ class Semester extends DataClass implements Insertable<Semester> {
         courseId: courseId ?? this.courseId,
         semesterNo: semesterNo.present ? semesterNo.value : this.semesterNo,
       );
-  Semester copyWithCompanion(SemestersCompanion data) {
-    return Semester(
+  SemestersData copyWithCompanion(SemestersCompanion data) {
+    return SemestersData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -13391,7 +13405,7 @@ class Semester extends DataClass implements Insertable<Semester> {
 
   @override
   String toString() {
-    return (StringBuffer('Semester(')
+    return (StringBuffer('SemestersData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -13409,7 +13423,7 @@ class Semester extends DataClass implements Insertable<Semester> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Semester &&
+      (other is SemestersData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -13419,7 +13433,7 @@ class Semester extends DataClass implements Insertable<Semester> {
           other.semesterNo == this.semesterNo);
 }
 
-class SemestersCompanion extends UpdateCompanion<Semester> {
+class SemestersCompanion extends UpdateCompanion<SemestersData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -13445,7 +13459,7 @@ class SemestersCompanion extends UpdateCompanion<Semester> {
     required int courseId,
     this.semesterNo = const Value.absent(),
   }) : courseId = Value(courseId);
-  static Insertable<Semester> custom({
+  static Insertable<SemestersData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -13527,7 +13541,7 @@ class SemestersCompanion extends UpdateCompanion<Semester> {
 }
 
 class $CourseSubjectsTable extends CourseSubjects
-    with TableInfo<$CourseSubjectsTable, CourseSubject> {
+    with TableInfo<$CourseSubjectsTable, CourseSubjectsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -13606,7 +13620,7 @@ class $CourseSubjectsTable extends CourseSubjects
   String get actualTableName => $name;
   static const String $name = 'course_subjects';
   @override
-  VerificationContext validateIntegrity(Insertable<CourseSubject> instance,
+  VerificationContext validateIntegrity(Insertable<CourseSubjectsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -13655,9 +13669,9 @@ class $CourseSubjectsTable extends CourseSubjects
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  CourseSubject map(Map<String, dynamic> data, {String? tablePrefix}) {
+  CourseSubjectsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return CourseSubject(
+    return CourseSubjectsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -13683,7 +13697,8 @@ class $CourseSubjectsTable extends CourseSubjects
   }
 }
 
-class CourseSubject extends DataClass implements Insertable<CourseSubject> {
+class CourseSubjectsData extends DataClass
+    implements Insertable<CourseSubjectsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -13692,7 +13707,7 @@ class CourseSubject extends DataClass implements Insertable<CourseSubject> {
   final int semesterId;
   final int subjectId;
   final int? credits;
-  const CourseSubject(
+  const CourseSubjectsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -13748,10 +13763,10 @@ class CourseSubject extends DataClass implements Insertable<CourseSubject> {
     );
   }
 
-  factory CourseSubject.fromJson(Map<String, dynamic> json,
+  factory CourseSubjectsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return CourseSubject(
+    return CourseSubjectsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -13777,7 +13792,7 @@ class CourseSubject extends DataClass implements Insertable<CourseSubject> {
     };
   }
 
-  CourseSubject copyWith(
+  CourseSubjectsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -13786,7 +13801,7 @@ class CourseSubject extends DataClass implements Insertable<CourseSubject> {
           int? semesterId,
           int? subjectId,
           Value<int?> credits = const Value.absent()}) =>
-      CourseSubject(
+      CourseSubjectsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -13797,8 +13812,8 @@ class CourseSubject extends DataClass implements Insertable<CourseSubject> {
         subjectId: subjectId ?? this.subjectId,
         credits: credits.present ? credits.value : this.credits,
       );
-  CourseSubject copyWithCompanion(CourseSubjectsCompanion data) {
-    return CourseSubject(
+  CourseSubjectsData copyWithCompanion(CourseSubjectsCompanion data) {
+    return CourseSubjectsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -13815,7 +13830,7 @@ class CourseSubject extends DataClass implements Insertable<CourseSubject> {
 
   @override
   String toString() {
-    return (StringBuffer('CourseSubject(')
+    return (StringBuffer('CourseSubjectsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -13834,7 +13849,7 @@ class CourseSubject extends DataClass implements Insertable<CourseSubject> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is CourseSubject &&
+      (other is CourseSubjectsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -13845,7 +13860,7 @@ class CourseSubject extends DataClass implements Insertable<CourseSubject> {
           other.credits == this.credits);
 }
 
-class CourseSubjectsCompanion extends UpdateCompanion<CourseSubject> {
+class CourseSubjectsCompanion extends UpdateCompanion<CourseSubjectsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -13875,7 +13890,7 @@ class CourseSubjectsCompanion extends UpdateCompanion<CourseSubject> {
     this.credits = const Value.absent(),
   })  : semesterId = Value(semesterId),
         subjectId = Value(subjectId);
-  static Insertable<CourseSubject> custom({
+  static Insertable<CourseSubjectsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -13965,7 +13980,7 @@ class CourseSubjectsCompanion extends UpdateCompanion<CourseSubject> {
 }
 
 class $ElectiveChoicesTable extends ElectiveChoices
-    with TableInfo<$ElectiveChoicesTable, ElectiveChoice> {
+    with TableInfo<$ElectiveChoicesTable, ElectiveChoicesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -14037,7 +14052,8 @@ class $ElectiveChoicesTable extends ElectiveChoices
   String get actualTableName => $name;
   static const String $name = 'elective_choices';
   @override
-  VerificationContext validateIntegrity(Insertable<ElectiveChoice> instance,
+  VerificationContext validateIntegrity(
+      Insertable<ElectiveChoicesData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -14082,9 +14098,9 @@ class $ElectiveChoicesTable extends ElectiveChoices
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  ElectiveChoice map(Map<String, dynamic> data, {String? tablePrefix}) {
+  ElectiveChoicesData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return ElectiveChoice(
+    return ElectiveChoicesData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -14108,7 +14124,8 @@ class $ElectiveChoicesTable extends ElectiveChoices
   }
 }
 
-class ElectiveChoice extends DataClass implements Insertable<ElectiveChoice> {
+class ElectiveChoicesData extends DataClass
+    implements Insertable<ElectiveChoicesData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -14116,7 +14133,7 @@ class ElectiveChoice extends DataClass implements Insertable<ElectiveChoice> {
   final DateTime? updatedAt;
   final int studentId;
   final int courseSubjectId;
-  const ElectiveChoice(
+  const ElectiveChoicesData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -14165,10 +14182,10 @@ class ElectiveChoice extends DataClass implements Insertable<ElectiveChoice> {
     );
   }
 
-  factory ElectiveChoice.fromJson(Map<String, dynamic> json,
+  factory ElectiveChoicesData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return ElectiveChoice(
+    return ElectiveChoicesData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -14192,7 +14209,7 @@ class ElectiveChoice extends DataClass implements Insertable<ElectiveChoice> {
     };
   }
 
-  ElectiveChoice copyWith(
+  ElectiveChoicesData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -14200,7 +14217,7 @@ class ElectiveChoice extends DataClass implements Insertable<ElectiveChoice> {
           Value<DateTime?> updatedAt = const Value.absent(),
           int? studentId,
           int? courseSubjectId}) =>
-      ElectiveChoice(
+      ElectiveChoicesData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -14210,8 +14227,8 @@ class ElectiveChoice extends DataClass implements Insertable<ElectiveChoice> {
         studentId: studentId ?? this.studentId,
         courseSubjectId: courseSubjectId ?? this.courseSubjectId,
       );
-  ElectiveChoice copyWithCompanion(ElectiveChoicesCompanion data) {
-    return ElectiveChoice(
+  ElectiveChoicesData copyWithCompanion(ElectiveChoicesCompanion data) {
+    return ElectiveChoicesData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -14228,7 +14245,7 @@ class ElectiveChoice extends DataClass implements Insertable<ElectiveChoice> {
 
   @override
   String toString() {
-    return (StringBuffer('ElectiveChoice(')
+    return (StringBuffer('ElectiveChoicesData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -14246,7 +14263,7 @@ class ElectiveChoice extends DataClass implements Insertable<ElectiveChoice> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is ElectiveChoice &&
+      (other is ElectiveChoicesData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -14256,7 +14273,7 @@ class ElectiveChoice extends DataClass implements Insertable<ElectiveChoice> {
           other.courseSubjectId == this.courseSubjectId);
 }
 
-class ElectiveChoicesCompanion extends UpdateCompanion<ElectiveChoice> {
+class ElectiveChoicesCompanion extends UpdateCompanion<ElectiveChoicesData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -14283,7 +14300,7 @@ class ElectiveChoicesCompanion extends UpdateCompanion<ElectiveChoice> {
     required int courseSubjectId,
   })  : studentId = Value(studentId),
         courseSubjectId = Value(courseSubjectId);
-  static Insertable<ElectiveChoice> custom({
+  static Insertable<ElectiveChoicesData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -14365,7 +14382,7 @@ class ElectiveChoicesCompanion extends UpdateCompanion<ElectiveChoice> {
 }
 
 class $AssessmentsTable extends Assessments
-    with TableInfo<$AssessmentsTable, Assessment> {
+    with TableInfo<$AssessmentsTable, AssessmentsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -14464,7 +14481,7 @@ class $AssessmentsTable extends Assessments
   String get actualTableName => $name;
   static const String $name = 'assessments';
   @override
-  VerificationContext validateIntegrity(Insertable<Assessment> instance,
+  VerificationContext validateIntegrity(Insertable<AssessmentsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -14529,9 +14546,9 @@ class $AssessmentsTable extends Assessments
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Assessment map(Map<String, dynamic> data, {String? tablePrefix}) {
+  AssessmentsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Assessment(
+    return AssessmentsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -14563,7 +14580,7 @@ class $AssessmentsTable extends Assessments
   }
 }
 
-class Assessment extends DataClass implements Insertable<Assessment> {
+class AssessmentsData extends DataClass implements Insertable<AssessmentsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -14575,7 +14592,7 @@ class Assessment extends DataClass implements Insertable<Assessment> {
   final int? externalMarks;
   final int? attemptNo;
   final String? result;
-  const Assessment(
+  const AssessmentsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -14651,10 +14668,10 @@ class Assessment extends DataClass implements Insertable<Assessment> {
     );
   }
 
-  factory Assessment.fromJson(Map<String, dynamic> json,
+  factory AssessmentsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Assessment(
+    return AssessmentsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -14686,7 +14703,7 @@ class Assessment extends DataClass implements Insertable<Assessment> {
     };
   }
 
-  Assessment copyWith(
+  AssessmentsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -14698,7 +14715,7 @@ class Assessment extends DataClass implements Insertable<Assessment> {
           Value<int?> externalMarks = const Value.absent(),
           Value<int?> attemptNo = const Value.absent(),
           Value<String?> result = const Value.absent()}) =>
-      Assessment(
+      AssessmentsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -14714,8 +14731,8 @@ class Assessment extends DataClass implements Insertable<Assessment> {
         attemptNo: attemptNo.present ? attemptNo.value : this.attemptNo,
         result: result.present ? result.value : this.result,
       );
-  Assessment copyWithCompanion(AssessmentsCompanion data) {
-    return Assessment(
+  AssessmentsData copyWithCompanion(AssessmentsCompanion data) {
+    return AssessmentsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -14740,7 +14757,7 @@ class Assessment extends DataClass implements Insertable<Assessment> {
 
   @override
   String toString() {
-    return (StringBuffer('Assessment(')
+    return (StringBuffer('AssessmentsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -14772,7 +14789,7 @@ class Assessment extends DataClass implements Insertable<Assessment> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Assessment &&
+      (other is AssessmentsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -14786,7 +14803,7 @@ class Assessment extends DataClass implements Insertable<Assessment> {
           other.result == this.result);
 }
 
-class AssessmentsCompanion extends UpdateCompanion<Assessment> {
+class AssessmentsCompanion extends UpdateCompanion<AssessmentsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -14825,7 +14842,7 @@ class AssessmentsCompanion extends UpdateCompanion<Assessment> {
     this.result = const Value.absent(),
   })  : studentId = Value(studentId),
         courseSubjectId = Value(courseSubjectId);
-  static Insertable<Assessment> custom({
+  static Insertable<AssessmentsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -14938,7 +14955,8 @@ class AssessmentsCompanion extends UpdateCompanion<Assessment> {
   }
 }
 
-class $BacklogsTable extends Backlogs with TableInfo<$BacklogsTable, Backlog> {
+class $BacklogsTable extends Backlogs
+    with TableInfo<$BacklogsTable, BacklogsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -15010,7 +15028,7 @@ class $BacklogsTable extends Backlogs with TableInfo<$BacklogsTable, Backlog> {
   String get actualTableName => $name;
   static const String $name = 'backlogs';
   @override
-  VerificationContext validateIntegrity(Insertable<Backlog> instance,
+  VerificationContext validateIntegrity(Insertable<BacklogsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -15055,9 +15073,9 @@ class $BacklogsTable extends Backlogs with TableInfo<$BacklogsTable, Backlog> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Backlog map(Map<String, dynamic> data, {String? tablePrefix}) {
+  BacklogsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Backlog(
+    return BacklogsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -15081,7 +15099,7 @@ class $BacklogsTable extends Backlogs with TableInfo<$BacklogsTable, Backlog> {
   }
 }
 
-class Backlog extends DataClass implements Insertable<Backlog> {
+class BacklogsData extends DataClass implements Insertable<BacklogsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -15089,7 +15107,7 @@ class Backlog extends DataClass implements Insertable<Backlog> {
   final DateTime? updatedAt;
   final int studentId;
   final int courseSubjectId;
-  const Backlog(
+  const BacklogsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -15138,10 +15156,10 @@ class Backlog extends DataClass implements Insertable<Backlog> {
     );
   }
 
-  factory Backlog.fromJson(Map<String, dynamic> json,
+  factory BacklogsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Backlog(
+    return BacklogsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -15165,7 +15183,7 @@ class Backlog extends DataClass implements Insertable<Backlog> {
     };
   }
 
-  Backlog copyWith(
+  BacklogsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -15173,7 +15191,7 @@ class Backlog extends DataClass implements Insertable<Backlog> {
           Value<DateTime?> updatedAt = const Value.absent(),
           int? studentId,
           int? courseSubjectId}) =>
-      Backlog(
+      BacklogsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -15183,8 +15201,8 @@ class Backlog extends DataClass implements Insertable<Backlog> {
         studentId: studentId ?? this.studentId,
         courseSubjectId: courseSubjectId ?? this.courseSubjectId,
       );
-  Backlog copyWithCompanion(BacklogsCompanion data) {
-    return Backlog(
+  BacklogsData copyWithCompanion(BacklogsCompanion data) {
+    return BacklogsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -15201,7 +15219,7 @@ class Backlog extends DataClass implements Insertable<Backlog> {
 
   @override
   String toString() {
-    return (StringBuffer('Backlog(')
+    return (StringBuffer('BacklogsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -15219,7 +15237,7 @@ class Backlog extends DataClass implements Insertable<Backlog> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Backlog &&
+      (other is BacklogsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -15229,7 +15247,7 @@ class Backlog extends DataClass implements Insertable<Backlog> {
           other.courseSubjectId == this.courseSubjectId);
 }
 
-class BacklogsCompanion extends UpdateCompanion<Backlog> {
+class BacklogsCompanion extends UpdateCompanion<BacklogsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -15256,7 +15274,7 @@ class BacklogsCompanion extends UpdateCompanion<Backlog> {
     required int courseSubjectId,
   })  : studentId = Value(studentId),
         courseSubjectId = Value(courseSubjectId);
-  static Insertable<Backlog> custom({
+  static Insertable<BacklogsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -15338,7 +15356,7 @@ class BacklogsCompanion extends UpdateCompanion<Backlog> {
 }
 
 class $PlacementDrivesTable extends PlacementDrives
-    with TableInfo<$PlacementDrivesTable, PlacementDrive> {
+    with TableInfo<$PlacementDrivesTable, PlacementDrivesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -15428,7 +15446,8 @@ class $PlacementDrivesTable extends PlacementDrives
   String get actualTableName => $name;
   static const String $name = 'placement_drives';
   @override
-  VerificationContext validateIntegrity(Insertable<PlacementDrive> instance,
+  VerificationContext validateIntegrity(
+      Insertable<PlacementDrivesData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -15487,9 +15506,9 @@ class $PlacementDrivesTable extends PlacementDrives
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  PlacementDrive map(Map<String, dynamic> data, {String? tablePrefix}) {
+  PlacementDrivesData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return PlacementDrive(
+    return PlacementDrivesData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -15519,7 +15538,8 @@ class $PlacementDrivesTable extends PlacementDrives
   }
 }
 
-class PlacementDrive extends DataClass implements Insertable<PlacementDrive> {
+class PlacementDrivesData extends DataClass
+    implements Insertable<PlacementDrivesData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -15530,7 +15550,7 @@ class PlacementDrive extends DataClass implements Insertable<PlacementDrive> {
   final String? eligibility;
   final DateTime? driveDate;
   final double? packageLpa;
-  const PlacementDrive(
+  const PlacementDrivesData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -15604,10 +15624,10 @@ class PlacementDrive extends DataClass implements Insertable<PlacementDrive> {
     );
   }
 
-  factory PlacementDrive.fromJson(Map<String, dynamic> json,
+  factory PlacementDrivesData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return PlacementDrive(
+    return PlacementDrivesData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -15637,7 +15657,7 @@ class PlacementDrive extends DataClass implements Insertable<PlacementDrive> {
     };
   }
 
-  PlacementDrive copyWith(
+  PlacementDrivesData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -15648,7 +15668,7 @@ class PlacementDrive extends DataClass implements Insertable<PlacementDrive> {
           Value<String?> eligibility = const Value.absent(),
           Value<DateTime?> driveDate = const Value.absent(),
           Value<double?> packageLpa = const Value.absent()}) =>
-      PlacementDrive(
+      PlacementDrivesData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -15661,8 +15681,8 @@ class PlacementDrive extends DataClass implements Insertable<PlacementDrive> {
         driveDate: driveDate.present ? driveDate.value : this.driveDate,
         packageLpa: packageLpa.present ? packageLpa.value : this.packageLpa,
       );
-  PlacementDrive copyWithCompanion(PlacementDrivesCompanion data) {
-    return PlacementDrive(
+  PlacementDrivesData copyWithCompanion(PlacementDrivesCompanion data) {
+    return PlacementDrivesData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -15683,7 +15703,7 @@ class PlacementDrive extends DataClass implements Insertable<PlacementDrive> {
 
   @override
   String toString() {
-    return (StringBuffer('PlacementDrive(')
+    return (StringBuffer('PlacementDrivesData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -15704,7 +15724,7 @@ class PlacementDrive extends DataClass implements Insertable<PlacementDrive> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is PlacementDrive &&
+      (other is PlacementDrivesData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -15717,7 +15737,7 @@ class PlacementDrive extends DataClass implements Insertable<PlacementDrive> {
           other.packageLpa == this.packageLpa);
 }
 
-class PlacementDrivesCompanion extends UpdateCompanion<PlacementDrive> {
+class PlacementDrivesCompanion extends UpdateCompanion<PlacementDrivesData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -15752,7 +15772,7 @@ class PlacementDrivesCompanion extends UpdateCompanion<PlacementDrive> {
     this.driveDate = const Value.absent(),
     this.packageLpa = const Value.absent(),
   }) : companyName = Value(companyName);
-  static Insertable<PlacementDrive> custom({
+  static Insertable<PlacementDrivesData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -15858,7 +15878,7 @@ class PlacementDrivesCompanion extends UpdateCompanion<PlacementDrive> {
 }
 
 class $PlacementApplicationsTable extends PlacementApplications
-    with TableInfo<$PlacementApplicationsTable, PlacementApplication> {
+    with TableInfo<$PlacementApplicationsTable, PlacementApplicationsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -15937,7 +15957,7 @@ class $PlacementApplicationsTable extends PlacementApplications
   static const String $name = 'placement_applications';
   @override
   VerificationContext validateIntegrity(
-      Insertable<PlacementApplication> instance,
+      Insertable<PlacementApplicationsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -15984,9 +16004,10 @@ class $PlacementApplicationsTable extends PlacementApplications
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  PlacementApplication map(Map<String, dynamic> data, {String? tablePrefix}) {
+  PlacementApplicationsData map(Map<String, dynamic> data,
+      {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return PlacementApplication(
+    return PlacementApplicationsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -16012,8 +16033,8 @@ class $PlacementApplicationsTable extends PlacementApplications
   }
 }
 
-class PlacementApplication extends DataClass
-    implements Insertable<PlacementApplication> {
+class PlacementApplicationsData extends DataClass
+    implements Insertable<PlacementApplicationsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -16022,7 +16043,7 @@ class PlacementApplication extends DataClass
   final int studentId;
   final int driveId;
   final String? status;
-  const PlacementApplication(
+  const PlacementApplicationsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -16077,10 +16098,10 @@ class PlacementApplication extends DataClass
     );
   }
 
-  factory PlacementApplication.fromJson(Map<String, dynamic> json,
+  factory PlacementApplicationsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return PlacementApplication(
+    return PlacementApplicationsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -16106,7 +16127,7 @@ class PlacementApplication extends DataClass
     };
   }
 
-  PlacementApplication copyWith(
+  PlacementApplicationsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -16115,7 +16136,7 @@ class PlacementApplication extends DataClass
           int? studentId,
           int? driveId,
           Value<String?> status = const Value.absent()}) =>
-      PlacementApplication(
+      PlacementApplicationsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -16126,8 +16147,9 @@ class PlacementApplication extends DataClass
         driveId: driveId ?? this.driveId,
         status: status.present ? status.value : this.status,
       );
-  PlacementApplication copyWithCompanion(PlacementApplicationsCompanion data) {
-    return PlacementApplication(
+  PlacementApplicationsData copyWithCompanion(
+      PlacementApplicationsCompanion data) {
+    return PlacementApplicationsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -16143,7 +16165,7 @@ class PlacementApplication extends DataClass
 
   @override
   String toString() {
-    return (StringBuffer('PlacementApplication(')
+    return (StringBuffer('PlacementApplicationsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -16162,7 +16184,7 @@ class PlacementApplication extends DataClass
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is PlacementApplication &&
+      (other is PlacementApplicationsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -16174,7 +16196,7 @@ class PlacementApplication extends DataClass
 }
 
 class PlacementApplicationsCompanion
-    extends UpdateCompanion<PlacementApplication> {
+    extends UpdateCompanion<PlacementApplicationsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -16204,7 +16226,7 @@ class PlacementApplicationsCompanion
     this.status = const Value.absent(),
   })  : studentId = Value(studentId),
         driveId = Value(driveId);
-  static Insertable<PlacementApplication> custom({
+  static Insertable<PlacementApplicationsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -16729,7 +16751,7 @@ class AlumniCompanion extends UpdateCompanion<AlumniData> {
 }
 
 class $FeeStructuresTable extends FeeStructures
-    with TableInfo<$FeeStructuresTable, FeeStructure> {
+    with TableInfo<$FeeStructuresTable, FeeStructuresData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -16807,7 +16829,7 @@ class $FeeStructuresTable extends FeeStructures
   String get actualTableName => $name;
   static const String $name = 'fee_structures';
   @override
-  VerificationContext validateIntegrity(Insertable<FeeStructure> instance,
+  VerificationContext validateIntegrity(Insertable<FeeStructuresData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -16854,9 +16876,9 @@ class $FeeStructuresTable extends FeeStructures
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  FeeStructure map(Map<String, dynamic> data, {String? tablePrefix}) {
+  FeeStructuresData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return FeeStructure(
+    return FeeStructuresData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -16882,7 +16904,8 @@ class $FeeStructuresTable extends FeeStructures
   }
 }
 
-class FeeStructure extends DataClass implements Insertable<FeeStructure> {
+class FeeStructuresData extends DataClass
+    implements Insertable<FeeStructuresData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -16891,7 +16914,7 @@ class FeeStructure extends DataClass implements Insertable<FeeStructure> {
   final String feeHead;
   final int classId;
   final double? amount;
-  const FeeStructure(
+  const FeeStructuresData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -16946,10 +16969,10 @@ class FeeStructure extends DataClass implements Insertable<FeeStructure> {
     );
   }
 
-  factory FeeStructure.fromJson(Map<String, dynamic> json,
+  factory FeeStructuresData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return FeeStructure(
+    return FeeStructuresData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -16975,7 +16998,7 @@ class FeeStructure extends DataClass implements Insertable<FeeStructure> {
     };
   }
 
-  FeeStructure copyWith(
+  FeeStructuresData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -16984,7 +17007,7 @@ class FeeStructure extends DataClass implements Insertable<FeeStructure> {
           String? feeHead,
           int? classId,
           Value<double?> amount = const Value.absent()}) =>
-      FeeStructure(
+      FeeStructuresData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -16995,8 +17018,8 @@ class FeeStructure extends DataClass implements Insertable<FeeStructure> {
         classId: classId ?? this.classId,
         amount: amount.present ? amount.value : this.amount,
       );
-  FeeStructure copyWithCompanion(FeeStructuresCompanion data) {
-    return FeeStructure(
+  FeeStructuresData copyWithCompanion(FeeStructuresCompanion data) {
+    return FeeStructuresData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -17012,7 +17035,7 @@ class FeeStructure extends DataClass implements Insertable<FeeStructure> {
 
   @override
   String toString() {
-    return (StringBuffer('FeeStructure(')
+    return (StringBuffer('FeeStructuresData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -17031,7 +17054,7 @@ class FeeStructure extends DataClass implements Insertable<FeeStructure> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is FeeStructure &&
+      (other is FeeStructuresData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -17042,7 +17065,7 @@ class FeeStructure extends DataClass implements Insertable<FeeStructure> {
           other.amount == this.amount);
 }
 
-class FeeStructuresCompanion extends UpdateCompanion<FeeStructure> {
+class FeeStructuresCompanion extends UpdateCompanion<FeeStructuresData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -17072,7 +17095,7 @@ class FeeStructuresCompanion extends UpdateCompanion<FeeStructure> {
     this.amount = const Value.absent(),
   })  : feeHead = Value(feeHead),
         classId = Value(classId);
-  static Insertable<FeeStructure> custom({
+  static Insertable<FeeStructuresData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -17161,7 +17184,7 @@ class FeeStructuresCompanion extends UpdateCompanion<FeeStructure> {
   }
 }
 
-class $FeeDuesTable extends FeeDues with TableInfo<$FeeDuesTable, FeeDue> {
+class $FeeDuesTable extends FeeDues with TableInfo<$FeeDuesTable, FeeDuesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -17262,7 +17285,7 @@ class $FeeDuesTable extends FeeDues with TableInfo<$FeeDuesTable, FeeDue> {
   String get actualTableName => $name;
   static const String $name = 'fee_dues';
   @override
-  VerificationContext validateIntegrity(Insertable<FeeDue> instance,
+  VerificationContext validateIntegrity(Insertable<FeeDuesData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -17327,9 +17350,9 @@ class $FeeDuesTable extends FeeDues with TableInfo<$FeeDuesTable, FeeDue> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  FeeDue map(Map<String, dynamic> data, {String? tablePrefix}) {
+  FeeDuesData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return FeeDue(
+    return FeeDuesData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -17361,7 +17384,7 @@ class $FeeDuesTable extends FeeDues with TableInfo<$FeeDuesTable, FeeDue> {
   }
 }
 
-class FeeDue extends DataClass implements Insertable<FeeDue> {
+class FeeDuesData extends DataClass implements Insertable<FeeDuesData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -17373,7 +17396,7 @@ class FeeDue extends DataClass implements Insertable<FeeDue> {
   final DateTime? dueDate;
   final double? amount;
   final double amountPaid;
-  const FeeDue(
+  const FeeDuesData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -17445,10 +17468,10 @@ class FeeDue extends DataClass implements Insertable<FeeDue> {
     );
   }
 
-  factory FeeDue.fromJson(Map<String, dynamic> json,
+  factory FeeDuesData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return FeeDue(
+    return FeeDuesData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -17480,7 +17503,7 @@ class FeeDue extends DataClass implements Insertable<FeeDue> {
     };
   }
 
-  FeeDue copyWith(
+  FeeDuesData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -17492,7 +17515,7 @@ class FeeDue extends DataClass implements Insertable<FeeDue> {
           Value<DateTime?> dueDate = const Value.absent(),
           Value<double?> amount = const Value.absent(),
           double? amountPaid}) =>
-      FeeDue(
+      FeeDuesData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -17507,8 +17530,8 @@ class FeeDue extends DataClass implements Insertable<FeeDue> {
         amount: amount.present ? amount.value : this.amount,
         amountPaid: amountPaid ?? this.amountPaid,
       );
-  FeeDue copyWithCompanion(FeeDuesCompanion data) {
-    return FeeDue(
+  FeeDuesData copyWithCompanion(FeeDuesCompanion data) {
+    return FeeDuesData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -17532,7 +17555,7 @@ class FeeDue extends DataClass implements Insertable<FeeDue> {
 
   @override
   String toString() {
-    return (StringBuffer('FeeDue(')
+    return (StringBuffer('FeeDuesData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -17564,7 +17587,7 @@ class FeeDue extends DataClass implements Insertable<FeeDue> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is FeeDue &&
+      (other is FeeDuesData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -17578,7 +17601,7 @@ class FeeDue extends DataClass implements Insertable<FeeDue> {
           other.amountPaid == this.amountPaid);
 }
 
-class FeeDuesCompanion extends UpdateCompanion<FeeDue> {
+class FeeDuesCompanion extends UpdateCompanion<FeeDuesData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -17617,7 +17640,7 @@ class FeeDuesCompanion extends UpdateCompanion<FeeDue> {
     this.amountPaid = const Value.absent(),
   })  : studentId = Value(studentId),
         feeStructureId = Value(feeStructureId);
-  static Insertable<FeeDue> custom({
+  static Insertable<FeeDuesData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -17731,7 +17754,7 @@ class FeeDuesCompanion extends UpdateCompanion<FeeDue> {
 }
 
 class $FeeReceiptsTable extends FeeReceipts
-    with TableInfo<$FeeReceiptsTable, FeeReceipt> {
+    with TableInfo<$FeeReceiptsTable, FeeReceiptsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -17833,7 +17856,7 @@ class $FeeReceiptsTable extends FeeReceipts
   String get actualTableName => $name;
   static const String $name = 'fee_receipts';
   @override
-  VerificationContext validateIntegrity(Insertable<FeeReceipt> instance,
+  VerificationContext validateIntegrity(Insertable<FeeReceiptsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -17896,9 +17919,9 @@ class $FeeReceiptsTable extends FeeReceipts
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  FeeReceipt map(Map<String, dynamic> data, {String? tablePrefix}) {
+  FeeReceiptsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return FeeReceipt(
+    return FeeReceiptsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -17930,7 +17953,7 @@ class $FeeReceiptsTable extends FeeReceipts
   }
 }
 
-class FeeReceipt extends DataClass implements Insertable<FeeReceipt> {
+class FeeReceiptsData extends DataClass implements Insertable<FeeReceiptsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -17942,7 +17965,7 @@ class FeeReceipt extends DataClass implements Insertable<FeeReceipt> {
   final DateTime? paidAt;
   final String payMode;
   final String? refNo;
-  const FeeReceipt(
+  const FeeReceiptsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -18013,10 +18036,10 @@ class FeeReceipt extends DataClass implements Insertable<FeeReceipt> {
     );
   }
 
-  factory FeeReceipt.fromJson(Map<String, dynamic> json,
+  factory FeeReceiptsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return FeeReceipt(
+    return FeeReceiptsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -18048,7 +18071,7 @@ class FeeReceipt extends DataClass implements Insertable<FeeReceipt> {
     };
   }
 
-  FeeReceipt copyWith(
+  FeeReceiptsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -18060,7 +18083,7 @@ class FeeReceipt extends DataClass implements Insertable<FeeReceipt> {
           Value<DateTime?> paidAt = const Value.absent(),
           String? payMode,
           Value<String?> refNo = const Value.absent()}) =>
-      FeeReceipt(
+      FeeReceiptsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -18074,8 +18097,8 @@ class FeeReceipt extends DataClass implements Insertable<FeeReceipt> {
         payMode: payMode ?? this.payMode,
         refNo: refNo.present ? refNo.value : this.refNo,
       );
-  FeeReceipt copyWithCompanion(FeeReceiptsCompanion data) {
-    return FeeReceipt(
+  FeeReceiptsData copyWithCompanion(FeeReceiptsCompanion data) {
+    return FeeReceiptsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -18095,7 +18118,7 @@ class FeeReceipt extends DataClass implements Insertable<FeeReceipt> {
 
   @override
   String toString() {
-    return (StringBuffer('FeeReceipt(')
+    return (StringBuffer('FeeReceiptsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -18117,7 +18140,7 @@ class FeeReceipt extends DataClass implements Insertable<FeeReceipt> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is FeeReceipt &&
+      (other is FeeReceiptsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -18131,7 +18154,7 @@ class FeeReceipt extends DataClass implements Insertable<FeeReceipt> {
           other.refNo == this.refNo);
 }
 
-class FeeReceiptsCompanion extends UpdateCompanion<FeeReceipt> {
+class FeeReceiptsCompanion extends UpdateCompanion<FeeReceiptsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -18171,7 +18194,7 @@ class FeeReceiptsCompanion extends UpdateCompanion<FeeReceipt> {
   })  : studentId = Value(studentId),
         feeDueId = Value(feeDueId),
         payMode = Value(payMode);
-  static Insertable<FeeReceipt> custom({
+  static Insertable<FeeReceiptsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -18285,7 +18308,7 @@ class FeeReceiptsCompanion extends UpdateCompanion<FeeReceipt> {
 }
 
 class $ScholarshipsTable extends Scholarships
-    with TableInfo<$ScholarshipsTable, Scholarship> {
+    with TableInfo<$ScholarshipsTable, ScholarshipsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -18346,7 +18369,7 @@ class $ScholarshipsTable extends Scholarships
   String get actualTableName => $name;
   static const String $name = 'scholarships';
   @override
-  VerificationContext validateIntegrity(Insertable<Scholarship> instance,
+  VerificationContext validateIntegrity(Insertable<ScholarshipsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -18389,9 +18412,9 @@ class $ScholarshipsTable extends Scholarships
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Scholarship map(Map<String, dynamic> data, {String? tablePrefix}) {
+  ScholarshipsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Scholarship(
+    return ScholarshipsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -18415,7 +18438,8 @@ class $ScholarshipsTable extends Scholarships
   }
 }
 
-class Scholarship extends DataClass implements Insertable<Scholarship> {
+class ScholarshipsData extends DataClass
+    implements Insertable<ScholarshipsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -18423,7 +18447,7 @@ class Scholarship extends DataClass implements Insertable<Scholarship> {
   final DateTime? updatedAt;
   final String schemeName;
   final double? amount;
-  const Scholarship(
+  const ScholarshipsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -18475,10 +18499,10 @@ class Scholarship extends DataClass implements Insertable<Scholarship> {
     );
   }
 
-  factory Scholarship.fromJson(Map<String, dynamic> json,
+  factory ScholarshipsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Scholarship(
+    return ScholarshipsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -18502,7 +18526,7 @@ class Scholarship extends DataClass implements Insertable<Scholarship> {
     };
   }
 
-  Scholarship copyWith(
+  ScholarshipsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -18510,7 +18534,7 @@ class Scholarship extends DataClass implements Insertable<Scholarship> {
           Value<DateTime?> updatedAt = const Value.absent(),
           String? schemeName,
           Value<double?> amount = const Value.absent()}) =>
-      Scholarship(
+      ScholarshipsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -18520,8 +18544,8 @@ class Scholarship extends DataClass implements Insertable<Scholarship> {
         schemeName: schemeName ?? this.schemeName,
         amount: amount.present ? amount.value : this.amount,
       );
-  Scholarship copyWithCompanion(ScholarshipsCompanion data) {
-    return Scholarship(
+  ScholarshipsData copyWithCompanion(ScholarshipsCompanion data) {
+    return ScholarshipsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -18537,7 +18561,7 @@ class Scholarship extends DataClass implements Insertable<Scholarship> {
 
   @override
   String toString() {
-    return (StringBuffer('Scholarship(')
+    return (StringBuffer('ScholarshipsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -18555,7 +18579,7 @@ class Scholarship extends DataClass implements Insertable<Scholarship> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Scholarship &&
+      (other is ScholarshipsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -18565,7 +18589,7 @@ class Scholarship extends DataClass implements Insertable<Scholarship> {
           other.amount == this.amount);
 }
 
-class ScholarshipsCompanion extends UpdateCompanion<Scholarship> {
+class ScholarshipsCompanion extends UpdateCompanion<ScholarshipsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -18591,7 +18615,7 @@ class ScholarshipsCompanion extends UpdateCompanion<Scholarship> {
     required String schemeName,
     this.amount = const Value.absent(),
   }) : schemeName = Value(schemeName);
-  static Insertable<Scholarship> custom({
+  static Insertable<ScholarshipsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -18673,7 +18697,7 @@ class ScholarshipsCompanion extends UpdateCompanion<Scholarship> {
 }
 
 class $ScholarshipApplicationsTable extends ScholarshipApplications
-    with TableInfo<$ScholarshipApplicationsTable, ScholarshipApplication> {
+    with TableInfo<$ScholarshipApplicationsTable, ScholarshipApplicationsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -18769,7 +18793,7 @@ class $ScholarshipApplicationsTable extends ScholarshipApplications
   static const String $name = 'scholarship_applications';
   @override
   VerificationContext validateIntegrity(
-      Insertable<ScholarshipApplication> instance,
+      Insertable<ScholarshipApplicationsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -18828,9 +18852,10 @@ class $ScholarshipApplicationsTable extends ScholarshipApplications
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  ScholarshipApplication map(Map<String, dynamic> data, {String? tablePrefix}) {
+  ScholarshipApplicationsData map(Map<String, dynamic> data,
+      {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return ScholarshipApplication(
+    return ScholarshipApplicationsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -18860,8 +18885,8 @@ class $ScholarshipApplicationsTable extends ScholarshipApplications
   }
 }
 
-class ScholarshipApplication extends DataClass
-    implements Insertable<ScholarshipApplication> {
+class ScholarshipApplicationsData extends DataClass
+    implements Insertable<ScholarshipApplicationsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -18872,7 +18897,7 @@ class ScholarshipApplication extends DataClass
   final String? portalRef;
   final double? amount;
   final String status;
-  const ScholarshipApplication(
+  const ScholarshipApplicationsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -18937,10 +18962,10 @@ class ScholarshipApplication extends DataClass
     );
   }
 
-  factory ScholarshipApplication.fromJson(Map<String, dynamic> json,
+  factory ScholarshipApplicationsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return ScholarshipApplication(
+    return ScholarshipApplicationsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -18970,7 +18995,7 @@ class ScholarshipApplication extends DataClass
     };
   }
 
-  ScholarshipApplication copyWith(
+  ScholarshipApplicationsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -18981,7 +19006,7 @@ class ScholarshipApplication extends DataClass
           Value<String?> portalRef = const Value.absent(),
           Value<double?> amount = const Value.absent(),
           String? status}) =>
-      ScholarshipApplication(
+      ScholarshipApplicationsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -18994,9 +19019,9 @@ class ScholarshipApplication extends DataClass
         amount: amount.present ? amount.value : this.amount,
         status: status ?? this.status,
       );
-  ScholarshipApplication copyWithCompanion(
+  ScholarshipApplicationsData copyWithCompanion(
       ScholarshipApplicationsCompanion data) {
-    return ScholarshipApplication(
+    return ScholarshipApplicationsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -19016,7 +19041,7 @@ class ScholarshipApplication extends DataClass
 
   @override
   String toString() {
-    return (StringBuffer('ScholarshipApplication(')
+    return (StringBuffer('ScholarshipApplicationsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -19037,7 +19062,7 @@ class ScholarshipApplication extends DataClass
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is ScholarshipApplication &&
+      (other is ScholarshipApplicationsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -19051,7 +19076,7 @@ class ScholarshipApplication extends DataClass
 }
 
 class ScholarshipApplicationsCompanion
-    extends UpdateCompanion<ScholarshipApplication> {
+    extends UpdateCompanion<ScholarshipApplicationsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -19088,7 +19113,7 @@ class ScholarshipApplicationsCompanion
   })  : studentId = Value(studentId),
         scholarshipId = Value(scholarshipId),
         status = Value(status);
-  static Insertable<ScholarshipApplication> custom({
+  static Insertable<ScholarshipApplicationsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -19193,7 +19218,7 @@ class ScholarshipApplicationsCompanion
   }
 }
 
-class $LedgersTable extends Ledgers with TableInfo<$LedgersTable, Ledger> {
+class $LedgersTable extends Ledgers with TableInfo<$LedgersTable, LedgersData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -19248,7 +19273,7 @@ class $LedgersTable extends Ledgers with TableInfo<$LedgersTable, Ledger> {
   String get actualTableName => $name;
   static const String $name = 'ledgers';
   @override
-  VerificationContext validateIntegrity(Insertable<Ledger> instance,
+  VerificationContext validateIntegrity(Insertable<LedgersData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -19285,9 +19310,9 @@ class $LedgersTable extends Ledgers with TableInfo<$LedgersTable, Ledger> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Ledger map(Map<String, dynamic> data, {String? tablePrefix}) {
+  LedgersData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Ledger(
+    return LedgersData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -19309,14 +19334,14 @@ class $LedgersTable extends Ledgers with TableInfo<$LedgersTable, Ledger> {
   }
 }
 
-class Ledger extends DataClass implements Insertable<Ledger> {
+class LedgersData extends DataClass implements Insertable<LedgersData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final String name;
-  const Ledger(
+  const LedgersData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -19362,10 +19387,10 @@ class Ledger extends DataClass implements Insertable<Ledger> {
     );
   }
 
-  factory Ledger.fromJson(Map<String, dynamic> json,
+  factory LedgersData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Ledger(
+    return LedgersData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -19387,14 +19412,14 @@ class Ledger extends DataClass implements Insertable<Ledger> {
     };
   }
 
-  Ledger copyWith(
+  LedgersData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
           Value<DateTime?> createdAt = const Value.absent(),
           Value<DateTime?> updatedAt = const Value.absent(),
           String? name}) =>
-      Ledger(
+      LedgersData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -19403,8 +19428,8 @@ class Ledger extends DataClass implements Insertable<Ledger> {
         updatedAt: updatedAt.present ? updatedAt.value : this.updatedAt,
         name: name ?? this.name,
       );
-  Ledger copyWithCompanion(LedgersCompanion data) {
-    return Ledger(
+  LedgersData copyWithCompanion(LedgersCompanion data) {
+    return LedgersData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -19418,7 +19443,7 @@ class Ledger extends DataClass implements Insertable<Ledger> {
 
   @override
   String toString() {
-    return (StringBuffer('Ledger(')
+    return (StringBuffer('LedgersData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -19435,7 +19460,7 @@ class Ledger extends DataClass implements Insertable<Ledger> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Ledger &&
+      (other is LedgersData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -19444,7 +19469,7 @@ class Ledger extends DataClass implements Insertable<Ledger> {
           other.name == this.name);
 }
 
-class LedgersCompanion extends UpdateCompanion<Ledger> {
+class LedgersCompanion extends UpdateCompanion<LedgersData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -19467,7 +19492,7 @@ class LedgersCompanion extends UpdateCompanion<Ledger> {
     this.updatedAt = const Value.absent(),
     required String name,
   }) : name = Value(name);
-  static Insertable<Ledger> custom({
+  static Insertable<LedgersData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -19540,7 +19565,8 @@ class LedgersCompanion extends UpdateCompanion<Ledger> {
   }
 }
 
-class $VouchersTable extends Vouchers with TableInfo<$VouchersTable, Voucher> {
+class $VouchersTable extends Vouchers
+    with TableInfo<$VouchersTable, VouchersData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -19617,7 +19643,7 @@ class $VouchersTable extends Vouchers with TableInfo<$VouchersTable, Voucher> {
   String get actualTableName => $name;
   static const String $name = 'vouchers';
   @override
-  VerificationContext validateIntegrity(Insertable<Voucher> instance,
+  VerificationContext validateIntegrity(Insertable<VouchersData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -19666,9 +19692,9 @@ class $VouchersTable extends Vouchers with TableInfo<$VouchersTable, Voucher> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Voucher map(Map<String, dynamic> data, {String? tablePrefix}) {
+  VouchersData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Voucher(
+    return VouchersData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -19694,7 +19720,7 @@ class $VouchersTable extends Vouchers with TableInfo<$VouchersTable, Voucher> {
   }
 }
 
-class Voucher extends DataClass implements Insertable<Voucher> {
+class VouchersData extends DataClass implements Insertable<VouchersData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -19703,7 +19729,7 @@ class Voucher extends DataClass implements Insertable<Voucher> {
   final String voucherType;
   final DateTime? voucherDate;
   final String? narration;
-  const Voucher(
+  const VouchersData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -19763,10 +19789,10 @@ class Voucher extends DataClass implements Insertable<Voucher> {
     );
   }
 
-  factory Voucher.fromJson(Map<String, dynamic> json,
+  factory VouchersData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Voucher(
+    return VouchersData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -19792,7 +19818,7 @@ class Voucher extends DataClass implements Insertable<Voucher> {
     };
   }
 
-  Voucher copyWith(
+  VouchersData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -19801,7 +19827,7 @@ class Voucher extends DataClass implements Insertable<Voucher> {
           String? voucherType,
           Value<DateTime?> voucherDate = const Value.absent(),
           Value<String?> narration = const Value.absent()}) =>
-      Voucher(
+      VouchersData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -19812,8 +19838,8 @@ class Voucher extends DataClass implements Insertable<Voucher> {
         voucherDate: voucherDate.present ? voucherDate.value : this.voucherDate,
         narration: narration.present ? narration.value : this.narration,
       );
-  Voucher copyWithCompanion(VouchersCompanion data) {
-    return Voucher(
+  VouchersData copyWithCompanion(VouchersCompanion data) {
+    return VouchersData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -19831,7 +19857,7 @@ class Voucher extends DataClass implements Insertable<Voucher> {
 
   @override
   String toString() {
-    return (StringBuffer('Voucher(')
+    return (StringBuffer('VouchersData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -19850,7 +19876,7 @@ class Voucher extends DataClass implements Insertable<Voucher> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Voucher &&
+      (other is VouchersData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -19861,7 +19887,7 @@ class Voucher extends DataClass implements Insertable<Voucher> {
           other.narration == this.narration);
 }
 
-class VouchersCompanion extends UpdateCompanion<Voucher> {
+class VouchersCompanion extends UpdateCompanion<VouchersData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -19890,7 +19916,7 @@ class VouchersCompanion extends UpdateCompanion<Voucher> {
     this.voucherDate = const Value.absent(),
     this.narration = const Value.absent(),
   }) : voucherType = Value(voucherType);
-  static Insertable<Voucher> custom({
+  static Insertable<VouchersData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -19980,7 +20006,7 @@ class VouchersCompanion extends UpdateCompanion<Voucher> {
 }
 
 class $VoucherLinesTable extends VoucherLines
-    with TableInfo<$VoucherLinesTable, VoucherLine> {
+    with TableInfo<$VoucherLinesTable, VoucherLinesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -20068,7 +20094,7 @@ class $VoucherLinesTable extends VoucherLines
   String get actualTableName => $name;
   static const String $name = 'voucher_lines';
   @override
-  VerificationContext validateIntegrity(Insertable<VoucherLine> instance,
+  VerificationContext validateIntegrity(Insertable<VoucherLinesData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -20119,9 +20145,9 @@ class $VoucherLinesTable extends VoucherLines
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  VoucherLine map(Map<String, dynamic> data, {String? tablePrefix}) {
+  VoucherLinesData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return VoucherLine(
+    return VoucherLinesData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -20149,7 +20175,8 @@ class $VoucherLinesTable extends VoucherLines
   }
 }
 
-class VoucherLine extends DataClass implements Insertable<VoucherLine> {
+class VoucherLinesData extends DataClass
+    implements Insertable<VoucherLinesData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -20159,7 +20186,7 @@ class VoucherLine extends DataClass implements Insertable<VoucherLine> {
   final int ledgerId;
   final double debit;
   final double credit;
-  const VoucherLine(
+  const VoucherLinesData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -20214,10 +20241,10 @@ class VoucherLine extends DataClass implements Insertable<VoucherLine> {
     );
   }
 
-  factory VoucherLine.fromJson(Map<String, dynamic> json,
+  factory VoucherLinesData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return VoucherLine(
+    return VoucherLinesData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -20245,7 +20272,7 @@ class VoucherLine extends DataClass implements Insertable<VoucherLine> {
     };
   }
 
-  VoucherLine copyWith(
+  VoucherLinesData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -20255,7 +20282,7 @@ class VoucherLine extends DataClass implements Insertable<VoucherLine> {
           int? ledgerId,
           double? debit,
           double? credit}) =>
-      VoucherLine(
+      VoucherLinesData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -20267,8 +20294,8 @@ class VoucherLine extends DataClass implements Insertable<VoucherLine> {
         debit: debit ?? this.debit,
         credit: credit ?? this.credit,
       );
-  VoucherLine copyWithCompanion(VoucherLinesCompanion data) {
-    return VoucherLine(
+  VoucherLinesData copyWithCompanion(VoucherLinesCompanion data) {
+    return VoucherLinesData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -20285,7 +20312,7 @@ class VoucherLine extends DataClass implements Insertable<VoucherLine> {
 
   @override
   String toString() {
-    return (StringBuffer('VoucherLine(')
+    return (StringBuffer('VoucherLinesData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -20305,7 +20332,7 @@ class VoucherLine extends DataClass implements Insertable<VoucherLine> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is VoucherLine &&
+      (other is VoucherLinesData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -20317,7 +20344,7 @@ class VoucherLine extends DataClass implements Insertable<VoucherLine> {
           other.credit == this.credit);
 }
 
-class VoucherLinesCompanion extends UpdateCompanion<VoucherLine> {
+class VoucherLinesCompanion extends UpdateCompanion<VoucherLinesData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -20350,7 +20377,7 @@ class VoucherLinesCompanion extends UpdateCompanion<VoucherLine> {
     this.credit = const Value.absent(),
   })  : voucherId = Value(voucherId),
         ledgerId = Value(ledgerId);
-  static Insertable<VoucherLine> custom({
+  static Insertable<VoucherLinesData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -21447,7 +21474,7 @@ class StaffAttendanceCompanion extends UpdateCompanion<StaffAttendanceData> {
   }
 }
 
-class $LeavesTable extends Leaves with TableInfo<$LeavesTable, Leave> {
+class $LeavesTable extends Leaves with TableInfo<$LeavesTable, LeavesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -21529,7 +21556,7 @@ class $LeavesTable extends Leaves with TableInfo<$LeavesTable, Leave> {
   String get actualTableName => $name;
   static const String $name = 'leaves';
   @override
-  VerificationContext validateIntegrity(Insertable<Leave> instance,
+  VerificationContext validateIntegrity(Insertable<LeavesData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -21578,9 +21605,9 @@ class $LeavesTable extends Leaves with TableInfo<$LeavesTable, Leave> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Leave map(Map<String, dynamic> data, {String? tablePrefix}) {
+  LeavesData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Leave(
+    return LeavesData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -21608,7 +21635,7 @@ class $LeavesTable extends Leaves with TableInfo<$LeavesTable, Leave> {
   }
 }
 
-class Leave extends DataClass implements Insertable<Leave> {
+class LeavesData extends DataClass implements Insertable<LeavesData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -21618,7 +21645,7 @@ class Leave extends DataClass implements Insertable<Leave> {
   final String? leaveType;
   final DateTime? fromDate;
   final DateTime? toDate;
-  const Leave(
+  const LeavesData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -21684,10 +21711,10 @@ class Leave extends DataClass implements Insertable<Leave> {
     );
   }
 
-  factory Leave.fromJson(Map<String, dynamic> json,
+  factory LeavesData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Leave(
+    return LeavesData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -21715,7 +21742,7 @@ class Leave extends DataClass implements Insertable<Leave> {
     };
   }
 
-  Leave copyWith(
+  LeavesData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -21725,7 +21752,7 @@ class Leave extends DataClass implements Insertable<Leave> {
           Value<String?> leaveType = const Value.absent(),
           Value<DateTime?> fromDate = const Value.absent(),
           Value<DateTime?> toDate = const Value.absent()}) =>
-      Leave(
+      LeavesData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -21737,8 +21764,8 @@ class Leave extends DataClass implements Insertable<Leave> {
         fromDate: fromDate.present ? fromDate.value : this.fromDate,
         toDate: toDate.present ? toDate.value : this.toDate,
       );
-  Leave copyWithCompanion(LeavesCompanion data) {
-    return Leave(
+  LeavesData copyWithCompanion(LeavesCompanion data) {
+    return LeavesData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -21755,7 +21782,7 @@ class Leave extends DataClass implements Insertable<Leave> {
 
   @override
   String toString() {
-    return (StringBuffer('Leave(')
+    return (StringBuffer('LeavesData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -21775,7 +21802,7 @@ class Leave extends DataClass implements Insertable<Leave> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Leave &&
+      (other is LeavesData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -21787,7 +21814,7 @@ class Leave extends DataClass implements Insertable<Leave> {
           other.toDate == this.toDate);
 }
 
-class LeavesCompanion extends UpdateCompanion<Leave> {
+class LeavesCompanion extends UpdateCompanion<LeavesData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -21819,7 +21846,7 @@ class LeavesCompanion extends UpdateCompanion<Leave> {
     this.fromDate = const Value.absent(),
     this.toDate = const Value.absent(),
   }) : staffId = Value(staffId);
-  static Insertable<Leave> custom({
+  static Insertable<LeavesData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -22380,7 +22407,7 @@ class PayrollCompanion extends UpdateCompanion<PayrollData> {
   }
 }
 
-class $BooksTable extends Books with TableInfo<$BooksTable, Book> {
+class $BooksTable extends Books with TableInfo<$BooksTable, BooksData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -22457,7 +22484,7 @@ class $BooksTable extends Books with TableInfo<$BooksTable, Book> {
   String get actualTableName => $name;
   static const String $name = 'books';
   @override
-  VerificationContext validateIntegrity(Insertable<Book> instance,
+  VerificationContext validateIntegrity(Insertable<BooksData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -22506,9 +22533,9 @@ class $BooksTable extends Books with TableInfo<$BooksTable, Book> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Book map(Map<String, dynamic> data, {String? tablePrefix}) {
+  BooksData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Book(
+    return BooksData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -22534,7 +22561,7 @@ class $BooksTable extends Books with TableInfo<$BooksTable, Book> {
   }
 }
 
-class Book extends DataClass implements Insertable<Book> {
+class BooksData extends DataClass implements Insertable<BooksData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -22543,7 +22570,7 @@ class Book extends DataClass implements Insertable<Book> {
   final String accessionNo;
   final String title;
   final String? author;
-  const Book(
+  const BooksData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -22598,10 +22625,10 @@ class Book extends DataClass implements Insertable<Book> {
     );
   }
 
-  factory Book.fromJson(Map<String, dynamic> json,
+  factory BooksData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Book(
+    return BooksData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -22627,7 +22654,7 @@ class Book extends DataClass implements Insertable<Book> {
     };
   }
 
-  Book copyWith(
+  BooksData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -22636,7 +22663,7 @@ class Book extends DataClass implements Insertable<Book> {
           String? accessionNo,
           String? title,
           Value<String?> author = const Value.absent()}) =>
-      Book(
+      BooksData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -22647,8 +22674,8 @@ class Book extends DataClass implements Insertable<Book> {
         title: title ?? this.title,
         author: author.present ? author.value : this.author,
       );
-  Book copyWithCompanion(BooksCompanion data) {
-    return Book(
+  BooksData copyWithCompanion(BooksCompanion data) {
+    return BooksData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -22665,7 +22692,7 @@ class Book extends DataClass implements Insertable<Book> {
 
   @override
   String toString() {
-    return (StringBuffer('Book(')
+    return (StringBuffer('BooksData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -22684,7 +22711,7 @@ class Book extends DataClass implements Insertable<Book> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Book &&
+      (other is BooksData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -22695,7 +22722,7 @@ class Book extends DataClass implements Insertable<Book> {
           other.author == this.author);
 }
 
-class BooksCompanion extends UpdateCompanion<Book> {
+class BooksCompanion extends UpdateCompanion<BooksData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -22725,7 +22752,7 @@ class BooksCompanion extends UpdateCompanion<Book> {
     this.author = const Value.absent(),
   })  : accessionNo = Value(accessionNo),
         title = Value(title);
-  static Insertable<Book> custom({
+  static Insertable<BooksData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -22815,7 +22842,7 @@ class BooksCompanion extends UpdateCompanion<Book> {
 }
 
 class $BookIssuesTable extends BookIssues
-    with TableInfo<$BookIssuesTable, BookIssue> {
+    with TableInfo<$BookIssuesTable, BookIssuesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -22912,7 +22939,7 @@ class $BookIssuesTable extends BookIssues
   String get actualTableName => $name;
   static const String $name = 'book_issues';
   @override
-  VerificationContext validateIntegrity(Insertable<BookIssue> instance,
+  VerificationContext validateIntegrity(Insertable<BookIssuesData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -22971,9 +22998,9 @@ class $BookIssuesTable extends BookIssues
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  BookIssue map(Map<String, dynamic> data, {String? tablePrefix}) {
+  BookIssuesData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return BookIssue(
+    return BookIssuesData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -23005,7 +23032,7 @@ class $BookIssuesTable extends BookIssues
   }
 }
 
-class BookIssue extends DataClass implements Insertable<BookIssue> {
+class BookIssuesData extends DataClass implements Insertable<BookIssuesData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -23017,7 +23044,7 @@ class BookIssue extends DataClass implements Insertable<BookIssue> {
   final DateTime? issueDate;
   final DateTime? dueDate;
   final double fine;
-  const BookIssue(
+  const BookIssuesData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -23094,10 +23121,10 @@ class BookIssue extends DataClass implements Insertable<BookIssue> {
     );
   }
 
-  factory BookIssue.fromJson(Map<String, dynamic> json,
+  factory BookIssuesData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return BookIssue(
+    return BookIssuesData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -23129,7 +23156,7 @@ class BookIssue extends DataClass implements Insertable<BookIssue> {
     };
   }
 
-  BookIssue copyWith(
+  BookIssuesData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -23141,7 +23168,7 @@ class BookIssue extends DataClass implements Insertable<BookIssue> {
           Value<DateTime?> issueDate = const Value.absent(),
           Value<DateTime?> dueDate = const Value.absent(),
           double? fine}) =>
-      BookIssue(
+      BookIssuesData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -23155,8 +23182,8 @@ class BookIssue extends DataClass implements Insertable<BookIssue> {
         dueDate: dueDate.present ? dueDate.value : this.dueDate,
         fine: fine ?? this.fine,
       );
-  BookIssue copyWithCompanion(BookIssuesCompanion data) {
-    return BookIssue(
+  BookIssuesData copyWithCompanion(BookIssuesCompanion data) {
+    return BookIssuesData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -23176,7 +23203,7 @@ class BookIssue extends DataClass implements Insertable<BookIssue> {
 
   @override
   String toString() {
-    return (StringBuffer('BookIssue(')
+    return (StringBuffer('BookIssuesData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -23198,7 +23225,7 @@ class BookIssue extends DataClass implements Insertable<BookIssue> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is BookIssue &&
+      (other is BookIssuesData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -23212,7 +23239,7 @@ class BookIssue extends DataClass implements Insertable<BookIssue> {
           other.fine == this.fine);
 }
 
-class BookIssuesCompanion extends UpdateCompanion<BookIssue> {
+class BookIssuesCompanion extends UpdateCompanion<BookIssuesData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -23250,7 +23277,7 @@ class BookIssuesCompanion extends UpdateCompanion<BookIssue> {
     this.dueDate = const Value.absent(),
     this.fine = const Value.absent(),
   }) : bookId = Value(bookId);
-  static Insertable<BookIssue> custom({
+  static Insertable<BookIssuesData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -23363,7 +23390,8 @@ class BookIssuesCompanion extends UpdateCompanion<BookIssue> {
   }
 }
 
-class $VehiclesTable extends Vehicles with TableInfo<$VehiclesTable, Vehicle> {
+class $VehiclesTable extends Vehicles
+    with TableInfo<$VehiclesTable, VehiclesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -23453,7 +23481,7 @@ class $VehiclesTable extends Vehicles with TableInfo<$VehiclesTable, Vehicle> {
   String get actualTableName => $name;
   static const String $name = 'vehicles';
   @override
-  VerificationContext validateIntegrity(Insertable<Vehicle> instance,
+  VerificationContext validateIntegrity(Insertable<VehiclesData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -23512,9 +23540,9 @@ class $VehiclesTable extends Vehicles with TableInfo<$VehiclesTable, Vehicle> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Vehicle map(Map<String, dynamic> data, {String? tablePrefix}) {
+  VehiclesData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Vehicle(
+    return VehiclesData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -23544,7 +23572,7 @@ class $VehiclesTable extends Vehicles with TableInfo<$VehiclesTable, Vehicle> {
   }
 }
 
-class Vehicle extends DataClass implements Insertable<Vehicle> {
+class VehiclesData extends DataClass implements Insertable<VehiclesData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -23555,7 +23583,7 @@ class Vehicle extends DataClass implements Insertable<Vehicle> {
   final String? driverName;
   final String? driverPhone;
   final DateTime? expiryDate;
-  const Vehicle(
+  const VehiclesData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -23629,10 +23657,10 @@ class Vehicle extends DataClass implements Insertable<Vehicle> {
     );
   }
 
-  factory Vehicle.fromJson(Map<String, dynamic> json,
+  factory VehiclesData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Vehicle(
+    return VehiclesData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -23662,7 +23690,7 @@ class Vehicle extends DataClass implements Insertable<Vehicle> {
     };
   }
 
-  Vehicle copyWith(
+  VehiclesData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -23673,7 +23701,7 @@ class Vehicle extends DataClass implements Insertable<Vehicle> {
           Value<String?> driverName = const Value.absent(),
           Value<String?> driverPhone = const Value.absent(),
           Value<DateTime?> expiryDate = const Value.absent()}) =>
-      Vehicle(
+      VehiclesData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -23686,8 +23714,8 @@ class Vehicle extends DataClass implements Insertable<Vehicle> {
         driverPhone: driverPhone.present ? driverPhone.value : this.driverPhone,
         expiryDate: expiryDate.present ? expiryDate.value : this.expiryDate,
       );
-  Vehicle copyWithCompanion(VehiclesCompanion data) {
-    return Vehicle(
+  VehiclesData copyWithCompanion(VehiclesCompanion data) {
+    return VehiclesData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -23708,7 +23736,7 @@ class Vehicle extends DataClass implements Insertable<Vehicle> {
 
   @override
   String toString() {
-    return (StringBuffer('Vehicle(')
+    return (StringBuffer('VehiclesData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -23729,7 +23757,7 @@ class Vehicle extends DataClass implements Insertable<Vehicle> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Vehicle &&
+      (other is VehiclesData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -23742,7 +23770,7 @@ class Vehicle extends DataClass implements Insertable<Vehicle> {
           other.expiryDate == this.expiryDate);
 }
 
-class VehiclesCompanion extends UpdateCompanion<Vehicle> {
+class VehiclesCompanion extends UpdateCompanion<VehiclesData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -23777,7 +23805,7 @@ class VehiclesCompanion extends UpdateCompanion<Vehicle> {
     this.driverPhone = const Value.absent(),
     this.expiryDate = const Value.absent(),
   }) : vehicleNo = Value(vehicleNo);
-  static Insertable<Vehicle> custom({
+  static Insertable<VehiclesData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -23882,7 +23910,7 @@ class VehiclesCompanion extends UpdateCompanion<Vehicle> {
   }
 }
 
-class $RoutesTable extends Routes with TableInfo<$RoutesTable, Route> {
+class $RoutesTable extends Routes with TableInfo<$RoutesTable, RoutesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -23937,7 +23965,7 @@ class $RoutesTable extends Routes with TableInfo<$RoutesTable, Route> {
   String get actualTableName => $name;
   static const String $name = 'routes';
   @override
-  VerificationContext validateIntegrity(Insertable<Route> instance,
+  VerificationContext validateIntegrity(Insertable<RoutesData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -23974,9 +24002,9 @@ class $RoutesTable extends Routes with TableInfo<$RoutesTable, Route> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Route map(Map<String, dynamic> data, {String? tablePrefix}) {
+  RoutesData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Route(
+    return RoutesData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -23998,14 +24026,14 @@ class $RoutesTable extends Routes with TableInfo<$RoutesTable, Route> {
   }
 }
 
-class Route extends DataClass implements Insertable<Route> {
+class RoutesData extends DataClass implements Insertable<RoutesData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
   final DateTime? createdAt;
   final DateTime? updatedAt;
   final String name;
-  const Route(
+  const RoutesData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -24051,10 +24079,10 @@ class Route extends DataClass implements Insertable<Route> {
     );
   }
 
-  factory Route.fromJson(Map<String, dynamic> json,
+  factory RoutesData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Route(
+    return RoutesData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -24076,14 +24104,14 @@ class Route extends DataClass implements Insertable<Route> {
     };
   }
 
-  Route copyWith(
+  RoutesData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
           Value<DateTime?> createdAt = const Value.absent(),
           Value<DateTime?> updatedAt = const Value.absent(),
           String? name}) =>
-      Route(
+      RoutesData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -24092,8 +24120,8 @@ class Route extends DataClass implements Insertable<Route> {
         updatedAt: updatedAt.present ? updatedAt.value : this.updatedAt,
         name: name ?? this.name,
       );
-  Route copyWithCompanion(RoutesCompanion data) {
-    return Route(
+  RoutesData copyWithCompanion(RoutesCompanion data) {
+    return RoutesData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -24107,7 +24135,7 @@ class Route extends DataClass implements Insertable<Route> {
 
   @override
   String toString() {
-    return (StringBuffer('Route(')
+    return (StringBuffer('RoutesData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -24124,7 +24152,7 @@ class Route extends DataClass implements Insertable<Route> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Route &&
+      (other is RoutesData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -24133,7 +24161,7 @@ class Route extends DataClass implements Insertable<Route> {
           other.name == this.name);
 }
 
-class RoutesCompanion extends UpdateCompanion<Route> {
+class RoutesCompanion extends UpdateCompanion<RoutesData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -24156,7 +24184,7 @@ class RoutesCompanion extends UpdateCompanion<Route> {
     this.updatedAt = const Value.absent(),
     required String name,
   }) : name = Value(name);
-  static Insertable<Route> custom({
+  static Insertable<RoutesData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -24229,7 +24257,7 @@ class RoutesCompanion extends UpdateCompanion<Route> {
   }
 }
 
-class $StopsTable extends Stops with TableInfo<$StopsTable, Stop> {
+class $StopsTable extends Stops with TableInfo<$StopsTable, StopsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -24293,7 +24321,7 @@ class $StopsTable extends Stops with TableInfo<$StopsTable, Stop> {
   String get actualTableName => $name;
   static const String $name = 'stops';
   @override
-  VerificationContext validateIntegrity(Insertable<Stop> instance,
+  VerificationContext validateIntegrity(Insertable<StopsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -24336,9 +24364,9 @@ class $StopsTable extends Stops with TableInfo<$StopsTable, Stop> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Stop map(Map<String, dynamic> data, {String? tablePrefix}) {
+  StopsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Stop(
+    return StopsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -24362,7 +24390,7 @@ class $StopsTable extends Stops with TableInfo<$StopsTable, Stop> {
   }
 }
 
-class Stop extends DataClass implements Insertable<Stop> {
+class StopsData extends DataClass implements Insertable<StopsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -24370,7 +24398,7 @@ class Stop extends DataClass implements Insertable<Stop> {
   final DateTime? updatedAt;
   final int routeId;
   final String name;
-  const Stop(
+  const StopsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -24419,10 +24447,10 @@ class Stop extends DataClass implements Insertable<Stop> {
     );
   }
 
-  factory Stop.fromJson(Map<String, dynamic> json,
+  factory StopsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Stop(
+    return StopsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -24446,7 +24474,7 @@ class Stop extends DataClass implements Insertable<Stop> {
     };
   }
 
-  Stop copyWith(
+  StopsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -24454,7 +24482,7 @@ class Stop extends DataClass implements Insertable<Stop> {
           Value<DateTime?> updatedAt = const Value.absent(),
           int? routeId,
           String? name}) =>
-      Stop(
+      StopsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -24464,8 +24492,8 @@ class Stop extends DataClass implements Insertable<Stop> {
         routeId: routeId ?? this.routeId,
         name: name ?? this.name,
       );
-  Stop copyWithCompanion(StopsCompanion data) {
-    return Stop(
+  StopsData copyWithCompanion(StopsCompanion data) {
+    return StopsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -24480,7 +24508,7 @@ class Stop extends DataClass implements Insertable<Stop> {
 
   @override
   String toString() {
-    return (StringBuffer('Stop(')
+    return (StringBuffer('StopsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -24498,7 +24526,7 @@ class Stop extends DataClass implements Insertable<Stop> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Stop &&
+      (other is StopsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -24508,7 +24536,7 @@ class Stop extends DataClass implements Insertable<Stop> {
           other.name == this.name);
 }
 
-class StopsCompanion extends UpdateCompanion<Stop> {
+class StopsCompanion extends UpdateCompanion<StopsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -24535,7 +24563,7 @@ class StopsCompanion extends UpdateCompanion<Stop> {
     required String name,
   })  : routeId = Value(routeId),
         name = Value(name);
-  static Insertable<Stop> custom({
+  static Insertable<StopsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -24617,7 +24645,7 @@ class StopsCompanion extends UpdateCompanion<Stop> {
 }
 
 class $TransportAllocationsTable extends TransportAllocations
-    with TableInfo<$TransportAllocationsTable, TransportAllocation> {
+    with TableInfo<$TransportAllocationsTable, TransportAllocationsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -24709,7 +24737,7 @@ class $TransportAllocationsTable extends TransportAllocations
   static const String $name = 'transport_allocations';
   @override
   VerificationContext validateIntegrity(
-      Insertable<TransportAllocation> instance,
+      Insertable<TransportAllocationsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -24764,9 +24792,10 @@ class $TransportAllocationsTable extends TransportAllocations
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  TransportAllocation map(Map<String, dynamic> data, {String? tablePrefix}) {
+  TransportAllocationsData map(Map<String, dynamic> data,
+      {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return TransportAllocation(
+    return TransportAllocationsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -24794,8 +24823,8 @@ class $TransportAllocationsTable extends TransportAllocations
   }
 }
 
-class TransportAllocation extends DataClass
-    implements Insertable<TransportAllocation> {
+class TransportAllocationsData extends DataClass
+    implements Insertable<TransportAllocationsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -24805,7 +24834,7 @@ class TransportAllocation extends DataClass
   final int routeId;
   final int stopId;
   final int vehicleId;
-  const TransportAllocation(
+  const TransportAllocationsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -24860,10 +24889,10 @@ class TransportAllocation extends DataClass
     );
   }
 
-  factory TransportAllocation.fromJson(Map<String, dynamic> json,
+  factory TransportAllocationsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return TransportAllocation(
+    return TransportAllocationsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -24891,7 +24920,7 @@ class TransportAllocation extends DataClass
     };
   }
 
-  TransportAllocation copyWith(
+  TransportAllocationsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -24901,7 +24930,7 @@ class TransportAllocation extends DataClass
           int? routeId,
           int? stopId,
           int? vehicleId}) =>
-      TransportAllocation(
+      TransportAllocationsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -24913,8 +24942,9 @@ class TransportAllocation extends DataClass
         stopId: stopId ?? this.stopId,
         vehicleId: vehicleId ?? this.vehicleId,
       );
-  TransportAllocation copyWithCompanion(TransportAllocationsCompanion data) {
-    return TransportAllocation(
+  TransportAllocationsData copyWithCompanion(
+      TransportAllocationsCompanion data) {
+    return TransportAllocationsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -24931,7 +24961,7 @@ class TransportAllocation extends DataClass
 
   @override
   String toString() {
-    return (StringBuffer('TransportAllocation(')
+    return (StringBuffer('TransportAllocationsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -24951,7 +24981,7 @@ class TransportAllocation extends DataClass
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is TransportAllocation &&
+      (other is TransportAllocationsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -24964,7 +24994,7 @@ class TransportAllocation extends DataClass
 }
 
 class TransportAllocationsCompanion
-    extends UpdateCompanion<TransportAllocation> {
+    extends UpdateCompanion<TransportAllocationsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -24999,7 +25029,7 @@ class TransportAllocationsCompanion
         routeId = Value(routeId),
         stopId = Value(stopId),
         vehicleId = Value(vehicleId);
-  static Insertable<TransportAllocation> custom({
+  static Insertable<TransportAllocationsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -25096,7 +25126,7 @@ class TransportAllocationsCompanion
   }
 }
 
-class $RoomsTable extends Rooms with TableInfo<$RoomsTable, Room> {
+class $RoomsTable extends Rooms with TableInfo<$RoomsTable, RoomsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -25164,7 +25194,7 @@ class $RoomsTable extends Rooms with TableInfo<$RoomsTable, Room> {
   String get actualTableName => $name;
   static const String $name = 'rooms';
   @override
-  VerificationContext validateIntegrity(Insertable<Room> instance,
+  VerificationContext validateIntegrity(Insertable<RoomsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -25211,9 +25241,9 @@ class $RoomsTable extends Rooms with TableInfo<$RoomsTable, Room> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Room map(Map<String, dynamic> data, {String? tablePrefix}) {
+  RoomsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Room(
+    return RoomsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -25239,7 +25269,7 @@ class $RoomsTable extends Rooms with TableInfo<$RoomsTable, Room> {
   }
 }
 
-class Room extends DataClass implements Insertable<Room> {
+class RoomsData extends DataClass implements Insertable<RoomsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -25248,7 +25278,7 @@ class Room extends DataClass implements Insertable<Room> {
   final String block;
   final String roomNo;
   final int? beds;
-  const Room(
+  const RoomsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -25302,10 +25332,10 @@ class Room extends DataClass implements Insertable<Room> {
     );
   }
 
-  factory Room.fromJson(Map<String, dynamic> json,
+  factory RoomsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Room(
+    return RoomsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -25331,7 +25361,7 @@ class Room extends DataClass implements Insertable<Room> {
     };
   }
 
-  Room copyWith(
+  RoomsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -25340,7 +25370,7 @@ class Room extends DataClass implements Insertable<Room> {
           String? block,
           String? roomNo,
           Value<int?> beds = const Value.absent()}) =>
-      Room(
+      RoomsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -25351,8 +25381,8 @@ class Room extends DataClass implements Insertable<Room> {
         roomNo: roomNo ?? this.roomNo,
         beds: beds.present ? beds.value : this.beds,
       );
-  Room copyWithCompanion(RoomsCompanion data) {
-    return Room(
+  RoomsData copyWithCompanion(RoomsCompanion data) {
+    return RoomsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -25368,7 +25398,7 @@ class Room extends DataClass implements Insertable<Room> {
 
   @override
   String toString() {
-    return (StringBuffer('Room(')
+    return (StringBuffer('RoomsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -25387,7 +25417,7 @@ class Room extends DataClass implements Insertable<Room> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Room &&
+      (other is RoomsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -25398,7 +25428,7 @@ class Room extends DataClass implements Insertable<Room> {
           other.beds == this.beds);
 }
 
-class RoomsCompanion extends UpdateCompanion<Room> {
+class RoomsCompanion extends UpdateCompanion<RoomsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -25428,7 +25458,7 @@ class RoomsCompanion extends UpdateCompanion<Room> {
     this.beds = const Value.absent(),
   })  : block = Value(block),
         roomNo = Value(roomNo);
-  static Insertable<Room> custom({
+  static Insertable<RoomsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -25518,7 +25548,7 @@ class RoomsCompanion extends UpdateCompanion<Room> {
 }
 
 class $HostelAllocationsTable extends HostelAllocations
-    with TableInfo<$HostelAllocationsTable, HostelAllocation> {
+    with TableInfo<$HostelAllocationsTable, HostelAllocationsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -25596,7 +25626,8 @@ class $HostelAllocationsTable extends HostelAllocations
   String get actualTableName => $name;
   static const String $name = 'hostel_allocations';
   @override
-  VerificationContext validateIntegrity(Insertable<HostelAllocation> instance,
+  VerificationContext validateIntegrity(
+      Insertable<HostelAllocationsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -25643,9 +25674,9 @@ class $HostelAllocationsTable extends HostelAllocations
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  HostelAllocation map(Map<String, dynamic> data, {String? tablePrefix}) {
+  HostelAllocationsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return HostelAllocation(
+    return HostelAllocationsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -25671,8 +25702,8 @@ class $HostelAllocationsTable extends HostelAllocations
   }
 }
 
-class HostelAllocation extends DataClass
-    implements Insertable<HostelAllocation> {
+class HostelAllocationsData extends DataClass
+    implements Insertable<HostelAllocationsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -25681,7 +25712,7 @@ class HostelAllocation extends DataClass
   final int studentId;
   final int roomId;
   final DateTime? fromDate;
-  const HostelAllocation(
+  const HostelAllocationsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -25737,10 +25768,10 @@ class HostelAllocation extends DataClass
     );
   }
 
-  factory HostelAllocation.fromJson(Map<String, dynamic> json,
+  factory HostelAllocationsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return HostelAllocation(
+    return HostelAllocationsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -25766,7 +25797,7 @@ class HostelAllocation extends DataClass
     };
   }
 
-  HostelAllocation copyWith(
+  HostelAllocationsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -25775,7 +25806,7 @@ class HostelAllocation extends DataClass
           int? studentId,
           int? roomId,
           Value<DateTime?> fromDate = const Value.absent()}) =>
-      HostelAllocation(
+      HostelAllocationsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -25786,8 +25817,8 @@ class HostelAllocation extends DataClass
         roomId: roomId ?? this.roomId,
         fromDate: fromDate.present ? fromDate.value : this.fromDate,
       );
-  HostelAllocation copyWithCompanion(HostelAllocationsCompanion data) {
-    return HostelAllocation(
+  HostelAllocationsData copyWithCompanion(HostelAllocationsCompanion data) {
+    return HostelAllocationsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -25803,7 +25834,7 @@ class HostelAllocation extends DataClass
 
   @override
   String toString() {
-    return (StringBuffer('HostelAllocation(')
+    return (StringBuffer('HostelAllocationsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -25822,7 +25853,7 @@ class HostelAllocation extends DataClass
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is HostelAllocation &&
+      (other is HostelAllocationsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -25833,7 +25864,8 @@ class HostelAllocation extends DataClass
           other.fromDate == this.fromDate);
 }
 
-class HostelAllocationsCompanion extends UpdateCompanion<HostelAllocation> {
+class HostelAllocationsCompanion
+    extends UpdateCompanion<HostelAllocationsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -25863,7 +25895,7 @@ class HostelAllocationsCompanion extends UpdateCompanion<HostelAllocation> {
     this.fromDate = const Value.absent(),
   })  : studentId = Value(studentId),
         roomId = Value(roomId);
-  static Insertable<HostelAllocation> custom({
+  static Insertable<HostelAllocationsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -26383,7 +26415,7 @@ class GatePassesCompanion extends UpdateCompanion<GatePassesData> {
   }
 }
 
-class $ItemsTable extends Items with TableInfo<$ItemsTable, Item> {
+class $ItemsTable extends Items with TableInfo<$ItemsTable, ItemsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -26464,7 +26496,7 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, Item> {
   String get actualTableName => $name;
   static const String $name = 'items';
   @override
-  VerificationContext validateIntegrity(Insertable<Item> instance,
+  VerificationContext validateIntegrity(Insertable<ItemsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -26515,9 +26547,9 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, Item> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Item map(Map<String, dynamic> data, {String? tablePrefix}) {
+  ItemsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Item(
+    return ItemsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -26545,7 +26577,7 @@ class $ItemsTable extends Items with TableInfo<$ItemsTable, Item> {
   }
 }
 
-class Item extends DataClass implements Insertable<Item> {
+class ItemsData extends DataClass implements Insertable<ItemsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -26555,7 +26587,7 @@ class Item extends DataClass implements Insertable<Item> {
   final int? quantity;
   final double? rate;
   final int? reorderLevel;
-  const Item(
+  const ItemsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -26620,10 +26652,10 @@ class Item extends DataClass implements Insertable<Item> {
     );
   }
 
-  factory Item.fromJson(Map<String, dynamic> json,
+  factory ItemsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Item(
+    return ItemsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -26651,7 +26683,7 @@ class Item extends DataClass implements Insertable<Item> {
     };
   }
 
-  Item copyWith(
+  ItemsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -26661,7 +26693,7 @@ class Item extends DataClass implements Insertable<Item> {
           Value<int?> quantity = const Value.absent(),
           Value<double?> rate = const Value.absent(),
           Value<int?> reorderLevel = const Value.absent()}) =>
-      Item(
+      ItemsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -26674,8 +26706,8 @@ class Item extends DataClass implements Insertable<Item> {
         reorderLevel:
             reorderLevel.present ? reorderLevel.value : this.reorderLevel,
       );
-  Item copyWithCompanion(ItemsCompanion data) {
-    return Item(
+  ItemsData copyWithCompanion(ItemsCompanion data) {
+    return ItemsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -26694,7 +26726,7 @@ class Item extends DataClass implements Insertable<Item> {
 
   @override
   String toString() {
-    return (StringBuffer('Item(')
+    return (StringBuffer('ItemsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -26714,7 +26746,7 @@ class Item extends DataClass implements Insertable<Item> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Item &&
+      (other is ItemsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -26726,7 +26758,7 @@ class Item extends DataClass implements Insertable<Item> {
           other.reorderLevel == this.reorderLevel);
 }
 
-class ItemsCompanion extends UpdateCompanion<Item> {
+class ItemsCompanion extends UpdateCompanion<ItemsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -26758,7 +26790,7 @@ class ItemsCompanion extends UpdateCompanion<Item> {
     this.rate = const Value.absent(),
     this.reorderLevel = const Value.absent(),
   }) : name = Value(name);
-  static Insertable<Item> custom({
+  static Insertable<ItemsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -26856,7 +26888,7 @@ class ItemsCompanion extends UpdateCompanion<Item> {
 }
 
 class $StockMovementsTable extends StockMovements
-    with TableInfo<$StockMovementsTable, StockMovement> {
+    with TableInfo<$StockMovementsTable, StockMovementsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -26941,7 +26973,7 @@ class $StockMovementsTable extends StockMovements
   String get actualTableName => $name;
   static const String $name = 'stock_movements';
   @override
-  VerificationContext validateIntegrity(Insertable<StockMovement> instance,
+  VerificationContext validateIntegrity(Insertable<StockMovementsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -26994,9 +27026,9 @@ class $StockMovementsTable extends StockMovements
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  StockMovement map(Map<String, dynamic> data, {String? tablePrefix}) {
+  StockMovementsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return StockMovement(
+    return StockMovementsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -27024,7 +27056,8 @@ class $StockMovementsTable extends StockMovements
   }
 }
 
-class StockMovement extends DataClass implements Insertable<StockMovement> {
+class StockMovementsData extends DataClass
+    implements Insertable<StockMovementsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -27034,7 +27067,7 @@ class StockMovement extends DataClass implements Insertable<StockMovement> {
   final String movementType;
   final int? quantity;
   final String? party;
-  const StockMovement(
+  const StockMovementsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -27096,10 +27129,10 @@ class StockMovement extends DataClass implements Insertable<StockMovement> {
     );
   }
 
-  factory StockMovement.fromJson(Map<String, dynamic> json,
+  factory StockMovementsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return StockMovement(
+    return StockMovementsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -27127,7 +27160,7 @@ class StockMovement extends DataClass implements Insertable<StockMovement> {
     };
   }
 
-  StockMovement copyWith(
+  StockMovementsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -27137,7 +27170,7 @@ class StockMovement extends DataClass implements Insertable<StockMovement> {
           String? movementType,
           Value<int?> quantity = const Value.absent(),
           Value<String?> party = const Value.absent()}) =>
-      StockMovement(
+      StockMovementsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -27149,8 +27182,8 @@ class StockMovement extends DataClass implements Insertable<StockMovement> {
         quantity: quantity.present ? quantity.value : this.quantity,
         party: party.present ? party.value : this.party,
       );
-  StockMovement copyWithCompanion(StockMovementsCompanion data) {
-    return StockMovement(
+  StockMovementsData copyWithCompanion(StockMovementsCompanion data) {
+    return StockMovementsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -27169,7 +27202,7 @@ class StockMovement extends DataClass implements Insertable<StockMovement> {
 
   @override
   String toString() {
-    return (StringBuffer('StockMovement(')
+    return (StringBuffer('StockMovementsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -27189,7 +27222,7 @@ class StockMovement extends DataClass implements Insertable<StockMovement> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is StockMovement &&
+      (other is StockMovementsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -27201,7 +27234,7 @@ class StockMovement extends DataClass implements Insertable<StockMovement> {
           other.party == this.party);
 }
 
-class StockMovementsCompanion extends UpdateCompanion<StockMovement> {
+class StockMovementsCompanion extends UpdateCompanion<StockMovementsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -27234,7 +27267,7 @@ class StockMovementsCompanion extends UpdateCompanion<StockMovement> {
     this.party = const Value.absent(),
   })  : itemId = Value(itemId),
         movementType = Value(movementType);
-  static Insertable<StockMovement> custom({
+  static Insertable<StockMovementsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -27331,7 +27364,7 @@ class StockMovementsCompanion extends UpdateCompanion<StockMovement> {
   }
 }
 
-class $AssetsTable extends Assets with TableInfo<$AssetsTable, Asset> {
+class $AssetsTable extends Assets with TableInfo<$AssetsTable, AssetsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -27392,7 +27425,7 @@ class $AssetsTable extends Assets with TableInfo<$AssetsTable, Asset> {
   String get actualTableName => $name;
   static const String $name = 'assets';
   @override
-  VerificationContext validateIntegrity(Insertable<Asset> instance,
+  VerificationContext validateIntegrity(Insertable<AssetsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -27433,9 +27466,9 @@ class $AssetsTable extends Assets with TableInfo<$AssetsTable, Asset> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Asset map(Map<String, dynamic> data, {String? tablePrefix}) {
+  AssetsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Asset(
+    return AssetsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -27459,7 +27492,7 @@ class $AssetsTable extends Assets with TableInfo<$AssetsTable, Asset> {
   }
 }
 
-class Asset extends DataClass implements Insertable<Asset> {
+class AssetsData extends DataClass implements Insertable<AssetsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -27467,7 +27500,7 @@ class Asset extends DataClass implements Insertable<Asset> {
   final DateTime? updatedAt;
   final String name;
   final int? quantity;
-  const Asset(
+  const AssetsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -27520,10 +27553,10 @@ class Asset extends DataClass implements Insertable<Asset> {
     );
   }
 
-  factory Asset.fromJson(Map<String, dynamic> json,
+  factory AssetsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Asset(
+    return AssetsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -27547,7 +27580,7 @@ class Asset extends DataClass implements Insertable<Asset> {
     };
   }
 
-  Asset copyWith(
+  AssetsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -27555,7 +27588,7 @@ class Asset extends DataClass implements Insertable<Asset> {
           Value<DateTime?> updatedAt = const Value.absent(),
           String? name,
           Value<int?> quantity = const Value.absent()}) =>
-      Asset(
+      AssetsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -27565,8 +27598,8 @@ class Asset extends DataClass implements Insertable<Asset> {
         name: name ?? this.name,
         quantity: quantity.present ? quantity.value : this.quantity,
       );
-  Asset copyWithCompanion(AssetsCompanion data) {
-    return Asset(
+  AssetsData copyWithCompanion(AssetsCompanion data) {
+    return AssetsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -27581,7 +27614,7 @@ class Asset extends DataClass implements Insertable<Asset> {
 
   @override
   String toString() {
-    return (StringBuffer('Asset(')
+    return (StringBuffer('AssetsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -27599,7 +27632,7 @@ class Asset extends DataClass implements Insertable<Asset> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Asset &&
+      (other is AssetsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -27609,7 +27642,7 @@ class Asset extends DataClass implements Insertable<Asset> {
           other.quantity == this.quantity);
 }
 
-class AssetsCompanion extends UpdateCompanion<Asset> {
+class AssetsCompanion extends UpdateCompanion<AssetsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -27635,7 +27668,7 @@ class AssetsCompanion extends UpdateCompanion<Asset> {
     required String name,
     this.quantity = const Value.absent(),
   }) : name = Value(name);
-  static Insertable<Asset> custom({
+  static Insertable<AssetsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -27716,7 +27749,7 @@ class AssetsCompanion extends UpdateCompanion<Asset> {
   }
 }
 
-class $NoticesTable extends Notices with TableInfo<$NoticesTable, Notice> {
+class $NoticesTable extends Notices with TableInfo<$NoticesTable, NoticesData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -27785,7 +27818,7 @@ class $NoticesTable extends Notices with TableInfo<$NoticesTable, Notice> {
   String get actualTableName => $name;
   static const String $name = 'notices';
   @override
-  VerificationContext validateIntegrity(Insertable<Notice> instance,
+  VerificationContext validateIntegrity(Insertable<NoticesData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -27832,9 +27865,9 @@ class $NoticesTable extends Notices with TableInfo<$NoticesTable, Notice> {
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  Notice map(Map<String, dynamic> data, {String? tablePrefix}) {
+  NoticesData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return Notice(
+    return NoticesData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -27860,7 +27893,7 @@ class $NoticesTable extends Notices with TableInfo<$NoticesTable, Notice> {
   }
 }
 
-class Notice extends DataClass implements Insertable<Notice> {
+class NoticesData extends DataClass implements Insertable<NoticesData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -27869,7 +27902,7 @@ class Notice extends DataClass implements Insertable<Notice> {
   final String title;
   final String body;
   final DateTime? sendAt;
-  const Notice(
+  const NoticesData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -27924,10 +27957,10 @@ class Notice extends DataClass implements Insertable<Notice> {
     );
   }
 
-  factory Notice.fromJson(Map<String, dynamic> json,
+  factory NoticesData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Notice(
+    return NoticesData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -27953,7 +27986,7 @@ class Notice extends DataClass implements Insertable<Notice> {
     };
   }
 
-  Notice copyWith(
+  NoticesData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -27962,7 +27995,7 @@ class Notice extends DataClass implements Insertable<Notice> {
           String? title,
           String? body,
           Value<DateTime?> sendAt = const Value.absent()}) =>
-      Notice(
+      NoticesData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -27973,8 +28006,8 @@ class Notice extends DataClass implements Insertable<Notice> {
         body: body ?? this.body,
         sendAt: sendAt.present ? sendAt.value : this.sendAt,
       );
-  Notice copyWithCompanion(NoticesCompanion data) {
-    return Notice(
+  NoticesData copyWithCompanion(NoticesCompanion data) {
+    return NoticesData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -27990,7 +28023,7 @@ class Notice extends DataClass implements Insertable<Notice> {
 
   @override
   String toString() {
-    return (StringBuffer('Notice(')
+    return (StringBuffer('NoticesData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -28009,7 +28042,7 @@ class Notice extends DataClass implements Insertable<Notice> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is Notice &&
+      (other is NoticesData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -28020,7 +28053,7 @@ class Notice extends DataClass implements Insertable<Notice> {
           other.sendAt == this.sendAt);
 }
 
-class NoticesCompanion extends UpdateCompanion<Notice> {
+class NoticesCompanion extends UpdateCompanion<NoticesData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -28050,7 +28083,7 @@ class NoticesCompanion extends UpdateCompanion<Notice> {
     this.sendAt = const Value.absent(),
   })  : title = Value(title),
         body = Value(body);
-  static Insertable<Notice> custom({
+  static Insertable<NoticesData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -28140,7 +28173,7 @@ class NoticesCompanion extends UpdateCompanion<Notice> {
 }
 
 class $MessageLogsTable extends MessageLogs
-    with TableInfo<$MessageLogsTable, MessageLog> {
+    with TableInfo<$MessageLogsTable, MessageLogsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -28215,7 +28248,7 @@ class $MessageLogsTable extends MessageLogs
   String get actualTableName => $name;
   static const String $name = 'message_logs';
   @override
-  VerificationContext validateIntegrity(Insertable<MessageLog> instance,
+  VerificationContext validateIntegrity(Insertable<MessageLogsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -28260,9 +28293,9 @@ class $MessageLogsTable extends MessageLogs
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  MessageLog map(Map<String, dynamic> data, {String? tablePrefix}) {
+  MessageLogsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return MessageLog(
+    return MessageLogsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -28288,7 +28321,7 @@ class $MessageLogsTable extends MessageLogs
   }
 }
 
-class MessageLog extends DataClass implements Insertable<MessageLog> {
+class MessageLogsData extends DataClass implements Insertable<MessageLogsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -28297,7 +28330,7 @@ class MessageLog extends DataClass implements Insertable<MessageLog> {
   final int noticeId;
   final String? channel;
   final String? status;
-  const MessageLog(
+  const MessageLogsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -28356,10 +28389,10 @@ class MessageLog extends DataClass implements Insertable<MessageLog> {
     );
   }
 
-  factory MessageLog.fromJson(Map<String, dynamic> json,
+  factory MessageLogsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return MessageLog(
+    return MessageLogsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -28385,7 +28418,7 @@ class MessageLog extends DataClass implements Insertable<MessageLog> {
     };
   }
 
-  MessageLog copyWith(
+  MessageLogsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -28394,7 +28427,7 @@ class MessageLog extends DataClass implements Insertable<MessageLog> {
           int? noticeId,
           Value<String?> channel = const Value.absent(),
           Value<String?> status = const Value.absent()}) =>
-      MessageLog(
+      MessageLogsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -28405,8 +28438,8 @@ class MessageLog extends DataClass implements Insertable<MessageLog> {
         channel: channel.present ? channel.value : this.channel,
         status: status.present ? status.value : this.status,
       );
-  MessageLog copyWithCompanion(MessageLogsCompanion data) {
-    return MessageLog(
+  MessageLogsData copyWithCompanion(MessageLogsCompanion data) {
+    return MessageLogsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -28422,7 +28455,7 @@ class MessageLog extends DataClass implements Insertable<MessageLog> {
 
   @override
   String toString() {
-    return (StringBuffer('MessageLog(')
+    return (StringBuffer('MessageLogsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -28441,7 +28474,7 @@ class MessageLog extends DataClass implements Insertable<MessageLog> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is MessageLog &&
+      (other is MessageLogsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -28452,7 +28485,7 @@ class MessageLog extends DataClass implements Insertable<MessageLog> {
           other.status == this.status);
 }
 
-class MessageLogsCompanion extends UpdateCompanion<MessageLog> {
+class MessageLogsCompanion extends UpdateCompanion<MessageLogsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -28481,7 +28514,7 @@ class MessageLogsCompanion extends UpdateCompanion<MessageLog> {
     this.channel = const Value.absent(),
     this.status = const Value.absent(),
   }) : noticeId = Value(noticeId);
-  static Insertable<MessageLog> custom({
+  static Insertable<MessageLogsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -28571,7 +28604,7 @@ class MessageLogsCompanion extends UpdateCompanion<MessageLog> {
 }
 
 class $PortalRequestsTable extends PortalRequests
-    with TableInfo<$PortalRequestsTable, PortalRequest> {
+    with TableInfo<$PortalRequestsTable, PortalRequestsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -28671,7 +28704,7 @@ class $PortalRequestsTable extends PortalRequests
   String get actualTableName => $name;
   static const String $name = 'portal_requests';
   @override
-  VerificationContext validateIntegrity(Insertable<PortalRequest> instance,
+  VerificationContext validateIntegrity(Insertable<PortalRequestsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -28734,9 +28767,9 @@ class $PortalRequestsTable extends PortalRequests
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  PortalRequest map(Map<String, dynamic> data, {String? tablePrefix}) {
+  PortalRequestsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return PortalRequest(
+    return PortalRequestsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -28768,7 +28801,8 @@ class $PortalRequestsTable extends PortalRequests
   }
 }
 
-class PortalRequest extends DataClass implements Insertable<PortalRequest> {
+class PortalRequestsData extends DataClass
+    implements Insertable<PortalRequestsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -28780,7 +28814,7 @@ class PortalRequest extends DataClass implements Insertable<PortalRequest> {
   final DateTime? toDate;
   final String? details;
   final String? attachment;
-  const PortalRequest(
+  const PortalRequestsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -28856,10 +28890,10 @@ class PortalRequest extends DataClass implements Insertable<PortalRequest> {
     );
   }
 
-  factory PortalRequest.fromJson(Map<String, dynamic> json,
+  factory PortalRequestsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return PortalRequest(
+    return PortalRequestsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -28891,7 +28925,7 @@ class PortalRequest extends DataClass implements Insertable<PortalRequest> {
     };
   }
 
-  PortalRequest copyWith(
+  PortalRequestsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -28903,7 +28937,7 @@ class PortalRequest extends DataClass implements Insertable<PortalRequest> {
           Value<DateTime?> toDate = const Value.absent(),
           Value<String?> details = const Value.absent(),
           Value<String?> attachment = const Value.absent()}) =>
-      PortalRequest(
+      PortalRequestsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -28917,8 +28951,8 @@ class PortalRequest extends DataClass implements Insertable<PortalRequest> {
         details: details.present ? details.value : this.details,
         attachment: attachment.present ? attachment.value : this.attachment,
       );
-  PortalRequest copyWithCompanion(PortalRequestsCompanion data) {
-    return PortalRequest(
+  PortalRequestsData copyWithCompanion(PortalRequestsCompanion data) {
+    return PortalRequestsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -28939,7 +28973,7 @@ class PortalRequest extends DataClass implements Insertable<PortalRequest> {
 
   @override
   String toString() {
-    return (StringBuffer('PortalRequest(')
+    return (StringBuffer('PortalRequestsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -28961,7 +28995,7 @@ class PortalRequest extends DataClass implements Insertable<PortalRequest> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is PortalRequest &&
+      (other is PortalRequestsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -28975,7 +29009,7 @@ class PortalRequest extends DataClass implements Insertable<PortalRequest> {
           other.attachment == this.attachment);
 }
 
-class PortalRequestsCompanion extends UpdateCompanion<PortalRequest> {
+class PortalRequestsCompanion extends UpdateCompanion<PortalRequestsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -29014,7 +29048,7 @@ class PortalRequestsCompanion extends UpdateCompanion<PortalRequest> {
     this.attachment = const Value.absent(),
   })  : studentId = Value(studentId),
         requestType = Value(requestType);
-  static Insertable<PortalRequest> custom({
+  static Insertable<PortalRequestsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -29128,7 +29162,7 @@ class PortalRequestsCompanion extends UpdateCompanion<PortalRequest> {
 }
 
 class $SavedReportsTable extends SavedReports
-    with TableInfo<$SavedReportsTable, SavedReport> {
+    with TableInfo<$SavedReportsTable, SavedReportsData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
@@ -29212,7 +29246,7 @@ class $SavedReportsTable extends SavedReports
   String get actualTableName => $name;
   static const String $name = 'saved_reports';
   @override
-  VerificationContext validateIntegrity(Insertable<SavedReport> instance,
+  VerificationContext validateIntegrity(Insertable<SavedReportsData> instance,
       {bool isInserting = false}) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
@@ -29265,9 +29299,9 @@ class $SavedReportsTable extends SavedReports
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  SavedReport map(Map<String, dynamic> data, {String? tablePrefix}) {
+  SavedReportsData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return SavedReport(
+    return SavedReportsData(
       id: attachedDatabase.typeMapping
           .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
       institutionId: attachedDatabase.typeMapping
@@ -29295,7 +29329,8 @@ class $SavedReportsTable extends SavedReports
   }
 }
 
-class SavedReport extends DataClass implements Insertable<SavedReport> {
+class SavedReportsData extends DataClass
+    implements Insertable<SavedReportsData> {
   final int id;
   final int? institutionId;
   final String? createdBy;
@@ -29305,7 +29340,7 @@ class SavedReport extends DataClass implements Insertable<SavedReport> {
   final DateTime? fromDate;
   final DateTime? toDate;
   final String format;
-  const SavedReport(
+  const SavedReportsData(
       {required this.id,
       this.institutionId,
       this.createdBy,
@@ -29367,10 +29402,10 @@ class SavedReport extends DataClass implements Insertable<SavedReport> {
     );
   }
 
-  factory SavedReport.fromJson(Map<String, dynamic> json,
+  factory SavedReportsData.fromJson(Map<String, dynamic> json,
       {ValueSerializer? serializer}) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return SavedReport(
+    return SavedReportsData(
       id: serializer.fromJson<int>(json['id']),
       institutionId: serializer.fromJson<int?>(json['institutionId']),
       createdBy: serializer.fromJson<String?>(json['createdBy']),
@@ -29398,7 +29433,7 @@ class SavedReport extends DataClass implements Insertable<SavedReport> {
     };
   }
 
-  SavedReport copyWith(
+  SavedReportsData copyWith(
           {int? id,
           Value<int?> institutionId = const Value.absent(),
           Value<String?> createdBy = const Value.absent(),
@@ -29408,7 +29443,7 @@ class SavedReport extends DataClass implements Insertable<SavedReport> {
           Value<DateTime?> fromDate = const Value.absent(),
           Value<DateTime?> toDate = const Value.absent(),
           String? format}) =>
-      SavedReport(
+      SavedReportsData(
         id: id ?? this.id,
         institutionId:
             institutionId.present ? institutionId.value : this.institutionId,
@@ -29420,8 +29455,8 @@ class SavedReport extends DataClass implements Insertable<SavedReport> {
         toDate: toDate.present ? toDate.value : this.toDate,
         format: format ?? this.format,
       );
-  SavedReport copyWithCompanion(SavedReportsCompanion data) {
-    return SavedReport(
+  SavedReportsData copyWithCompanion(SavedReportsCompanion data) {
+    return SavedReportsData(
       id: data.id.present ? data.id.value : this.id,
       institutionId: data.institutionId.present
           ? data.institutionId.value
@@ -29439,7 +29474,7 @@ class SavedReport extends DataClass implements Insertable<SavedReport> {
 
   @override
   String toString() {
-    return (StringBuffer('SavedReport(')
+    return (StringBuffer('SavedReportsData(')
           ..write('id: $id, ')
           ..write('institutionId: $institutionId, ')
           ..write('createdBy: $createdBy, ')
@@ -29459,7 +29494,7 @@ class SavedReport extends DataClass implements Insertable<SavedReport> {
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is SavedReport &&
+      (other is SavedReportsData &&
           other.id == this.id &&
           other.institutionId == this.institutionId &&
           other.createdBy == this.createdBy &&
@@ -29471,7 +29506,7 @@ class SavedReport extends DataClass implements Insertable<SavedReport> {
           other.format == this.format);
 }
 
-class SavedReportsCompanion extends UpdateCompanion<SavedReport> {
+class SavedReportsCompanion extends UpdateCompanion<SavedReportsData> {
   final Value<int> id;
   final Value<int?> institutionId;
   final Value<String?> createdBy;
@@ -29504,7 +29539,7 @@ class SavedReportsCompanion extends UpdateCompanion<SavedReport> {
     required String format,
   })  : reportType = Value(reportType),
         format = Value(format);
-  static Insertable<SavedReport> custom({
+  static Insertable<SavedReportsData> custom({
     Expression<int>? id,
     Expression<int>? institutionId,
     Expression<String>? createdBy,
@@ -29919,17 +29954,17 @@ class $$InstitutionsTableAnnotationComposer
 class $$InstitutionsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $InstitutionsTable,
-    Institution,
+    InstitutionsData,
     $$InstitutionsTableFilterComposer,
     $$InstitutionsTableOrderingComposer,
     $$InstitutionsTableAnnotationComposer,
     $$InstitutionsTableCreateCompanionBuilder,
     $$InstitutionsTableUpdateCompanionBuilder,
     (
-      Institution,
-      BaseReferences<_$AppDatabase, $InstitutionsTable, Institution>
+      InstitutionsData,
+      BaseReferences<_$AppDatabase, $InstitutionsTable, InstitutionsData>
     ),
-    Institution,
+    InstitutionsData,
     PrefetchHooks Function()> {
   $$InstitutionsTableTableManager(_$AppDatabase db, $InstitutionsTable table)
       : super(TableManagerState(
@@ -30007,17 +30042,17 @@ class $$InstitutionsTableTableManager extends RootTableManager<
 typedef $$InstitutionsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $InstitutionsTable,
-    Institution,
+    InstitutionsData,
     $$InstitutionsTableFilterComposer,
     $$InstitutionsTableOrderingComposer,
     $$InstitutionsTableAnnotationComposer,
     $$InstitutionsTableCreateCompanionBuilder,
     $$InstitutionsTableUpdateCompanionBuilder,
     (
-      Institution,
-      BaseReferences<_$AppDatabase, $InstitutionsTable, Institution>
+      InstitutionsData,
+      BaseReferences<_$AppDatabase, $InstitutionsTable, InstitutionsData>
     ),
-    Institution,
+    InstitutionsData,
     PrefetchHooks Function()>;
 typedef $$AcademicYearsTableCreateCompanionBuilder = AcademicYearsCompanion
     Function({
@@ -30040,8 +30075,8 @@ typedef $$AcademicYearsTableUpdateCompanionBuilder = AcademicYearsCompanion
   Value<String> yearName,
 });
 
-final class $$AcademicYearsTableReferences
-    extends BaseReferences<_$AppDatabase, $AcademicYearsTable, AcademicYear> {
+final class $$AcademicYearsTableReferences extends BaseReferences<_$AppDatabase,
+    $AcademicYearsTable, AcademicYearsData> {
   $$AcademicYearsTableReferences(
       super.$_db, super.$_table, super.$_typedResult);
 
@@ -30060,7 +30095,7 @@ final class $$AcademicYearsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$EnrollmentsTable, List<Enrollment>>
+  static MultiTypedResultKey<$EnrollmentsTable, List<EnrollmentsData>>
       _enrollmentsRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.enrollments,
               aliasName: $_aliasNameGenerator(
@@ -30257,14 +30292,14 @@ class $$AcademicYearsTableAnnotationComposer
 class $$AcademicYearsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $AcademicYearsTable,
-    AcademicYear,
+    AcademicYearsData,
     $$AcademicYearsTableFilterComposer,
     $$AcademicYearsTableOrderingComposer,
     $$AcademicYearsTableAnnotationComposer,
     $$AcademicYearsTableCreateCompanionBuilder,
     $$AcademicYearsTableUpdateCompanionBuilder,
-    (AcademicYear, $$AcademicYearsTableReferences),
-    AcademicYear,
+    (AcademicYearsData, $$AcademicYearsTableReferences),
+    AcademicYearsData,
     PrefetchHooks Function({bool classesRefs, bool enrollmentsRefs})> {
   $$AcademicYearsTableTableManager(_$AppDatabase db, $AcademicYearsTable table)
       : super(TableManagerState(
@@ -30330,7 +30365,8 @@ class $$AcademicYearsTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (classesRefs)
-                    await $_getPrefetchedData<AcademicYear, $AcademicYearsTable, ClassesData>(
+                    await $_getPrefetchedData<AcademicYearsData,
+                            $AcademicYearsTable, ClassesData>(
                         currentTable: table,
                         referencedTable: $$AcademicYearsTableReferences
                             ._classesRefsTable(db),
@@ -30342,8 +30378,8 @@ class $$AcademicYearsTableTableManager extends RootTableManager<
                                 .where((e) => e.academicYearId == item.id),
                         typedResults: items),
                   if (enrollmentsRefs)
-                    await $_getPrefetchedData<AcademicYear, $AcademicYearsTable,
-                            Enrollment>(
+                    await $_getPrefetchedData<AcademicYearsData,
+                            $AcademicYearsTable, EnrollmentsData>(
                         currentTable: table,
                         referencedTable: $$AcademicYearsTableReferences
                             ._enrollmentsRefsTable(db),
@@ -30364,14 +30400,14 @@ class $$AcademicYearsTableTableManager extends RootTableManager<
 typedef $$AcademicYearsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $AcademicYearsTable,
-    AcademicYear,
+    AcademicYearsData,
     $$AcademicYearsTableFilterComposer,
     $$AcademicYearsTableOrderingComposer,
     $$AcademicYearsTableAnnotationComposer,
     $$AcademicYearsTableCreateCompanionBuilder,
     $$AcademicYearsTableUpdateCompanionBuilder,
-    (AcademicYear, $$AcademicYearsTableReferences),
-    AcademicYear,
+    (AcademicYearsData, $$AcademicYearsTableReferences),
+    AcademicYearsData,
     PrefetchHooks Function({bool classesRefs, bool enrollmentsRefs})>;
 typedef $$ClassesTableCreateCompanionBuilder = ClassesCompanion Function({
   Value<int> id,
@@ -30411,7 +30447,7 @@ final class $$ClassesTableReferences
         manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static MultiTypedResultKey<$DivisionsTable, List<Division>>
+  static MultiTypedResultKey<$DivisionsTable, List<DivisionsData>>
       _divisionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
           db.divisions,
           aliasName: $_aliasNameGenerator(db.classes.id, db.divisions.classId));
@@ -30425,7 +30461,7 @@ final class $$ClassesTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$AdmissionsTable, List<Admission>>
+  static MultiTypedResultKey<$AdmissionsTable, List<AdmissionsData>>
       _admissionsRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.admissions,
               aliasName:
@@ -30440,7 +30476,7 @@ final class $$ClassesTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$CertificatesTable, List<Certificate>>
+  static MultiTypedResultKey<$CertificatesTable, List<CertificatesData>>
       _certificatesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
           db.certificates,
           aliasName:
@@ -30455,9 +30491,9 @@ final class $$ClassesTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$SubjectsTable, List<Subject>> _subjectsRefsTable(
-          _$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.subjects,
+  static MultiTypedResultKey<$SubjectsTable, List<SubjectsData>>
+      _subjectsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+          db.subjects,
           aliasName: $_aliasNameGenerator(db.classes.id, db.subjects.classId));
 
   $$SubjectsTableProcessedTableManager get subjectsRefs {
@@ -30469,7 +30505,7 @@ final class $$ClassesTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$ExamsTable, List<Exam>> _examsRefsTable(
+  static MultiTypedResultKey<$ExamsTable, List<ExamsData>> _examsRefsTable(
           _$AppDatabase db) =>
       MultiTypedResultKey.fromTable(db.exams,
           aliasName: $_aliasNameGenerator(db.classes.id, db.exams.classId));
@@ -30483,7 +30519,7 @@ final class $$ClassesTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$FeeStructuresTable, List<FeeStructure>>
+  static MultiTypedResultKey<$FeeStructuresTable, List<FeeStructuresData>>
       _feeStructuresRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.feeStructures,
               aliasName: $_aliasNameGenerator(
@@ -31013,7 +31049,7 @@ class $$ClassesTableTableManager extends RootTableManager<
                 return [
                   if (divisionsRefs)
                     await $_getPrefetchedData<ClassesData, $ClassesTable,
-                            Division>(
+                            DivisionsData>(
                         currentTable: table,
                         referencedTable:
                             $$ClassesTableReferences._divisionsRefsTable(db),
@@ -31026,7 +31062,7 @@ class $$ClassesTableTableManager extends RootTableManager<
                         typedResults: items),
                   if (admissionsRefs)
                     await $_getPrefetchedData<ClassesData, $ClassesTable,
-                            Admission>(
+                            AdmissionsData>(
                         currentTable: table,
                         referencedTable:
                             $$ClassesTableReferences._admissionsRefsTable(db),
@@ -31039,7 +31075,7 @@ class $$ClassesTableTableManager extends RootTableManager<
                         typedResults: items),
                   if (certificatesRefs)
                     await $_getPrefetchedData<ClassesData, $ClassesTable,
-                            Certificate>(
+                            CertificatesData>(
                         currentTable: table,
                         referencedTable:
                             $$ClassesTableReferences._certificatesRefsTable(db),
@@ -31052,7 +31088,7 @@ class $$ClassesTableTableManager extends RootTableManager<
                         typedResults: items),
                   if (subjectsRefs)
                     await $_getPrefetchedData<ClassesData, $ClassesTable,
-                            Subject>(
+                            SubjectsData>(
                         currentTable: table,
                         referencedTable:
                             $$ClassesTableReferences._subjectsRefsTable(db),
@@ -31064,7 +31100,8 @@ class $$ClassesTableTableManager extends RootTableManager<
                             referencedItems.where((e) => e.classId == item.id),
                         typedResults: items),
                   if (examsRefs)
-                    await $_getPrefetchedData<ClassesData, $ClassesTable, Exam>(
+                    await $_getPrefetchedData<ClassesData, $ClassesTable,
+                            ExamsData>(
                         currentTable: table,
                         referencedTable:
                             $$ClassesTableReferences._examsRefsTable(db),
@@ -31076,7 +31113,7 @@ class $$ClassesTableTableManager extends RootTableManager<
                         typedResults: items),
                   if (feeStructuresRefs)
                     await $_getPrefetchedData<ClassesData, $ClassesTable,
-                            FeeStructure>(
+                            FeeStructuresData>(
                         currentTable: table,
                         referencedTable: $$ClassesTableReferences
                             ._feeStructuresRefsTable(db),
@@ -31133,7 +31170,7 @@ typedef $$DivisionsTableUpdateCompanionBuilder = DivisionsCompanion Function({
 });
 
 final class $$DivisionsTableReferences
-    extends BaseReferences<_$AppDatabase, $DivisionsTable, Division> {
+    extends BaseReferences<_$AppDatabase, $DivisionsTable, DivisionsData> {
   $$DivisionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $ClassesTable _classIdTable(_$AppDatabase db) => db.classes
@@ -31150,9 +31187,9 @@ final class $$DivisionsTableReferences
         manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static MultiTypedResultKey<$StudentsTable, List<Student>> _studentsRefsTable(
-          _$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.students,
+  static MultiTypedResultKey<$StudentsTable, List<StudentsData>>
+      _studentsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+          db.students,
           aliasName:
               $_aliasNameGenerator(db.divisions.id, db.students.divisionId));
 
@@ -31183,7 +31220,7 @@ final class $$DivisionsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$EnrollmentsTable, List<Enrollment>>
+  static MultiTypedResultKey<$EnrollmentsTable, List<EnrollmentsData>>
       _enrollmentsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
           db.enrollments,
           aliasName:
@@ -31198,7 +31235,7 @@ final class $$DivisionsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$TimetableSlotsTable, List<TimetableSlot>>
+  static MultiTypedResultKey<$TimetableSlotsTable, List<TimetableSlotsData>>
       _timetableSlotsRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.timetableSlots,
               aliasName: $_aliasNameGenerator(
@@ -31214,7 +31251,7 @@ final class $$DivisionsTableReferences
   }
 
   static MultiTypedResultKey<$AssignmentDivisionsTable,
-      List<AssignmentDivision>> _assignmentDivisionsRefsTable(
+      List<AssignmentDivisionsData>> _assignmentDivisionsRefsTable(
           _$AppDatabase db) =>
       MultiTypedResultKey.fromTable(db.assignmentDivisions,
           aliasName: $_aliasNameGenerator(
@@ -31593,14 +31630,14 @@ class $$DivisionsTableAnnotationComposer
 class $$DivisionsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $DivisionsTable,
-    Division,
+    DivisionsData,
     $$DivisionsTableFilterComposer,
     $$DivisionsTableOrderingComposer,
     $$DivisionsTableAnnotationComposer,
     $$DivisionsTableCreateCompanionBuilder,
     $$DivisionsTableUpdateCompanionBuilder,
-    (Division, $$DivisionsTableReferences),
-    Division,
+    (DivisionsData, $$DivisionsTableReferences),
+    DivisionsData,
     PrefetchHooks Function(
         {bool classId,
         bool studentsRefs,
@@ -31705,8 +31742,8 @@ class $$DivisionsTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (studentsRefs)
-                    await $_getPrefetchedData<Division, $DivisionsTable,
-                            Student>(
+                    await $_getPrefetchedData<DivisionsData, $DivisionsTable,
+                            StudentsData>(
                         currentTable: table,
                         referencedTable:
                             $$DivisionsTableReferences._studentsRefsTable(db),
@@ -31718,7 +31755,7 @@ class $$DivisionsTableTableManager extends RootTableManager<
                                 .where((e) => e.divisionId == item.id),
                         typedResults: items),
                   if (studentAttendanceRefs)
-                    await $_getPrefetchedData<Division, $DivisionsTable,
+                    await $_getPrefetchedData<DivisionsData, $DivisionsTable,
                             StudentAttendanceData>(
                         currentTable: table,
                         referencedTable: $$DivisionsTableReferences
@@ -31731,8 +31768,8 @@ class $$DivisionsTableTableManager extends RootTableManager<
                                 .where((e) => e.divisionId == item.id),
                         typedResults: items),
                   if (enrollmentsRefs)
-                    await $_getPrefetchedData<Division, $DivisionsTable,
-                            Enrollment>(
+                    await $_getPrefetchedData<DivisionsData, $DivisionsTable,
+                            EnrollmentsData>(
                         currentTable: table,
                         referencedTable: $$DivisionsTableReferences
                             ._enrollmentsRefsTable(db),
@@ -31744,8 +31781,8 @@ class $$DivisionsTableTableManager extends RootTableManager<
                                 .where((e) => e.divisionId == item.id),
                         typedResults: items),
                   if (timetableSlotsRefs)
-                    await $_getPrefetchedData<Division, $DivisionsTable,
-                            TimetableSlot>(
+                    await $_getPrefetchedData<DivisionsData, $DivisionsTable,
+                            TimetableSlotsData>(
                         currentTable: table,
                         referencedTable: $$DivisionsTableReferences
                             ._timetableSlotsRefsTable(db),
@@ -31757,8 +31794,8 @@ class $$DivisionsTableTableManager extends RootTableManager<
                                 .where((e) => e.divisionId == item.id),
                         typedResults: items),
                   if (assignmentDivisionsRefs)
-                    await $_getPrefetchedData<Division, $DivisionsTable,
-                            AssignmentDivision>(
+                    await $_getPrefetchedData<DivisionsData, $DivisionsTable,
+                            AssignmentDivisionsData>(
                         currentTable: table,
                         referencedTable: $$DivisionsTableReferences
                             ._assignmentDivisionsRefsTable(db),
@@ -31779,14 +31816,14 @@ class $$DivisionsTableTableManager extends RootTableManager<
 typedef $$DivisionsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $DivisionsTable,
-    Division,
+    DivisionsData,
     $$DivisionsTableFilterComposer,
     $$DivisionsTableOrderingComposer,
     $$DivisionsTableAnnotationComposer,
     $$DivisionsTableCreateCompanionBuilder,
     $$DivisionsTableUpdateCompanionBuilder,
-    (Division, $$DivisionsTableReferences),
-    Division,
+    (DivisionsData, $$DivisionsTableReferences),
+    DivisionsData,
     PrefetchHooks Function(
         {bool classId,
         bool studentsRefs,
@@ -31812,10 +31849,10 @@ typedef $$RolesTableUpdateCompanionBuilder = RolesCompanion Function({
 });
 
 final class $$RolesTableReferences
-    extends BaseReferences<_$AppDatabase, $RolesTable, Role> {
+    extends BaseReferences<_$AppDatabase, $RolesTable, RolesData> {
   $$RolesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$UsersTable, List<User>> _usersRefsTable(
+  static MultiTypedResultKey<$UsersTable, List<UsersData>> _usersRefsTable(
           _$AppDatabase db) =>
       MultiTypedResultKey.fromTable(db.users,
           aliasName: $_aliasNameGenerator(db.roles.id, db.users.roleId));
@@ -31829,7 +31866,7 @@ final class $$RolesTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$PermissionsTable, List<Permission>>
+  static MultiTypedResultKey<$PermissionsTable, List<PermissionsData>>
       _permissionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
           db.permissions,
           aliasName: $_aliasNameGenerator(db.roles.id, db.permissions.roleId));
@@ -32015,14 +32052,14 @@ class $$RolesTableAnnotationComposer
 class $$RolesTableTableManager extends RootTableManager<
     _$AppDatabase,
     $RolesTable,
-    Role,
+    RolesData,
     $$RolesTableFilterComposer,
     $$RolesTableOrderingComposer,
     $$RolesTableAnnotationComposer,
     $$RolesTableCreateCompanionBuilder,
     $$RolesTableUpdateCompanionBuilder,
-    (Role, $$RolesTableReferences),
-    Role,
+    (RolesData, $$RolesTableReferences),
+    RolesData,
     PrefetchHooks Function({bool usersRefs, bool permissionsRefs})> {
   $$RolesTableTableManager(_$AppDatabase db, $RolesTable table)
       : super(TableManagerState(
@@ -32082,7 +32119,8 @@ class $$RolesTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (usersRefs)
-                    await $_getPrefetchedData<Role, $RolesTable, User>(
+                    await $_getPrefetchedData<RolesData, $RolesTable,
+                            UsersData>(
                         currentTable: table,
                         referencedTable:
                             $$RolesTableReferences._usersRefsTable(db),
@@ -32093,7 +32131,8 @@ class $$RolesTableTableManager extends RootTableManager<
                             referencedItems.where((e) => e.roleId == item.id),
                         typedResults: items),
                   if (permissionsRefs)
-                    await $_getPrefetchedData<Role, $RolesTable, Permission>(
+                    await $_getPrefetchedData<RolesData, $RolesTable,
+                            PermissionsData>(
                         currentTable: table,
                         referencedTable:
                             $$RolesTableReferences._permissionsRefsTable(db),
@@ -32114,14 +32153,14 @@ class $$RolesTableTableManager extends RootTableManager<
 typedef $$RolesTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $RolesTable,
-    Role,
+    RolesData,
     $$RolesTableFilterComposer,
     $$RolesTableOrderingComposer,
     $$RolesTableAnnotationComposer,
     $$RolesTableCreateCompanionBuilder,
     $$RolesTableUpdateCompanionBuilder,
-    (Role, $$RolesTableReferences),
-    Role,
+    (RolesData, $$RolesTableReferences),
+    RolesData,
     PrefetchHooks Function({bool usersRefs, bool permissionsRefs})>;
 typedef $$UsersTableCreateCompanionBuilder = UsersCompanion Function({
   Value<int> id,
@@ -32151,7 +32190,7 @@ typedef $$UsersTableUpdateCompanionBuilder = UsersCompanion Function({
 });
 
 final class $$UsersTableReferences
-    extends BaseReferences<_$AppDatabase, $UsersTable, User> {
+    extends BaseReferences<_$AppDatabase, $UsersTable, UsersData> {
   $$UsersTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $RolesTable _roleIdTable(_$AppDatabase db) =>
@@ -32168,9 +32207,9 @@ final class $$UsersTableReferences
         manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static MultiTypedResultKey<$SubjectsTable, List<Subject>> _subjectsRefsTable(
-          _$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.subjects,
+  static MultiTypedResultKey<$SubjectsTable, List<SubjectsData>>
+      _subjectsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+          db.subjects,
           aliasName: $_aliasNameGenerator(db.users.id, db.subjects.teacherId));
 
   $$SubjectsTableProcessedTableManager get subjectsRefs {
@@ -32182,7 +32221,7 @@ final class $$UsersTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$TimetableSlotsTable, List<TimetableSlot>>
+  static MultiTypedResultKey<$TimetableSlotsTable, List<TimetableSlotsData>>
       _timetableSlotsRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.timetableSlots,
               aliasName: $_aliasNameGenerator(
@@ -32466,14 +32505,14 @@ class $$UsersTableAnnotationComposer
 class $$UsersTableTableManager extends RootTableManager<
     _$AppDatabase,
     $UsersTable,
-    User,
+    UsersData,
     $$UsersTableFilterComposer,
     $$UsersTableOrderingComposer,
     $$UsersTableAnnotationComposer,
     $$UsersTableCreateCompanionBuilder,
     $$UsersTableUpdateCompanionBuilder,
-    (User, $$UsersTableReferences),
-    User,
+    (UsersData, $$UsersTableReferences),
+    UsersData,
     PrefetchHooks Function(
         {bool roleId, bool subjectsRefs, bool timetableSlotsRefs})> {
   $$UsersTableTableManager(_$AppDatabase db, $UsersTable table)
@@ -32580,7 +32619,8 @@ class $$UsersTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (subjectsRefs)
-                    await $_getPrefetchedData<User, $UsersTable, Subject>(
+                    await $_getPrefetchedData<UsersData, $UsersTable,
+                            SubjectsData>(
                         currentTable: table,
                         referencedTable:
                             $$UsersTableReferences._subjectsRefsTable(db),
@@ -32591,7 +32631,8 @@ class $$UsersTableTableManager extends RootTableManager<
                                 .where((e) => e.teacherId == item.id),
                         typedResults: items),
                   if (timetableSlotsRefs)
-                    await $_getPrefetchedData<User, $UsersTable, TimetableSlot>(
+                    await $_getPrefetchedData<UsersData, $UsersTable,
+                            TimetableSlotsData>(
                         currentTable: table,
                         referencedTable:
                             $$UsersTableReferences._timetableSlotsRefsTable(db),
@@ -32612,14 +32653,14 @@ class $$UsersTableTableManager extends RootTableManager<
 typedef $$UsersTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $UsersTable,
-    User,
+    UsersData,
     $$UsersTableFilterComposer,
     $$UsersTableOrderingComposer,
     $$UsersTableAnnotationComposer,
     $$UsersTableCreateCompanionBuilder,
     $$UsersTableUpdateCompanionBuilder,
-    (User, $$UsersTableReferences),
-    User,
+    (UsersData, $$UsersTableReferences),
+    UsersData,
     PrefetchHooks Function(
         {bool roleId, bool subjectsRefs, bool timetableSlotsRefs})>;
 typedef $$PermissionsTableCreateCompanionBuilder = PermissionsCompanion
@@ -32652,7 +32693,7 @@ typedef $$PermissionsTableUpdateCompanionBuilder = PermissionsCompanion
 });
 
 final class $$PermissionsTableReferences
-    extends BaseReferences<_$AppDatabase, $PermissionsTable, Permission> {
+    extends BaseReferences<_$AppDatabase, $PermissionsTable, PermissionsData> {
   $$PermissionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $RolesTable _roleIdTable(_$AppDatabase db) => db.roles
@@ -32854,14 +32895,14 @@ class $$PermissionsTableAnnotationComposer
 class $$PermissionsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $PermissionsTable,
-    Permission,
+    PermissionsData,
     $$PermissionsTableFilterComposer,
     $$PermissionsTableOrderingComposer,
     $$PermissionsTableAnnotationComposer,
     $$PermissionsTableCreateCompanionBuilder,
     $$PermissionsTableUpdateCompanionBuilder,
-    (Permission, $$PermissionsTableReferences),
-    Permission,
+    (PermissionsData, $$PermissionsTableReferences),
+    PermissionsData,
     PrefetchHooks Function({bool roleId})> {
   $$PermissionsTableTableManager(_$AppDatabase db, $PermissionsTable table)
       : super(TableManagerState(
@@ -32972,14 +33013,14 @@ class $$PermissionsTableTableManager extends RootTableManager<
 typedef $$PermissionsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $PermissionsTable,
-    Permission,
+    PermissionsData,
     $$PermissionsTableFilterComposer,
     $$PermissionsTableOrderingComposer,
     $$PermissionsTableAnnotationComposer,
     $$PermissionsTableCreateCompanionBuilder,
     $$PermissionsTableUpdateCompanionBuilder,
-    (Permission, $$PermissionsTableReferences),
-    Permission,
+    (PermissionsData, $$PermissionsTableReferences),
+    PermissionsData,
     PrefetchHooks Function({bool roleId})>;
 typedef $$StudentsTableCreateCompanionBuilder = StudentsCompanion Function({
   Value<int> id,
@@ -33021,7 +33062,7 @@ typedef $$StudentsTableUpdateCompanionBuilder = StudentsCompanion Function({
 });
 
 final class $$StudentsTableReferences
-    extends BaseReferences<_$AppDatabase, $StudentsTable, Student> {
+    extends BaseReferences<_$AppDatabase, $StudentsTable, StudentsData> {
   $$StudentsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $DivisionsTable _divisionIdTable(_$AppDatabase db) =>
@@ -33039,11 +33080,11 @@ final class $$StudentsTableReferences
         manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static MultiTypedResultKey<$ConsentsTable, List<Consent>> _consentsRefsTable(
-          _$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.consents,
-          aliasName:
-              $_aliasNameGenerator(db.students.id, db.consents.studentId));
+  static MultiTypedResultKey<$ConsentsTable, List<ConsentsData>>
+      _consentsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.consents,
+              aliasName:
+                  $_aliasNameGenerator(db.students.id, db.consents.studentId));
 
   $$ConsentsTableProcessedTableManager get consentsRefs {
     final manager = $$ConsentsTableTableManager($_db, $_db.consents)
@@ -33054,7 +33095,7 @@ final class $$StudentsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$GuardiansTable, List<Guardian>>
+  static MultiTypedResultKey<$GuardiansTable, List<GuardiansData>>
       _guardiansRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.guardians,
               aliasName:
@@ -33069,7 +33110,7 @@ final class $$StudentsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$StudentDocumentsTable, List<StudentDocument>>
+  static MultiTypedResultKey<$StudentDocumentsTable, List<StudentDocumentsData>>
       _studentDocumentsRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.studentDocuments,
               aliasName: $_aliasNameGenerator(
@@ -33104,7 +33145,7 @@ final class $$StudentsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$CertificatesTable, List<Certificate>>
+  static MultiTypedResultKey<$CertificatesTable, List<CertificatesData>>
       _certificatesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
           db.certificates,
           aliasName:
@@ -33119,7 +33160,7 @@ final class $$StudentsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$EnrollmentsTable, List<Enrollment>>
+  static MultiTypedResultKey<$EnrollmentsTable, List<EnrollmentsData>>
       _enrollmentsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
           db.enrollments,
           aliasName:
@@ -33134,7 +33175,7 @@ final class $$StudentsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$SubmissionsTable, List<Submission>>
+  static MultiTypedResultKey<$SubmissionsTable, List<SubmissionsData>>
       _submissionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
           db.submissions,
           aliasName:
@@ -33149,7 +33190,7 @@ final class $$StudentsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$MarksTable, List<Mark>> _marksRefsTable(
+  static MultiTypedResultKey<$MarksTable, List<MarksData>> _marksRefsTable(
           _$AppDatabase db) =>
       MultiTypedResultKey.fromTable(db.marks,
           aliasName: $_aliasNameGenerator(db.students.id, db.marks.studentId));
@@ -33163,7 +33204,7 @@ final class $$StudentsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$ElectiveChoicesTable, List<ElectiveChoice>>
+  static MultiTypedResultKey<$ElectiveChoicesTable, List<ElectiveChoicesData>>
       _electiveChoicesRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.electiveChoices,
               aliasName: $_aliasNameGenerator(
@@ -33180,7 +33221,7 @@ final class $$StudentsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$AssessmentsTable, List<Assessment>>
+  static MultiTypedResultKey<$AssessmentsTable, List<AssessmentsData>>
       _assessmentsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
           db.assessments,
           aliasName:
@@ -33195,11 +33236,11 @@ final class $$StudentsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$BacklogsTable, List<Backlog>> _backlogsRefsTable(
-          _$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.backlogs,
-          aliasName:
-              $_aliasNameGenerator(db.students.id, db.backlogs.studentId));
+  static MultiTypedResultKey<$BacklogsTable, List<BacklogsData>>
+      _backlogsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.backlogs,
+              aliasName:
+                  $_aliasNameGenerator(db.students.id, db.backlogs.studentId));
 
   $$BacklogsTableProcessedTableManager get backlogsRefs {
     final manager = $$BacklogsTableTableManager($_db, $_db.backlogs)
@@ -33211,7 +33252,7 @@ final class $$StudentsTableReferences
   }
 
   static MultiTypedResultKey<$PlacementApplicationsTable,
-      List<PlacementApplication>> _placementApplicationsRefsTable(
+      List<PlacementApplicationsData>> _placementApplicationsRefsTable(
           _$AppDatabase db) =>
       MultiTypedResultKey.fromTable(db.placementApplications,
           aliasName: $_aliasNameGenerator(
@@ -33243,11 +33284,11 @@ final class $$StudentsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$FeeDuesTable, List<FeeDue>> _feeDuesRefsTable(
-          _$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.feeDues,
-          aliasName:
-              $_aliasNameGenerator(db.students.id, db.feeDues.studentId));
+  static MultiTypedResultKey<$FeeDuesTable, List<FeeDuesData>>
+      _feeDuesRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.feeDues,
+              aliasName:
+                  $_aliasNameGenerator(db.students.id, db.feeDues.studentId));
 
   $$FeeDuesTableProcessedTableManager get feeDuesRefs {
     final manager = $$FeeDuesTableTableManager($_db, $_db.feeDues)
@@ -33258,7 +33299,7 @@ final class $$StudentsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$FeeReceiptsTable, List<FeeReceipt>>
+  static MultiTypedResultKey<$FeeReceiptsTable, List<FeeReceiptsData>>
       _feeReceiptsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
           db.feeReceipts,
           aliasName:
@@ -33274,7 +33315,7 @@ final class $$StudentsTableReferences
   }
 
   static MultiTypedResultKey<$ScholarshipApplicationsTable,
-      List<ScholarshipApplication>> _scholarshipApplicationsRefsTable(
+      List<ScholarshipApplicationsData>> _scholarshipApplicationsRefsTable(
           _$AppDatabase db) =>
       MultiTypedResultKey.fromTable(db.scholarshipApplications,
           aliasName: $_aliasNameGenerator(
@@ -33293,7 +33334,7 @@ final class $$StudentsTableReferences
   }
 
   static MultiTypedResultKey<$TransportAllocationsTable,
-      List<TransportAllocation>> _transportAllocationsRefsTable(
+      List<TransportAllocationsData>> _transportAllocationsRefsTable(
           _$AppDatabase db) =>
       MultiTypedResultKey.fromTable(db.transportAllocations,
           aliasName: $_aliasNameGenerator(
@@ -33311,11 +33352,12 @@ final class $$StudentsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$HostelAllocationsTable, List<HostelAllocation>>
-      _hostelAllocationsRefsTable(_$AppDatabase db) =>
-          MultiTypedResultKey.fromTable(db.hostelAllocations,
-              aliasName: $_aliasNameGenerator(
-                  db.students.id, db.hostelAllocations.studentId));
+  static MultiTypedResultKey<$HostelAllocationsTable,
+      List<HostelAllocationsData>> _hostelAllocationsRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.hostelAllocations,
+          aliasName: $_aliasNameGenerator(
+              db.students.id, db.hostelAllocations.studentId));
 
   $$HostelAllocationsTableProcessedTableManager get hostelAllocationsRefs {
     final manager =
@@ -33343,7 +33385,7 @@ final class $$StudentsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$PortalRequestsTable, List<PortalRequest>>
+  static MultiTypedResultKey<$PortalRequestsTable, List<PortalRequestsData>>
       _portalRequestsRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.portalRequests,
               aliasName: $_aliasNameGenerator(
@@ -34452,14 +34494,14 @@ class $$StudentsTableAnnotationComposer
 class $$StudentsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $StudentsTable,
-    Student,
+    StudentsData,
     $$StudentsTableFilterComposer,
     $$StudentsTableOrderingComposer,
     $$StudentsTableAnnotationComposer,
     $$StudentsTableCreateCompanionBuilder,
     $$StudentsTableUpdateCompanionBuilder,
-    (Student, $$StudentsTableReferences),
-    Student,
+    (StudentsData, $$StudentsTableReferences),
+    StudentsData,
     PrefetchHooks Function(
         {bool divisionId,
         bool consentsRefs,
@@ -34647,7 +34689,8 @@ class $$StudentsTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (consentsRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable, Consent>(
+                    await $_getPrefetchedData<StudentsData, $StudentsTable,
+                            ConsentsData>(
                         currentTable: table,
                         referencedTable:
                             $$StudentsTableReferences._consentsRefsTable(db),
@@ -34659,8 +34702,8 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (guardiansRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable,
-                            Guardian>(
+                    await $_getPrefetchedData<StudentsData, $StudentsTable,
+                            GuardiansData>(
                         currentTable: table,
                         referencedTable:
                             $$StudentsTableReferences._guardiansRefsTable(db),
@@ -34672,8 +34715,8 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (studentDocumentsRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable,
-                            StudentDocument>(
+                    await $_getPrefetchedData<StudentsData, $StudentsTable,
+                            StudentDocumentsData>(
                         currentTable: table,
                         referencedTable: $$StudentsTableReferences
                             ._studentDocumentsRefsTable(db),
@@ -34685,7 +34728,7 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (studentAttendanceRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable,
+                    await $_getPrefetchedData<StudentsData, $StudentsTable,
                             StudentAttendanceData>(
                         currentTable: table,
                         referencedTable: $$StudentsTableReferences
@@ -34698,8 +34741,7 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (certificatesRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable,
-                            Certificate>(
+                    await $_getPrefetchedData<StudentsData, $StudentsTable, CertificatesData>(
                         currentTable: table,
                         referencedTable: $$StudentsTableReferences
                             ._certificatesRefsTable(db),
@@ -34711,8 +34753,8 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (enrollmentsRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable,
-                            Enrollment>(
+                    await $_getPrefetchedData<StudentsData, $StudentsTable,
+                            EnrollmentsData>(
                         currentTable: table,
                         referencedTable:
                             $$StudentsTableReferences._enrollmentsRefsTable(db),
@@ -34724,8 +34766,8 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (submissionsRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable,
-                            Submission>(
+                    await $_getPrefetchedData<StudentsData, $StudentsTable,
+                            SubmissionsData>(
                         currentTable: table,
                         referencedTable:
                             $$StudentsTableReferences._submissionsRefsTable(db),
@@ -34737,7 +34779,8 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (marksRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable, Mark>(
+                    await $_getPrefetchedData<StudentsData, $StudentsTable,
+                            MarksData>(
                         currentTable: table,
                         referencedTable:
                             $$StudentsTableReferences._marksRefsTable(db),
@@ -34748,8 +34791,7 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (electiveChoicesRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable,
-                            ElectiveChoice>(
+                    await $_getPrefetchedData<StudentsData, $StudentsTable, ElectiveChoicesData>(
                         currentTable: table,
                         referencedTable: $$StudentsTableReferences
                             ._electiveChoicesRefsTable(db),
@@ -34761,8 +34803,8 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (assessmentsRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable,
-                            Assessment>(
+                    await $_getPrefetchedData<StudentsData, $StudentsTable,
+                            AssessmentsData>(
                         currentTable: table,
                         referencedTable:
                             $$StudentsTableReferences._assessmentsRefsTable(db),
@@ -34774,7 +34816,8 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (backlogsRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable, Backlog>(
+                    await $_getPrefetchedData<StudentsData, $StudentsTable,
+                            BacklogsData>(
                         currentTable: table,
                         referencedTable:
                             $$StudentsTableReferences._backlogsRefsTable(db),
@@ -34786,8 +34829,8 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (placementApplicationsRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable,
-                            PlacementApplication>(
+                    await $_getPrefetchedData<StudentsData, $StudentsTable,
+                            PlacementApplicationsData>(
                         currentTable: table,
                         referencedTable: $$StudentsTableReferences
                             ._placementApplicationsRefsTable(db),
@@ -34799,7 +34842,7 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (alumniRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable,
+                    await $_getPrefetchedData<StudentsData, $StudentsTable,
                             AlumniData>(
                         currentTable: table,
                         referencedTable:
@@ -34811,7 +34854,8 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (feeDuesRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable, FeeDue>(
+                    await $_getPrefetchedData<StudentsData, $StudentsTable,
+                            FeeDuesData>(
                         currentTable: table,
                         referencedTable:
                             $$StudentsTableReferences._feeDuesRefsTable(db),
@@ -34823,8 +34867,8 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (feeReceiptsRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable,
-                            FeeReceipt>(
+                    await $_getPrefetchedData<StudentsData, $StudentsTable,
+                            FeeReceiptsData>(
                         currentTable: table,
                         referencedTable:
                             $$StudentsTableReferences._feeReceiptsRefsTable(db),
@@ -34836,8 +34880,8 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (scholarshipApplicationsRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable,
-                            ScholarshipApplication>(
+                    await $_getPrefetchedData<StudentsData, $StudentsTable,
+                            ScholarshipApplicationsData>(
                         currentTable: table,
                         referencedTable: $$StudentsTableReferences
                             ._scholarshipApplicationsRefsTable(db),
@@ -34849,8 +34893,8 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (transportAllocationsRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable,
-                            TransportAllocation>(
+                    await $_getPrefetchedData<StudentsData, $StudentsTable,
+                            TransportAllocationsData>(
                         currentTable: table,
                         referencedTable: $$StudentsTableReferences
                             ._transportAllocationsRefsTable(db),
@@ -34862,8 +34906,8 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (hostelAllocationsRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable,
-                            HostelAllocation>(
+                    await $_getPrefetchedData<StudentsData, $StudentsTable,
+                            HostelAllocationsData>(
                         currentTable: table,
                         referencedTable: $$StudentsTableReferences
                             ._hostelAllocationsRefsTable(db),
@@ -34875,7 +34919,7 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (gatePassesRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable,
+                    await $_getPrefetchedData<StudentsData, $StudentsTable,
                             GatePassesData>(
                         currentTable: table,
                         referencedTable:
@@ -34888,8 +34932,7 @@ class $$StudentsTableTableManager extends RootTableManager<
                                 .where((e) => e.studentId == item.id),
                         typedResults: items),
                   if (portalRequestsRefs)
-                    await $_getPrefetchedData<Student, $StudentsTable,
-                            PortalRequest>(
+                    await $_getPrefetchedData<StudentsData, $StudentsTable, PortalRequestsData>(
                         currentTable: table,
                         referencedTable: $$StudentsTableReferences
                             ._portalRequestsRefsTable(db),
@@ -34910,14 +34953,14 @@ class $$StudentsTableTableManager extends RootTableManager<
 typedef $$StudentsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $StudentsTable,
-    Student,
+    StudentsData,
     $$StudentsTableFilterComposer,
     $$StudentsTableOrderingComposer,
     $$StudentsTableAnnotationComposer,
     $$StudentsTableCreateCompanionBuilder,
     $$StudentsTableUpdateCompanionBuilder,
-    (Student, $$StudentsTableReferences),
-    Student,
+    (StudentsData, $$StudentsTableReferences),
+    StudentsData,
     PrefetchHooks Function(
         {bool divisionId,
         bool consentsRefs,
@@ -34968,7 +35011,7 @@ typedef $$ConsentsTableUpdateCompanionBuilder = ConsentsCompanion Function({
 });
 
 final class $$ConsentsTableReferences
-    extends BaseReferences<_$AppDatabase, $ConsentsTable, Consent> {
+    extends BaseReferences<_$AppDatabase, $ConsentsTable, ConsentsData> {
   $$ConsentsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $StudentsTable _studentIdTable(_$AppDatabase db) => db.students
@@ -35171,14 +35214,14 @@ class $$ConsentsTableAnnotationComposer
 class $$ConsentsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $ConsentsTable,
-    Consent,
+    ConsentsData,
     $$ConsentsTableFilterComposer,
     $$ConsentsTableOrderingComposer,
     $$ConsentsTableAnnotationComposer,
     $$ConsentsTableCreateCompanionBuilder,
     $$ConsentsTableUpdateCompanionBuilder,
-    (Consent, $$ConsentsTableReferences),
-    Consent,
+    (ConsentsData, $$ConsentsTableReferences),
+    ConsentsData,
     PrefetchHooks Function({bool studentId})> {
   $$ConsentsTableTableManager(_$AppDatabase db, $ConsentsTable table)
       : super(TableManagerState(
@@ -35287,14 +35330,14 @@ class $$ConsentsTableTableManager extends RootTableManager<
 typedef $$ConsentsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $ConsentsTable,
-    Consent,
+    ConsentsData,
     $$ConsentsTableFilterComposer,
     $$ConsentsTableOrderingComposer,
     $$ConsentsTableAnnotationComposer,
     $$ConsentsTableCreateCompanionBuilder,
     $$ConsentsTableUpdateCompanionBuilder,
-    (Consent, $$ConsentsTableReferences),
-    Consent,
+    (ConsentsData, $$ConsentsTableReferences),
+    ConsentsData,
     PrefetchHooks Function({bool studentId})>;
 typedef $$AuditLogsTableCreateCompanionBuilder = AuditLogsCompanion Function({
   Value<int> id,
@@ -35434,14 +35477,17 @@ class $$AuditLogsTableAnnotationComposer
 class $$AuditLogsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $AuditLogsTable,
-    AuditLog,
+    AuditLogsData,
     $$AuditLogsTableFilterComposer,
     $$AuditLogsTableOrderingComposer,
     $$AuditLogsTableAnnotationComposer,
     $$AuditLogsTableCreateCompanionBuilder,
     $$AuditLogsTableUpdateCompanionBuilder,
-    (AuditLog, BaseReferences<_$AppDatabase, $AuditLogsTable, AuditLog>),
-    AuditLog,
+    (
+      AuditLogsData,
+      BaseReferences<_$AppDatabase, $AuditLogsTable, AuditLogsData>
+    ),
+    AuditLogsData,
     PrefetchHooks Function()> {
   $$AuditLogsTableTableManager(_$AppDatabase db, $AuditLogsTable table)
       : super(TableManagerState(
@@ -35507,14 +35553,17 @@ class $$AuditLogsTableTableManager extends RootTableManager<
 typedef $$AuditLogsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $AuditLogsTable,
-    AuditLog,
+    AuditLogsData,
     $$AuditLogsTableFilterComposer,
     $$AuditLogsTableOrderingComposer,
     $$AuditLogsTableAnnotationComposer,
     $$AuditLogsTableCreateCompanionBuilder,
     $$AuditLogsTableUpdateCompanionBuilder,
-    (AuditLog, BaseReferences<_$AppDatabase, $AuditLogsTable, AuditLog>),
-    AuditLog,
+    (
+      AuditLogsData,
+      BaseReferences<_$AppDatabase, $AuditLogsTable, AuditLogsData>
+    ),
+    AuditLogsData,
     PrefetchHooks Function()>;
 typedef $$AdmissionsTableCreateCompanionBuilder = AdmissionsCompanion Function({
   Value<int> id,
@@ -35550,7 +35599,7 @@ typedef $$AdmissionsTableUpdateCompanionBuilder = AdmissionsCompanion Function({
 });
 
 final class $$AdmissionsTableReferences
-    extends BaseReferences<_$AppDatabase, $AdmissionsTable, Admission> {
+    extends BaseReferences<_$AppDatabase, $AdmissionsTable, AdmissionsData> {
   $$AdmissionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $ClassesTable _classIdTable(_$AppDatabase db) => db.classes
@@ -35784,14 +35833,14 @@ class $$AdmissionsTableAnnotationComposer
 class $$AdmissionsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $AdmissionsTable,
-    Admission,
+    AdmissionsData,
     $$AdmissionsTableFilterComposer,
     $$AdmissionsTableOrderingComposer,
     $$AdmissionsTableAnnotationComposer,
     $$AdmissionsTableCreateCompanionBuilder,
     $$AdmissionsTableUpdateCompanionBuilder,
-    (Admission, $$AdmissionsTableReferences),
-    Admission,
+    (AdmissionsData, $$AdmissionsTableReferences),
+    AdmissionsData,
     PrefetchHooks Function({bool classId})> {
   $$AdmissionsTableTableManager(_$AppDatabase db, $AdmissionsTable table)
       : super(TableManagerState(
@@ -35914,14 +35963,14 @@ class $$AdmissionsTableTableManager extends RootTableManager<
 typedef $$AdmissionsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $AdmissionsTable,
-    Admission,
+    AdmissionsData,
     $$AdmissionsTableFilterComposer,
     $$AdmissionsTableOrderingComposer,
     $$AdmissionsTableAnnotationComposer,
     $$AdmissionsTableCreateCompanionBuilder,
     $$AdmissionsTableUpdateCompanionBuilder,
-    (Admission, $$AdmissionsTableReferences),
-    Admission,
+    (AdmissionsData, $$AdmissionsTableReferences),
+    AdmissionsData,
     PrefetchHooks Function({bool classId})>;
 typedef $$GuardiansTableCreateCompanionBuilder = GuardiansCompanion Function({
   Value<int> id,
@@ -35945,7 +35994,7 @@ typedef $$GuardiansTableUpdateCompanionBuilder = GuardiansCompanion Function({
 });
 
 final class $$GuardiansTableReferences
-    extends BaseReferences<_$AppDatabase, $GuardiansTable, Guardian> {
+    extends BaseReferences<_$AppDatabase, $GuardiansTable, GuardiansData> {
   $$GuardiansTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $StudentsTable _studentIdTable(_$AppDatabase db) =>
@@ -36121,14 +36170,14 @@ class $$GuardiansTableAnnotationComposer
 class $$GuardiansTableTableManager extends RootTableManager<
     _$AppDatabase,
     $GuardiansTable,
-    Guardian,
+    GuardiansData,
     $$GuardiansTableFilterComposer,
     $$GuardiansTableOrderingComposer,
     $$GuardiansTableAnnotationComposer,
     $$GuardiansTableCreateCompanionBuilder,
     $$GuardiansTableUpdateCompanionBuilder,
-    (Guardian, $$GuardiansTableReferences),
-    Guardian,
+    (GuardiansData, $$GuardiansTableReferences),
+    GuardiansData,
     PrefetchHooks Function({bool studentId})> {
   $$GuardiansTableTableManager(_$AppDatabase db, $GuardiansTable table)
       : super(TableManagerState(
@@ -36227,14 +36276,14 @@ class $$GuardiansTableTableManager extends RootTableManager<
 typedef $$GuardiansTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $GuardiansTable,
-    Guardian,
+    GuardiansData,
     $$GuardiansTableFilterComposer,
     $$GuardiansTableOrderingComposer,
     $$GuardiansTableAnnotationComposer,
     $$GuardiansTableCreateCompanionBuilder,
     $$GuardiansTableUpdateCompanionBuilder,
-    (Guardian, $$GuardiansTableReferences),
-    Guardian,
+    (GuardiansData, $$GuardiansTableReferences),
+    GuardiansData,
     PrefetchHooks Function({bool studentId})>;
 typedef $$StudentDocumentsTableCreateCompanionBuilder
     = StudentDocumentsCompanion Function({
@@ -36260,7 +36309,7 @@ typedef $$StudentDocumentsTableUpdateCompanionBuilder
 });
 
 final class $$StudentDocumentsTableReferences extends BaseReferences<
-    _$AppDatabase, $StudentDocumentsTable, StudentDocument> {
+    _$AppDatabase, $StudentDocumentsTable, StudentDocumentsData> {
   $$StudentDocumentsTableReferences(
       super.$_db, super.$_table, super.$_typedResult);
 
@@ -36437,14 +36486,14 @@ class $$StudentDocumentsTableAnnotationComposer
 class $$StudentDocumentsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $StudentDocumentsTable,
-    StudentDocument,
+    StudentDocumentsData,
     $$StudentDocumentsTableFilterComposer,
     $$StudentDocumentsTableOrderingComposer,
     $$StudentDocumentsTableAnnotationComposer,
     $$StudentDocumentsTableCreateCompanionBuilder,
     $$StudentDocumentsTableUpdateCompanionBuilder,
-    (StudentDocument, $$StudentDocumentsTableReferences),
-    StudentDocument,
+    (StudentDocumentsData, $$StudentDocumentsTableReferences),
+    StudentDocumentsData,
     PrefetchHooks Function({bool studentId})> {
   $$StudentDocumentsTableTableManager(
       _$AppDatabase db, $StudentDocumentsTable table)
@@ -36545,14 +36594,14 @@ class $$StudentDocumentsTableTableManager extends RootTableManager<
 typedef $$StudentDocumentsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $StudentDocumentsTable,
-    StudentDocument,
+    StudentDocumentsData,
     $$StudentDocumentsTableFilterComposer,
     $$StudentDocumentsTableOrderingComposer,
     $$StudentDocumentsTableAnnotationComposer,
     $$StudentDocumentsTableCreateCompanionBuilder,
     $$StudentDocumentsTableUpdateCompanionBuilder,
-    (StudentDocument, $$StudentDocumentsTableReferences),
-    StudentDocument,
+    (StudentDocumentsData, $$StudentDocumentsTableReferences),
+    StudentDocumentsData,
     PrefetchHooks Function({bool studentId})>;
 typedef $$StudentAttendanceTableCreateCompanionBuilder
     = StudentAttendanceCompanion Function({
@@ -37024,8 +37073,8 @@ typedef $$CertificatesTableUpdateCompanionBuilder = CertificatesCompanion
   Value<int?> nextClassId,
 });
 
-final class $$CertificatesTableReferences
-    extends BaseReferences<_$AppDatabase, $CertificatesTable, Certificate> {
+final class $$CertificatesTableReferences extends BaseReferences<_$AppDatabase,
+    $CertificatesTable, CertificatesData> {
   $$CertificatesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $StudentsTable _studentIdTable(_$AppDatabase db) =>
@@ -37294,14 +37343,14 @@ class $$CertificatesTableAnnotationComposer
 class $$CertificatesTableTableManager extends RootTableManager<
     _$AppDatabase,
     $CertificatesTable,
-    Certificate,
+    CertificatesData,
     $$CertificatesTableFilterComposer,
     $$CertificatesTableOrderingComposer,
     $$CertificatesTableAnnotationComposer,
     $$CertificatesTableCreateCompanionBuilder,
     $$CertificatesTableUpdateCompanionBuilder,
-    (Certificate, $$CertificatesTableReferences),
-    Certificate,
+    (CertificatesData, $$CertificatesTableReferences),
+    CertificatesData,
     PrefetchHooks Function({bool studentId, bool nextClassId})> {
   $$CertificatesTableTableManager(_$AppDatabase db, $CertificatesTable table)
       : super(TableManagerState(
@@ -37422,14 +37471,14 @@ class $$CertificatesTableTableManager extends RootTableManager<
 typedef $$CertificatesTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $CertificatesTable,
-    Certificate,
+    CertificatesData,
     $$CertificatesTableFilterComposer,
     $$CertificatesTableOrderingComposer,
     $$CertificatesTableAnnotationComposer,
     $$CertificatesTableCreateCompanionBuilder,
     $$CertificatesTableUpdateCompanionBuilder,
-    (Certificate, $$CertificatesTableReferences),
-    Certificate,
+    (CertificatesData, $$CertificatesTableReferences),
+    CertificatesData,
     PrefetchHooks Function({bool studentId, bool nextClassId})>;
 typedef $$EnrollmentsTableCreateCompanionBuilder = EnrollmentsCompanion
     Function({
@@ -37457,7 +37506,7 @@ typedef $$EnrollmentsTableUpdateCompanionBuilder = EnrollmentsCompanion
 });
 
 final class $$EnrollmentsTableReferences
-    extends BaseReferences<_$AppDatabase, $EnrollmentsTable, Enrollment> {
+    extends BaseReferences<_$AppDatabase, $EnrollmentsTable, EnrollmentsData> {
   $$EnrollmentsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $StudentsTable _studentIdTable(_$AppDatabase db) =>
@@ -37774,14 +37823,14 @@ class $$EnrollmentsTableAnnotationComposer
 class $$EnrollmentsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $EnrollmentsTable,
-    Enrollment,
+    EnrollmentsData,
     $$EnrollmentsTableFilterComposer,
     $$EnrollmentsTableOrderingComposer,
     $$EnrollmentsTableAnnotationComposer,
     $$EnrollmentsTableCreateCompanionBuilder,
     $$EnrollmentsTableUpdateCompanionBuilder,
-    (Enrollment, $$EnrollmentsTableReferences),
-    Enrollment,
+    (EnrollmentsData, $$EnrollmentsTableReferences),
+    EnrollmentsData,
     PrefetchHooks Function(
         {bool studentId, bool divisionId, bool academicYearId})> {
   $$EnrollmentsTableTableManager(_$AppDatabase db, $EnrollmentsTable table)
@@ -37907,14 +37956,14 @@ class $$EnrollmentsTableTableManager extends RootTableManager<
 typedef $$EnrollmentsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $EnrollmentsTable,
-    Enrollment,
+    EnrollmentsData,
     $$EnrollmentsTableFilterComposer,
     $$EnrollmentsTableOrderingComposer,
     $$EnrollmentsTableAnnotationComposer,
     $$EnrollmentsTableCreateCompanionBuilder,
     $$EnrollmentsTableUpdateCompanionBuilder,
-    (Enrollment, $$EnrollmentsTableReferences),
-    Enrollment,
+    (EnrollmentsData, $$EnrollmentsTableReferences),
+    EnrollmentsData,
     PrefetchHooks Function(
         {bool studentId, bool divisionId, bool academicYearId})>;
 typedef $$SubjectsTableCreateCompanionBuilder = SubjectsCompanion Function({
@@ -37943,7 +37992,7 @@ typedef $$SubjectsTableUpdateCompanionBuilder = SubjectsCompanion Function({
 });
 
 final class $$SubjectsTableReferences
-    extends BaseReferences<_$AppDatabase, $SubjectsTable, Subject> {
+    extends BaseReferences<_$AppDatabase, $SubjectsTable, SubjectsData> {
   $$SubjectsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $ClassesTable _classIdTable(_$AppDatabase db) => db.classes
@@ -37974,7 +38023,7 @@ final class $$SubjectsTableReferences
         manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static MultiTypedResultKey<$SyllabusUnitsTable, List<SyllabusUnit>>
+  static MultiTypedResultKey<$SyllabusUnitsTable, List<SyllabusUnitsData>>
       _syllabusUnitsRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.syllabusUnits,
               aliasName: $_aliasNameGenerator(
@@ -37989,7 +38038,7 @@ final class $$SubjectsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$TimetableSlotsTable, List<TimetableSlot>>
+  static MultiTypedResultKey<$TimetableSlotsTable, List<TimetableSlotsData>>
       _timetableSlotsRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.timetableSlots,
               aliasName: $_aliasNameGenerator(
@@ -38004,7 +38053,7 @@ final class $$SubjectsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$AssignmentsTable, List<Assignment>>
+  static MultiTypedResultKey<$AssignmentsTable, List<AssignmentsData>>
       _assignmentsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
           db.assignments,
           aliasName:
@@ -38019,7 +38068,7 @@ final class $$SubjectsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$ExamSubjectsTable, List<ExamSubject>>
+  static MultiTypedResultKey<$ExamSubjectsTable, List<ExamSubjectsData>>
       _examSubjectsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
           db.examSubjects,
           aliasName:
@@ -38034,7 +38083,7 @@ final class $$SubjectsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$CourseSubjectsTable, List<CourseSubject>>
+  static MultiTypedResultKey<$CourseSubjectsTable, List<CourseSubjectsData>>
       _courseSubjectsRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.courseSubjects,
               aliasName: $_aliasNameGenerator(
@@ -38486,14 +38535,14 @@ class $$SubjectsTableAnnotationComposer
 class $$SubjectsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $SubjectsTable,
-    Subject,
+    SubjectsData,
     $$SubjectsTableFilterComposer,
     $$SubjectsTableOrderingComposer,
     $$SubjectsTableAnnotationComposer,
     $$SubjectsTableCreateCompanionBuilder,
     $$SubjectsTableUpdateCompanionBuilder,
-    (Subject, $$SubjectsTableReferences),
-    Subject,
+    (SubjectsData, $$SubjectsTableReferences),
+    SubjectsData,
     PrefetchHooks Function(
         {bool classId,
         bool teacherId,
@@ -38620,8 +38669,7 @@ class $$SubjectsTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (syllabusUnitsRefs)
-                    await $_getPrefetchedData<Subject, $SubjectsTable,
-                            SyllabusUnit>(
+                    await $_getPrefetchedData<SubjectsData, $SubjectsTable, SyllabusUnitsData>(
                         currentTable: table,
                         referencedTable: $$SubjectsTableReferences
                             ._syllabusUnitsRefsTable(db),
@@ -38633,8 +38681,7 @@ class $$SubjectsTableTableManager extends RootTableManager<
                                 .where((e) => e.subjectId == item.id),
                         typedResults: items),
                   if (timetableSlotsRefs)
-                    await $_getPrefetchedData<Subject, $SubjectsTable,
-                            TimetableSlot>(
+                    await $_getPrefetchedData<SubjectsData, $SubjectsTable, TimetableSlotsData>(
                         currentTable: table,
                         referencedTable: $$SubjectsTableReferences
                             ._timetableSlotsRefsTable(db),
@@ -38646,8 +38693,8 @@ class $$SubjectsTableTableManager extends RootTableManager<
                                 .where((e) => e.subjectId == item.id),
                         typedResults: items),
                   if (assignmentsRefs)
-                    await $_getPrefetchedData<Subject, $SubjectsTable,
-                            Assignment>(
+                    await $_getPrefetchedData<SubjectsData, $SubjectsTable,
+                            AssignmentsData>(
                         currentTable: table,
                         referencedTable:
                             $$SubjectsTableReferences._assignmentsRefsTable(db),
@@ -38659,8 +38706,7 @@ class $$SubjectsTableTableManager extends RootTableManager<
                                 .where((e) => e.subjectId == item.id),
                         typedResults: items),
                   if (examSubjectsRefs)
-                    await $_getPrefetchedData<Subject, $SubjectsTable,
-                            ExamSubject>(
+                    await $_getPrefetchedData<SubjectsData, $SubjectsTable, ExamSubjectsData>(
                         currentTable: table,
                         referencedTable: $$SubjectsTableReferences
                             ._examSubjectsRefsTable(db),
@@ -38672,8 +38718,7 @@ class $$SubjectsTableTableManager extends RootTableManager<
                                 .where((e) => e.subjectId == item.id),
                         typedResults: items),
                   if (courseSubjectsRefs)
-                    await $_getPrefetchedData<Subject, $SubjectsTable,
-                            CourseSubject>(
+                    await $_getPrefetchedData<SubjectsData, $SubjectsTable, CourseSubjectsData>(
                         currentTable: table,
                         referencedTable: $$SubjectsTableReferences
                             ._courseSubjectsRefsTable(db),
@@ -38694,14 +38739,14 @@ class $$SubjectsTableTableManager extends RootTableManager<
 typedef $$SubjectsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $SubjectsTable,
-    Subject,
+    SubjectsData,
     $$SubjectsTableFilterComposer,
     $$SubjectsTableOrderingComposer,
     $$SubjectsTableAnnotationComposer,
     $$SubjectsTableCreateCompanionBuilder,
     $$SubjectsTableUpdateCompanionBuilder,
-    (Subject, $$SubjectsTableReferences),
-    Subject,
+    (SubjectsData, $$SubjectsTableReferences),
+    SubjectsData,
     PrefetchHooks Function(
         {bool classId,
         bool teacherId,
@@ -38735,8 +38780,8 @@ typedef $$SyllabusUnitsTableUpdateCompanionBuilder = SyllabusUnitsCompanion
   Value<int?> periods,
 });
 
-final class $$SyllabusUnitsTableReferences
-    extends BaseReferences<_$AppDatabase, $SyllabusUnitsTable, SyllabusUnit> {
+final class $$SyllabusUnitsTableReferences extends BaseReferences<_$AppDatabase,
+    $SyllabusUnitsTable, SyllabusUnitsData> {
   $$SyllabusUnitsTableReferences(
       super.$_db, super.$_table, super.$_typedResult);
 
@@ -38922,14 +38967,14 @@ class $$SyllabusUnitsTableAnnotationComposer
 class $$SyllabusUnitsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $SyllabusUnitsTable,
-    SyllabusUnit,
+    SyllabusUnitsData,
     $$SyllabusUnitsTableFilterComposer,
     $$SyllabusUnitsTableOrderingComposer,
     $$SyllabusUnitsTableAnnotationComposer,
     $$SyllabusUnitsTableCreateCompanionBuilder,
     $$SyllabusUnitsTableUpdateCompanionBuilder,
-    (SyllabusUnit, $$SyllabusUnitsTableReferences),
-    SyllabusUnit,
+    (SyllabusUnitsData, $$SyllabusUnitsTableReferences),
+    SyllabusUnitsData,
     PrefetchHooks Function({bool subjectId})> {
   $$SyllabusUnitsTableTableManager(_$AppDatabase db, $SyllabusUnitsTable table)
       : super(TableManagerState(
@@ -39032,14 +39077,14 @@ class $$SyllabusUnitsTableTableManager extends RootTableManager<
 typedef $$SyllabusUnitsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $SyllabusUnitsTable,
-    SyllabusUnit,
+    SyllabusUnitsData,
     $$SyllabusUnitsTableFilterComposer,
     $$SyllabusUnitsTableOrderingComposer,
     $$SyllabusUnitsTableAnnotationComposer,
     $$SyllabusUnitsTableCreateCompanionBuilder,
     $$SyllabusUnitsTableUpdateCompanionBuilder,
-    (SyllabusUnit, $$SyllabusUnitsTableReferences),
-    SyllabusUnit,
+    (SyllabusUnitsData, $$SyllabusUnitsTableReferences),
+    SyllabusUnitsData,
     PrefetchHooks Function({bool subjectId})>;
 typedef $$TimetableSlotsTableCreateCompanionBuilder = TimetableSlotsCompanion
     Function({
@@ -39074,8 +39119,8 @@ typedef $$TimetableSlotsTableUpdateCompanionBuilder = TimetableSlotsCompanion
   Value<String?> room,
 });
 
-final class $$TimetableSlotsTableReferences
-    extends BaseReferences<_$AppDatabase, $TimetableSlotsTable, TimetableSlot> {
+final class $$TimetableSlotsTableReferences extends BaseReferences<
+    _$AppDatabase, $TimetableSlotsTable, TimetableSlotsData> {
   $$TimetableSlotsTableReferences(
       super.$_db, super.$_table, super.$_typedResult);
 
@@ -39428,14 +39473,14 @@ class $$TimetableSlotsTableAnnotationComposer
 class $$TimetableSlotsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $TimetableSlotsTable,
-    TimetableSlot,
+    TimetableSlotsData,
     $$TimetableSlotsTableFilterComposer,
     $$TimetableSlotsTableOrderingComposer,
     $$TimetableSlotsTableAnnotationComposer,
     $$TimetableSlotsTableCreateCompanionBuilder,
     $$TimetableSlotsTableUpdateCompanionBuilder,
-    (TimetableSlot, $$TimetableSlotsTableReferences),
-    TimetableSlot,
+    (TimetableSlotsData, $$TimetableSlotsTableReferences),
+    TimetableSlotsData,
     PrefetchHooks Function({bool divisionId, bool subjectId, bool teacherId})> {
   $$TimetableSlotsTableTableManager(
       _$AppDatabase db, $TimetableSlotsTable table)
@@ -39576,14 +39621,14 @@ class $$TimetableSlotsTableTableManager extends RootTableManager<
 typedef $$TimetableSlotsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $TimetableSlotsTable,
-    TimetableSlot,
+    TimetableSlotsData,
     $$TimetableSlotsTableFilterComposer,
     $$TimetableSlotsTableOrderingComposer,
     $$TimetableSlotsTableAnnotationComposer,
     $$TimetableSlotsTableCreateCompanionBuilder,
     $$TimetableSlotsTableUpdateCompanionBuilder,
-    (TimetableSlot, $$TimetableSlotsTableReferences),
-    TimetableSlot,
+    (TimetableSlotsData, $$TimetableSlotsTableReferences),
+    TimetableSlotsData,
     PrefetchHooks Function({bool divisionId, bool subjectId, bool teacherId})>;
 typedef $$AssignmentsTableCreateCompanionBuilder = AssignmentsCompanion
     Function({
@@ -39613,7 +39658,7 @@ typedef $$AssignmentsTableUpdateCompanionBuilder = AssignmentsCompanion
 });
 
 final class $$AssignmentsTableReferences
-    extends BaseReferences<_$AppDatabase, $AssignmentsTable, Assignment> {
+    extends BaseReferences<_$AppDatabase, $AssignmentsTable, AssignmentsData> {
   $$AssignmentsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $SubjectsTable _subjectIdTable(_$AppDatabase db) =>
@@ -39632,7 +39677,7 @@ final class $$AssignmentsTableReferences
   }
 
   static MultiTypedResultKey<$AssignmentDivisionsTable,
-      List<AssignmentDivision>> _assignmentDivisionsRefsTable(
+      List<AssignmentDivisionsData>> _assignmentDivisionsRefsTable(
           _$AppDatabase db) =>
       MultiTypedResultKey.fromTable(db.assignmentDivisions,
           aliasName: $_aliasNameGenerator(
@@ -39649,7 +39694,7 @@ final class $$AssignmentsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$SubmissionsTable, List<Submission>>
+  static MultiTypedResultKey<$SubmissionsTable, List<SubmissionsData>>
       _submissionsRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.submissions,
               aliasName: $_aliasNameGenerator(
@@ -39927,14 +39972,14 @@ class $$AssignmentsTableAnnotationComposer
 class $$AssignmentsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $AssignmentsTable,
-    Assignment,
+    AssignmentsData,
     $$AssignmentsTableFilterComposer,
     $$AssignmentsTableOrderingComposer,
     $$AssignmentsTableAnnotationComposer,
     $$AssignmentsTableCreateCompanionBuilder,
     $$AssignmentsTableUpdateCompanionBuilder,
-    (Assignment, $$AssignmentsTableReferences),
-    Assignment,
+    (AssignmentsData, $$AssignmentsTableReferences),
+    AssignmentsData,
     PrefetchHooks Function(
         {bool subjectId, bool assignmentDivisionsRefs, bool submissionsRefs})> {
   $$AssignmentsTableTableManager(_$AppDatabase db, $AssignmentsTable table)
@@ -40040,7 +40085,8 @@ class $$AssignmentsTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (assignmentDivisionsRefs)
-                    await $_getPrefetchedData<Assignment, $AssignmentsTable, AssignmentDivision>(
+                    await $_getPrefetchedData<AssignmentsData,
+                            $AssignmentsTable, AssignmentDivisionsData>(
                         currentTable: table,
                         referencedTable: $$AssignmentsTableReferences
                             ._assignmentDivisionsRefsTable(db),
@@ -40052,8 +40098,8 @@ class $$AssignmentsTableTableManager extends RootTableManager<
                                 .where((e) => e.assignmentId == item.id),
                         typedResults: items),
                   if (submissionsRefs)
-                    await $_getPrefetchedData<Assignment, $AssignmentsTable,
-                            Submission>(
+                    await $_getPrefetchedData<AssignmentsData,
+                            $AssignmentsTable, SubmissionsData>(
                         currentTable: table,
                         referencedTable: $$AssignmentsTableReferences
                             ._submissionsRefsTable(db),
@@ -40074,14 +40120,14 @@ class $$AssignmentsTableTableManager extends RootTableManager<
 typedef $$AssignmentsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $AssignmentsTable,
-    Assignment,
+    AssignmentsData,
     $$AssignmentsTableFilterComposer,
     $$AssignmentsTableOrderingComposer,
     $$AssignmentsTableAnnotationComposer,
     $$AssignmentsTableCreateCompanionBuilder,
     $$AssignmentsTableUpdateCompanionBuilder,
-    (Assignment, $$AssignmentsTableReferences),
-    Assignment,
+    (AssignmentsData, $$AssignmentsTableReferences),
+    AssignmentsData,
     PrefetchHooks Function(
         {bool subjectId, bool assignmentDivisionsRefs, bool submissionsRefs})>;
 typedef $$AssignmentDivisionsTableCreateCompanionBuilder
@@ -40108,7 +40154,7 @@ typedef $$AssignmentDivisionsTableUpdateCompanionBuilder
 });
 
 final class $$AssignmentDivisionsTableReferences extends BaseReferences<
-    _$AppDatabase, $AssignmentDivisionsTable, AssignmentDivision> {
+    _$AppDatabase, $AssignmentDivisionsTable, AssignmentDivisionsData> {
   $$AssignmentDivisionsTableReferences(
       super.$_db, super.$_table, super.$_typedResult);
 
@@ -40342,14 +40388,14 @@ class $$AssignmentDivisionsTableAnnotationComposer
 class $$AssignmentDivisionsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $AssignmentDivisionsTable,
-    AssignmentDivision,
+    AssignmentDivisionsData,
     $$AssignmentDivisionsTableFilterComposer,
     $$AssignmentDivisionsTableOrderingComposer,
     $$AssignmentDivisionsTableAnnotationComposer,
     $$AssignmentDivisionsTableCreateCompanionBuilder,
     $$AssignmentDivisionsTableUpdateCompanionBuilder,
-    (AssignmentDivision, $$AssignmentDivisionsTableReferences),
-    AssignmentDivision,
+    (AssignmentDivisionsData, $$AssignmentDivisionsTableReferences),
+    AssignmentDivisionsData,
     PrefetchHooks Function({bool assignmentId, bool divisionId})> {
   $$AssignmentDivisionsTableTableManager(
       _$AppDatabase db, $AssignmentDivisionsTable table)
@@ -40463,14 +40509,14 @@ class $$AssignmentDivisionsTableTableManager extends RootTableManager<
 typedef $$AssignmentDivisionsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $AssignmentDivisionsTable,
-    AssignmentDivision,
+    AssignmentDivisionsData,
     $$AssignmentDivisionsTableFilterComposer,
     $$AssignmentDivisionsTableOrderingComposer,
     $$AssignmentDivisionsTableAnnotationComposer,
     $$AssignmentDivisionsTableCreateCompanionBuilder,
     $$AssignmentDivisionsTableUpdateCompanionBuilder,
-    (AssignmentDivision, $$AssignmentDivisionsTableReferences),
-    AssignmentDivision,
+    (AssignmentDivisionsData, $$AssignmentDivisionsTableReferences),
+    AssignmentDivisionsData,
     PrefetchHooks Function({bool assignmentId, bool divisionId})>;
 typedef $$SubmissionsTableCreateCompanionBuilder = SubmissionsCompanion
     Function({
@@ -40498,7 +40544,7 @@ typedef $$SubmissionsTableUpdateCompanionBuilder = SubmissionsCompanion
 });
 
 final class $$SubmissionsTableReferences
-    extends BaseReferences<_$AppDatabase, $SubmissionsTable, Submission> {
+    extends BaseReferences<_$AppDatabase, $SubmissionsTable, SubmissionsData> {
   $$SubmissionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $AssignmentsTable _assignmentIdTable(_$AppDatabase db) =>
@@ -40749,14 +40795,14 @@ class $$SubmissionsTableAnnotationComposer
 class $$SubmissionsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $SubmissionsTable,
-    Submission,
+    SubmissionsData,
     $$SubmissionsTableFilterComposer,
     $$SubmissionsTableOrderingComposer,
     $$SubmissionsTableAnnotationComposer,
     $$SubmissionsTableCreateCompanionBuilder,
     $$SubmissionsTableUpdateCompanionBuilder,
-    (Submission, $$SubmissionsTableReferences),
-    Submission,
+    (SubmissionsData, $$SubmissionsTableReferences),
+    SubmissionsData,
     PrefetchHooks Function({bool assignmentId, bool studentId})> {
   $$SubmissionsTableTableManager(_$AppDatabase db, $SubmissionsTable table)
       : super(TableManagerState(
@@ -40869,14 +40915,14 @@ class $$SubmissionsTableTableManager extends RootTableManager<
 typedef $$SubmissionsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $SubmissionsTable,
-    Submission,
+    SubmissionsData,
     $$SubmissionsTableFilterComposer,
     $$SubmissionsTableOrderingComposer,
     $$SubmissionsTableAnnotationComposer,
     $$SubmissionsTableCreateCompanionBuilder,
     $$SubmissionsTableUpdateCompanionBuilder,
-    (Submission, $$SubmissionsTableReferences),
-    Submission,
+    (SubmissionsData, $$SubmissionsTableReferences),
+    SubmissionsData,
     PrefetchHooks Function({bool assignmentId, bool studentId})>;
 typedef $$ExamsTableCreateCompanionBuilder = ExamsCompanion Function({
   Value<int> id,
@@ -40900,7 +40946,7 @@ typedef $$ExamsTableUpdateCompanionBuilder = ExamsCompanion Function({
 });
 
 final class $$ExamsTableReferences
-    extends BaseReferences<_$AppDatabase, $ExamsTable, Exam> {
+    extends BaseReferences<_$AppDatabase, $ExamsTable, ExamsData> {
   $$ExamsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $ClassesTable _classIdTable(_$AppDatabase db) => db.classes
@@ -40917,7 +40963,7 @@ final class $$ExamsTableReferences
         manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static MultiTypedResultKey<$ExamSubjectsTable, List<ExamSubject>>
+  static MultiTypedResultKey<$ExamSubjectsTable, List<ExamSubjectsData>>
       _examSubjectsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
           db.examSubjects,
           aliasName: $_aliasNameGenerator(db.exams.id, db.examSubjects.examId));
@@ -41130,14 +41176,14 @@ class $$ExamsTableAnnotationComposer
 class $$ExamsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $ExamsTable,
-    Exam,
+    ExamsData,
     $$ExamsTableFilterComposer,
     $$ExamsTableOrderingComposer,
     $$ExamsTableAnnotationComposer,
     $$ExamsTableCreateCompanionBuilder,
     $$ExamsTableUpdateCompanionBuilder,
-    (Exam, $$ExamsTableReferences),
-    Exam,
+    (ExamsData, $$ExamsTableReferences),
+    ExamsData,
     PrefetchHooks Function({bool classId, bool examSubjectsRefs})> {
   $$ExamsTableTableManager(_$AppDatabase db, $ExamsTable table)
       : super(TableManagerState(
@@ -41225,7 +41271,8 @@ class $$ExamsTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (examSubjectsRefs)
-                    await $_getPrefetchedData<Exam, $ExamsTable, ExamSubject>(
+                    await $_getPrefetchedData<ExamsData, $ExamsTable,
+                            ExamSubjectsData>(
                         currentTable: table,
                         referencedTable:
                             $$ExamsTableReferences._examSubjectsRefsTable(db),
@@ -41246,14 +41293,14 @@ class $$ExamsTableTableManager extends RootTableManager<
 typedef $$ExamsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $ExamsTable,
-    Exam,
+    ExamsData,
     $$ExamsTableFilterComposer,
     $$ExamsTableOrderingComposer,
     $$ExamsTableAnnotationComposer,
     $$ExamsTableCreateCompanionBuilder,
     $$ExamsTableUpdateCompanionBuilder,
-    (Exam, $$ExamsTableReferences),
-    Exam,
+    (ExamsData, $$ExamsTableReferences),
+    ExamsData,
     PrefetchHooks Function({bool classId, bool examSubjectsRefs})>;
 typedef $$ExamSubjectsTableCreateCompanionBuilder = ExamSubjectsCompanion
     Function({
@@ -41280,8 +41327,8 @@ typedef $$ExamSubjectsTableUpdateCompanionBuilder = ExamSubjectsCompanion
   Value<int?> passMarks,
 });
 
-final class $$ExamSubjectsTableReferences
-    extends BaseReferences<_$AppDatabase, $ExamSubjectsTable, ExamSubject> {
+final class $$ExamSubjectsTableReferences extends BaseReferences<_$AppDatabase,
+    $ExamSubjectsTable, ExamSubjectsData> {
   $$ExamSubjectsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $ExamsTable _examIdTable(_$AppDatabase db) => db.exams
@@ -41313,7 +41360,7 @@ final class $$ExamSubjectsTableReferences
         manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static MultiTypedResultKey<$MarksTable, List<Mark>> _marksRefsTable(
+  static MultiTypedResultKey<$MarksTable, List<MarksData>> _marksRefsTable(
           _$AppDatabase db) =>
       MultiTypedResultKey.fromTable(db.marks,
           aliasName:
@@ -41588,14 +41635,14 @@ class $$ExamSubjectsTableAnnotationComposer
 class $$ExamSubjectsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $ExamSubjectsTable,
-    ExamSubject,
+    ExamSubjectsData,
     $$ExamSubjectsTableFilterComposer,
     $$ExamSubjectsTableOrderingComposer,
     $$ExamSubjectsTableAnnotationComposer,
     $$ExamSubjectsTableCreateCompanionBuilder,
     $$ExamSubjectsTableUpdateCompanionBuilder,
-    (ExamSubject, $$ExamSubjectsTableReferences),
-    ExamSubject,
+    (ExamSubjectsData, $$ExamSubjectsTableReferences),
+    ExamSubjectsData,
     PrefetchHooks Function({bool examId, bool subjectId, bool marksRefs})> {
   $$ExamSubjectsTableTableManager(_$AppDatabase db, $ExamSubjectsTable table)
       : super(TableManagerState(
@@ -41701,8 +41748,8 @@ class $$ExamSubjectsTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (marksRefs)
-                    await $_getPrefetchedData<ExamSubject, $ExamSubjectsTable,
-                            Mark>(
+                    await $_getPrefetchedData<ExamSubjectsData,
+                            $ExamSubjectsTable, MarksData>(
                         currentTable: table,
                         referencedTable:
                             $$ExamSubjectsTableReferences._marksRefsTable(db),
@@ -41723,14 +41770,14 @@ class $$ExamSubjectsTableTableManager extends RootTableManager<
 typedef $$ExamSubjectsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $ExamSubjectsTable,
-    ExamSubject,
+    ExamSubjectsData,
     $$ExamSubjectsTableFilterComposer,
     $$ExamSubjectsTableOrderingComposer,
     $$ExamSubjectsTableAnnotationComposer,
     $$ExamSubjectsTableCreateCompanionBuilder,
     $$ExamSubjectsTableUpdateCompanionBuilder,
-    (ExamSubject, $$ExamSubjectsTableReferences),
-    ExamSubject,
+    (ExamSubjectsData, $$ExamSubjectsTableReferences),
+    ExamSubjectsData,
     PrefetchHooks Function({bool examId, bool subjectId, bool marksRefs})>;
 typedef $$MarksTableCreateCompanionBuilder = MarksCompanion Function({
   Value<int> id,
@@ -41756,7 +41803,7 @@ typedef $$MarksTableUpdateCompanionBuilder = MarksCompanion Function({
 });
 
 final class $$MarksTableReferences
-    extends BaseReferences<_$AppDatabase, $MarksTable, Mark> {
+    extends BaseReferences<_$AppDatabase, $MarksTable, MarksData> {
   $$MarksTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $ExamSubjectsTable _examSubjectIdTable(_$AppDatabase db) =>
@@ -42006,14 +42053,14 @@ class $$MarksTableAnnotationComposer
 class $$MarksTableTableManager extends RootTableManager<
     _$AppDatabase,
     $MarksTable,
-    Mark,
+    MarksData,
     $$MarksTableFilterComposer,
     $$MarksTableOrderingComposer,
     $$MarksTableAnnotationComposer,
     $$MarksTableCreateCompanionBuilder,
     $$MarksTableUpdateCompanionBuilder,
-    (Mark, $$MarksTableReferences),
-    Mark,
+    (MarksData, $$MarksTableReferences),
+    MarksData,
     PrefetchHooks Function({bool examSubjectId, bool studentId})> {
   $$MarksTableTableManager(_$AppDatabase db, $MarksTable table)
       : super(TableManagerState(
@@ -42123,14 +42170,14 @@ class $$MarksTableTableManager extends RootTableManager<
 typedef $$MarksTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $MarksTable,
-    Mark,
+    MarksData,
     $$MarksTableFilterComposer,
     $$MarksTableOrderingComposer,
     $$MarksTableAnnotationComposer,
     $$MarksTableCreateCompanionBuilder,
     $$MarksTableUpdateCompanionBuilder,
-    (Mark, $$MarksTableReferences),
-    Mark,
+    (MarksData, $$MarksTableReferences),
+    MarksData,
     PrefetchHooks Function({bool examSubjectId, bool studentId})>;
 typedef $$CoursesTableCreateCompanionBuilder = CoursesCompanion Function({
   Value<int> id,
@@ -42154,10 +42201,10 @@ typedef $$CoursesTableUpdateCompanionBuilder = CoursesCompanion Function({
 });
 
 final class $$CoursesTableReferences
-    extends BaseReferences<_$AppDatabase, $CoursesTable, Course> {
+    extends BaseReferences<_$AppDatabase, $CoursesTable, CoursesData> {
   $$CoursesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$SemestersTable, List<Semester>>
+  static MultiTypedResultKey<$SemestersTable, List<SemestersData>>
       _semestersRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.semesters,
               aliasName:
@@ -42323,14 +42370,14 @@ class $$CoursesTableAnnotationComposer
 class $$CoursesTableTableManager extends RootTableManager<
     _$AppDatabase,
     $CoursesTable,
-    Course,
+    CoursesData,
     $$CoursesTableFilterComposer,
     $$CoursesTableOrderingComposer,
     $$CoursesTableAnnotationComposer,
     $$CoursesTableCreateCompanionBuilder,
     $$CoursesTableUpdateCompanionBuilder,
-    (Course, $$CoursesTableReferences),
-    Course,
+    (CoursesData, $$CoursesTableReferences),
+    CoursesData,
     PrefetchHooks Function({bool semestersRefs})> {
   $$CoursesTableTableManager(_$AppDatabase db, $CoursesTable table)
       : super(TableManagerState(
@@ -42394,7 +42441,8 @@ class $$CoursesTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (semestersRefs)
-                    await $_getPrefetchedData<Course, $CoursesTable, Semester>(
+                    await $_getPrefetchedData<CoursesData, $CoursesTable,
+                            SemestersData>(
                         currentTable: table,
                         referencedTable:
                             $$CoursesTableReferences._semestersRefsTable(db),
@@ -42415,14 +42463,14 @@ class $$CoursesTableTableManager extends RootTableManager<
 typedef $$CoursesTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $CoursesTable,
-    Course,
+    CoursesData,
     $$CoursesTableFilterComposer,
     $$CoursesTableOrderingComposer,
     $$CoursesTableAnnotationComposer,
     $$CoursesTableCreateCompanionBuilder,
     $$CoursesTableUpdateCompanionBuilder,
-    (Course, $$CoursesTableReferences),
-    Course,
+    (CoursesData, $$CoursesTableReferences),
+    CoursesData,
     PrefetchHooks Function({bool semestersRefs})>;
 typedef $$SemestersTableCreateCompanionBuilder = SemestersCompanion Function({
   Value<int> id,
@@ -42444,7 +42492,7 @@ typedef $$SemestersTableUpdateCompanionBuilder = SemestersCompanion Function({
 });
 
 final class $$SemestersTableReferences
-    extends BaseReferences<_$AppDatabase, $SemestersTable, Semester> {
+    extends BaseReferences<_$AppDatabase, $SemestersTable, SemestersData> {
   $$SemestersTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $CoursesTable _courseIdTable(_$AppDatabase db) => db.courses
@@ -42461,7 +42509,7 @@ final class $$SemestersTableReferences
         manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static MultiTypedResultKey<$CourseSubjectsTable, List<CourseSubject>>
+  static MultiTypedResultKey<$CourseSubjectsTable, List<CourseSubjectsData>>
       _courseSubjectsRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.courseSubjects,
               aliasName: $_aliasNameGenerator(
@@ -42667,14 +42715,14 @@ class $$SemestersTableAnnotationComposer
 class $$SemestersTableTableManager extends RootTableManager<
     _$AppDatabase,
     $SemestersTable,
-    Semester,
+    SemestersData,
     $$SemestersTableFilterComposer,
     $$SemestersTableOrderingComposer,
     $$SemestersTableAnnotationComposer,
     $$SemestersTableCreateCompanionBuilder,
     $$SemestersTableUpdateCompanionBuilder,
-    (Semester, $$SemestersTableReferences),
-    Semester,
+    (SemestersData, $$SemestersTableReferences),
+    SemestersData,
     PrefetchHooks Function({bool courseId, bool courseSubjectsRefs})> {
   $$SemestersTableTableManager(_$AppDatabase db, $SemestersTable table)
       : super(TableManagerState(
@@ -42764,8 +42812,8 @@ class $$SemestersTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (courseSubjectsRefs)
-                    await $_getPrefetchedData<Semester, $SemestersTable,
-                            CourseSubject>(
+                    await $_getPrefetchedData<SemestersData, $SemestersTable,
+                            CourseSubjectsData>(
                         currentTable: table,
                         referencedTable: $$SemestersTableReferences
                             ._courseSubjectsRefsTable(db),
@@ -42786,14 +42834,14 @@ class $$SemestersTableTableManager extends RootTableManager<
 typedef $$SemestersTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $SemestersTable,
-    Semester,
+    SemestersData,
     $$SemestersTableFilterComposer,
     $$SemestersTableOrderingComposer,
     $$SemestersTableAnnotationComposer,
     $$SemestersTableCreateCompanionBuilder,
     $$SemestersTableUpdateCompanionBuilder,
-    (Semester, $$SemestersTableReferences),
-    Semester,
+    (SemestersData, $$SemestersTableReferences),
+    SemestersData,
     PrefetchHooks Function({bool courseId, bool courseSubjectsRefs})>;
 typedef $$CourseSubjectsTableCreateCompanionBuilder = CourseSubjectsCompanion
     Function({
@@ -42818,8 +42866,8 @@ typedef $$CourseSubjectsTableUpdateCompanionBuilder = CourseSubjectsCompanion
   Value<int?> credits,
 });
 
-final class $$CourseSubjectsTableReferences
-    extends BaseReferences<_$AppDatabase, $CourseSubjectsTable, CourseSubject> {
+final class $$CourseSubjectsTableReferences extends BaseReferences<
+    _$AppDatabase, $CourseSubjectsTable, CourseSubjectsData> {
   $$CourseSubjectsTableReferences(
       super.$_db, super.$_table, super.$_typedResult);
 
@@ -42853,7 +42901,7 @@ final class $$CourseSubjectsTableReferences
         manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static MultiTypedResultKey<$ElectiveChoicesTable, List<ElectiveChoice>>
+  static MultiTypedResultKey<$ElectiveChoicesTable, List<ElectiveChoicesData>>
       _electiveChoicesRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.electiveChoices,
               aliasName: $_aliasNameGenerator(
@@ -42870,7 +42918,7 @@ final class $$CourseSubjectsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$AssessmentsTable, List<Assessment>>
+  static MultiTypedResultKey<$AssessmentsTable, List<AssessmentsData>>
       _assessmentsRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.assessments,
               aliasName: $_aliasNameGenerator(
@@ -42886,11 +42934,11 @@ final class $$CourseSubjectsTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$BacklogsTable, List<Backlog>> _backlogsRefsTable(
-          _$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.backlogs,
-          aliasName: $_aliasNameGenerator(
-              db.courseSubjects.id, db.backlogs.courseSubjectId));
+  static MultiTypedResultKey<$BacklogsTable, List<BacklogsData>>
+      _backlogsRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.backlogs,
+              aliasName: $_aliasNameGenerator(
+                  db.courseSubjects.id, db.backlogs.courseSubjectId));
 
   $$BacklogsTableProcessedTableManager get backlogsRefs {
     final manager = $$BacklogsTableTableManager($_db, $_db.backlogs).filter(
@@ -43236,14 +43284,14 @@ class $$CourseSubjectsTableAnnotationComposer
 class $$CourseSubjectsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $CourseSubjectsTable,
-    CourseSubject,
+    CourseSubjectsData,
     $$CourseSubjectsTableFilterComposer,
     $$CourseSubjectsTableOrderingComposer,
     $$CourseSubjectsTableAnnotationComposer,
     $$CourseSubjectsTableCreateCompanionBuilder,
     $$CourseSubjectsTableUpdateCompanionBuilder,
-    (CourseSubject, $$CourseSubjectsTableReferences),
-    CourseSubject,
+    (CourseSubjectsData, $$CourseSubjectsTableReferences),
+    CourseSubjectsData,
     PrefetchHooks Function(
         {bool semesterId,
         bool subjectId,
@@ -43359,8 +43407,8 @@ class $$CourseSubjectsTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (electiveChoicesRefs)
-                    await $_getPrefetchedData<CourseSubject,
-                            $CourseSubjectsTable, ElectiveChoice>(
+                    await $_getPrefetchedData<CourseSubjectsData,
+                            $CourseSubjectsTable, ElectiveChoicesData>(
                         currentTable: table,
                         referencedTable: $$CourseSubjectsTableReferences
                             ._electiveChoicesRefsTable(db),
@@ -43372,8 +43420,8 @@ class $$CourseSubjectsTableTableManager extends RootTableManager<
                                 .where((e) => e.courseSubjectId == item.id),
                         typedResults: items),
                   if (assessmentsRefs)
-                    await $_getPrefetchedData<CourseSubject,
-                            $CourseSubjectsTable, Assessment>(
+                    await $_getPrefetchedData<CourseSubjectsData,
+                            $CourseSubjectsTable, AssessmentsData>(
                         currentTable: table,
                         referencedTable: $$CourseSubjectsTableReferences
                             ._assessmentsRefsTable(db),
@@ -43385,8 +43433,8 @@ class $$CourseSubjectsTableTableManager extends RootTableManager<
                                 .where((e) => e.courseSubjectId == item.id),
                         typedResults: items),
                   if (backlogsRefs)
-                    await $_getPrefetchedData<CourseSubject,
-                            $CourseSubjectsTable, Backlog>(
+                    await $_getPrefetchedData<CourseSubjectsData,
+                            $CourseSubjectsTable, BacklogsData>(
                         currentTable: table,
                         referencedTable: $$CourseSubjectsTableReferences
                             ._backlogsRefsTable(db),
@@ -43407,14 +43455,14 @@ class $$CourseSubjectsTableTableManager extends RootTableManager<
 typedef $$CourseSubjectsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $CourseSubjectsTable,
-    CourseSubject,
+    CourseSubjectsData,
     $$CourseSubjectsTableFilterComposer,
     $$CourseSubjectsTableOrderingComposer,
     $$CourseSubjectsTableAnnotationComposer,
     $$CourseSubjectsTableCreateCompanionBuilder,
     $$CourseSubjectsTableUpdateCompanionBuilder,
-    (CourseSubject, $$CourseSubjectsTableReferences),
-    CourseSubject,
+    (CourseSubjectsData, $$CourseSubjectsTableReferences),
+    CourseSubjectsData,
     PrefetchHooks Function(
         {bool semesterId,
         bool subjectId,
@@ -43443,7 +43491,7 @@ typedef $$ElectiveChoicesTableUpdateCompanionBuilder = ElectiveChoicesCompanion
 });
 
 final class $$ElectiveChoicesTableReferences extends BaseReferences<
-    _$AppDatabase, $ElectiveChoicesTable, ElectiveChoice> {
+    _$AppDatabase, $ElectiveChoicesTable, ElectiveChoicesData> {
   $$ElectiveChoicesTableReferences(
       super.$_db, super.$_table, super.$_typedResult);
 
@@ -43677,14 +43725,14 @@ class $$ElectiveChoicesTableAnnotationComposer
 class $$ElectiveChoicesTableTableManager extends RootTableManager<
     _$AppDatabase,
     $ElectiveChoicesTable,
-    ElectiveChoice,
+    ElectiveChoicesData,
     $$ElectiveChoicesTableFilterComposer,
     $$ElectiveChoicesTableOrderingComposer,
     $$ElectiveChoicesTableAnnotationComposer,
     $$ElectiveChoicesTableCreateCompanionBuilder,
     $$ElectiveChoicesTableUpdateCompanionBuilder,
-    (ElectiveChoice, $$ElectiveChoicesTableReferences),
-    ElectiveChoice,
+    (ElectiveChoicesData, $$ElectiveChoicesTableReferences),
+    ElectiveChoicesData,
     PrefetchHooks Function({bool studentId, bool courseSubjectId})> {
   $$ElectiveChoicesTableTableManager(
       _$AppDatabase db, $ElectiveChoicesTable table)
@@ -43792,14 +43840,14 @@ class $$ElectiveChoicesTableTableManager extends RootTableManager<
 typedef $$ElectiveChoicesTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $ElectiveChoicesTable,
-    ElectiveChoice,
+    ElectiveChoicesData,
     $$ElectiveChoicesTableFilterComposer,
     $$ElectiveChoicesTableOrderingComposer,
     $$ElectiveChoicesTableAnnotationComposer,
     $$ElectiveChoicesTableCreateCompanionBuilder,
     $$ElectiveChoicesTableUpdateCompanionBuilder,
-    (ElectiveChoice, $$ElectiveChoicesTableReferences),
-    ElectiveChoice,
+    (ElectiveChoicesData, $$ElectiveChoicesTableReferences),
+    ElectiveChoicesData,
     PrefetchHooks Function({bool studentId, bool courseSubjectId})>;
 typedef $$AssessmentsTableCreateCompanionBuilder = AssessmentsCompanion
     Function({
@@ -43831,7 +43879,7 @@ typedef $$AssessmentsTableUpdateCompanionBuilder = AssessmentsCompanion
 });
 
 final class $$AssessmentsTableReferences
-    extends BaseReferences<_$AppDatabase, $AssessmentsTable, Assessment> {
+    extends BaseReferences<_$AppDatabase, $AssessmentsTable, AssessmentsData> {
   $$AssessmentsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $StudentsTable _studentIdTable(_$AppDatabase db) =>
@@ -44102,14 +44150,14 @@ class $$AssessmentsTableAnnotationComposer
 class $$AssessmentsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $AssessmentsTable,
-    Assessment,
+    AssessmentsData,
     $$AssessmentsTableFilterComposer,
     $$AssessmentsTableOrderingComposer,
     $$AssessmentsTableAnnotationComposer,
     $$AssessmentsTableCreateCompanionBuilder,
     $$AssessmentsTableUpdateCompanionBuilder,
-    (Assessment, $$AssessmentsTableReferences),
-    Assessment,
+    (AssessmentsData, $$AssessmentsTableReferences),
+    AssessmentsData,
     PrefetchHooks Function({bool studentId, bool courseSubjectId})> {
   $$AssessmentsTableTableManager(_$AppDatabase db, $AssessmentsTable table)
       : super(TableManagerState(
@@ -44232,14 +44280,14 @@ class $$AssessmentsTableTableManager extends RootTableManager<
 typedef $$AssessmentsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $AssessmentsTable,
-    Assessment,
+    AssessmentsData,
     $$AssessmentsTableFilterComposer,
     $$AssessmentsTableOrderingComposer,
     $$AssessmentsTableAnnotationComposer,
     $$AssessmentsTableCreateCompanionBuilder,
     $$AssessmentsTableUpdateCompanionBuilder,
-    (Assessment, $$AssessmentsTableReferences),
-    Assessment,
+    (AssessmentsData, $$AssessmentsTableReferences),
+    AssessmentsData,
     PrefetchHooks Function({bool studentId, bool courseSubjectId})>;
 typedef $$BacklogsTableCreateCompanionBuilder = BacklogsCompanion Function({
   Value<int> id,
@@ -44261,7 +44309,7 @@ typedef $$BacklogsTableUpdateCompanionBuilder = BacklogsCompanion Function({
 });
 
 final class $$BacklogsTableReferences
-    extends BaseReferences<_$AppDatabase, $BacklogsTable, Backlog> {
+    extends BaseReferences<_$AppDatabase, $BacklogsTable, BacklogsData> {
   $$BacklogsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $StudentsTable _studentIdTable(_$AppDatabase db) => db.students
@@ -44493,14 +44541,14 @@ class $$BacklogsTableAnnotationComposer
 class $$BacklogsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $BacklogsTable,
-    Backlog,
+    BacklogsData,
     $$BacklogsTableFilterComposer,
     $$BacklogsTableOrderingComposer,
     $$BacklogsTableAnnotationComposer,
     $$BacklogsTableCreateCompanionBuilder,
     $$BacklogsTableUpdateCompanionBuilder,
-    (Backlog, $$BacklogsTableReferences),
-    Backlog,
+    (BacklogsData, $$BacklogsTableReferences),
+    BacklogsData,
     PrefetchHooks Function({bool studentId, bool courseSubjectId})> {
   $$BacklogsTableTableManager(_$AppDatabase db, $BacklogsTable table)
       : super(TableManagerState(
@@ -44604,14 +44652,14 @@ class $$BacklogsTableTableManager extends RootTableManager<
 typedef $$BacklogsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $BacklogsTable,
-    Backlog,
+    BacklogsData,
     $$BacklogsTableFilterComposer,
     $$BacklogsTableOrderingComposer,
     $$BacklogsTableAnnotationComposer,
     $$BacklogsTableCreateCompanionBuilder,
     $$BacklogsTableUpdateCompanionBuilder,
-    (Backlog, $$BacklogsTableReferences),
-    Backlog,
+    (BacklogsData, $$BacklogsTableReferences),
+    BacklogsData,
     PrefetchHooks Function({bool studentId, bool courseSubjectId})>;
 typedef $$PlacementDrivesTableCreateCompanionBuilder = PlacementDrivesCompanion
     Function({
@@ -44641,12 +44689,12 @@ typedef $$PlacementDrivesTableUpdateCompanionBuilder = PlacementDrivesCompanion
 });
 
 final class $$PlacementDrivesTableReferences extends BaseReferences<
-    _$AppDatabase, $PlacementDrivesTable, PlacementDrive> {
+    _$AppDatabase, $PlacementDrivesTable, PlacementDrivesData> {
   $$PlacementDrivesTableReferences(
       super.$_db, super.$_table, super.$_typedResult);
 
   static MultiTypedResultKey<$PlacementApplicationsTable,
-      List<PlacementApplication>> _placementApplicationsRefsTable(
+      List<PlacementApplicationsData>> _placementApplicationsRefsTable(
           _$AppDatabase db) =>
       MultiTypedResultKey.fromTable(db.placementApplications,
           aliasName: $_aliasNameGenerator(
@@ -44835,14 +44883,14 @@ class $$PlacementDrivesTableAnnotationComposer
 class $$PlacementDrivesTableTableManager extends RootTableManager<
     _$AppDatabase,
     $PlacementDrivesTable,
-    PlacementDrive,
+    PlacementDrivesData,
     $$PlacementDrivesTableFilterComposer,
     $$PlacementDrivesTableOrderingComposer,
     $$PlacementDrivesTableAnnotationComposer,
     $$PlacementDrivesTableCreateCompanionBuilder,
     $$PlacementDrivesTableUpdateCompanionBuilder,
-    (PlacementDrive, $$PlacementDrivesTableReferences),
-    PlacementDrive,
+    (PlacementDrivesData, $$PlacementDrivesTableReferences),
+    PlacementDrivesData,
     PrefetchHooks Function({bool placementApplicationsRefs})> {
   $$PlacementDrivesTableTableManager(
       _$AppDatabase db, $PlacementDrivesTable table)
@@ -44919,8 +44967,8 @@ class $$PlacementDrivesTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (placementApplicationsRefs)
-                    await $_getPrefetchedData<PlacementDrive,
-                            $PlacementDrivesTable, PlacementApplication>(
+                    await $_getPrefetchedData<PlacementDrivesData,
+                            $PlacementDrivesTable, PlacementApplicationsData>(
                         currentTable: table,
                         referencedTable: $$PlacementDrivesTableReferences
                             ._placementApplicationsRefsTable(db),
@@ -44941,14 +44989,14 @@ class $$PlacementDrivesTableTableManager extends RootTableManager<
 typedef $$PlacementDrivesTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $PlacementDrivesTable,
-    PlacementDrive,
+    PlacementDrivesData,
     $$PlacementDrivesTableFilterComposer,
     $$PlacementDrivesTableOrderingComposer,
     $$PlacementDrivesTableAnnotationComposer,
     $$PlacementDrivesTableCreateCompanionBuilder,
     $$PlacementDrivesTableUpdateCompanionBuilder,
-    (PlacementDrive, $$PlacementDrivesTableReferences),
-    PlacementDrive,
+    (PlacementDrivesData, $$PlacementDrivesTableReferences),
+    PlacementDrivesData,
     PrefetchHooks Function({bool placementApplicationsRefs})>;
 typedef $$PlacementApplicationsTableCreateCompanionBuilder
     = PlacementApplicationsCompanion Function({
@@ -44974,7 +45022,7 @@ typedef $$PlacementApplicationsTableUpdateCompanionBuilder
 });
 
 final class $$PlacementApplicationsTableReferences extends BaseReferences<
-    _$AppDatabase, $PlacementApplicationsTable, PlacementApplication> {
+    _$AppDatabase, $PlacementApplicationsTable, PlacementApplicationsData> {
   $$PlacementApplicationsTableReferences(
       super.$_db, super.$_table, super.$_typedResult);
 
@@ -45218,14 +45266,14 @@ class $$PlacementApplicationsTableAnnotationComposer
 class $$PlacementApplicationsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $PlacementApplicationsTable,
-    PlacementApplication,
+    PlacementApplicationsData,
     $$PlacementApplicationsTableFilterComposer,
     $$PlacementApplicationsTableOrderingComposer,
     $$PlacementApplicationsTableAnnotationComposer,
     $$PlacementApplicationsTableCreateCompanionBuilder,
     $$PlacementApplicationsTableUpdateCompanionBuilder,
-    (PlacementApplication, $$PlacementApplicationsTableReferences),
-    PlacementApplication,
+    (PlacementApplicationsData, $$PlacementApplicationsTableReferences),
+    PlacementApplicationsData,
     PrefetchHooks Function({bool studentId, bool driveId})> {
   $$PlacementApplicationsTableTableManager(
       _$AppDatabase db, $PlacementApplicationsTable table)
@@ -45341,14 +45389,14 @@ typedef $$PlacementApplicationsTableProcessedTableManager
     = ProcessedTableManager<
         _$AppDatabase,
         $PlacementApplicationsTable,
-        PlacementApplication,
+        PlacementApplicationsData,
         $$PlacementApplicationsTableFilterComposer,
         $$PlacementApplicationsTableOrderingComposer,
         $$PlacementApplicationsTableAnnotationComposer,
         $$PlacementApplicationsTableCreateCompanionBuilder,
         $$PlacementApplicationsTableUpdateCompanionBuilder,
-        (PlacementApplication, $$PlacementApplicationsTableReferences),
-        PlacementApplication,
+        (PlacementApplicationsData, $$PlacementApplicationsTableReferences),
+        PlacementApplicationsData,
         PrefetchHooks Function({bool studentId, bool driveId})>;
 typedef $$AlumniTableCreateCompanionBuilder = AlumniCompanion Function({
   Value<int> id,
@@ -45683,8 +45731,8 @@ typedef $$FeeStructuresTableUpdateCompanionBuilder = FeeStructuresCompanion
   Value<double?> amount,
 });
 
-final class $$FeeStructuresTableReferences
-    extends BaseReferences<_$AppDatabase, $FeeStructuresTable, FeeStructure> {
+final class $$FeeStructuresTableReferences extends BaseReferences<_$AppDatabase,
+    $FeeStructuresTable, FeeStructuresData> {
   $$FeeStructuresTableReferences(
       super.$_db, super.$_table, super.$_typedResult);
 
@@ -45703,11 +45751,11 @@ final class $$FeeStructuresTableReferences
         manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static MultiTypedResultKey<$FeeDuesTable, List<FeeDue>> _feeDuesRefsTable(
-          _$AppDatabase db) =>
-      MultiTypedResultKey.fromTable(db.feeDues,
-          aliasName: $_aliasNameGenerator(
-              db.feeStructures.id, db.feeDues.feeStructureId));
+  static MultiTypedResultKey<$FeeDuesTable, List<FeeDuesData>>
+      _feeDuesRefsTable(_$AppDatabase db) =>
+          MultiTypedResultKey.fromTable(db.feeDues,
+              aliasName: $_aliasNameGenerator(
+                  db.feeStructures.id, db.feeDues.feeStructureId));
 
   $$FeeDuesTableProcessedTableManager get feeDuesRefs {
     final manager = $$FeeDuesTableTableManager($_db, $_db.feeDues)
@@ -45918,14 +45966,14 @@ class $$FeeStructuresTableAnnotationComposer
 class $$FeeStructuresTableTableManager extends RootTableManager<
     _$AppDatabase,
     $FeeStructuresTable,
-    FeeStructure,
+    FeeStructuresData,
     $$FeeStructuresTableFilterComposer,
     $$FeeStructuresTableOrderingComposer,
     $$FeeStructuresTableAnnotationComposer,
     $$FeeStructuresTableCreateCompanionBuilder,
     $$FeeStructuresTableUpdateCompanionBuilder,
-    (FeeStructure, $$FeeStructuresTableReferences),
-    FeeStructure,
+    (FeeStructuresData, $$FeeStructuresTableReferences),
+    FeeStructuresData,
     PrefetchHooks Function({bool classId, bool feeDuesRefs})> {
   $$FeeStructuresTableTableManager(_$AppDatabase db, $FeeStructuresTable table)
       : super(TableManagerState(
@@ -46016,8 +46064,8 @@ class $$FeeStructuresTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (feeDuesRefs)
-                    await $_getPrefetchedData<FeeStructure, $FeeStructuresTable,
-                            FeeDue>(
+                    await $_getPrefetchedData<FeeStructuresData,
+                            $FeeStructuresTable, FeeDuesData>(
                         currentTable: table,
                         referencedTable: $$FeeStructuresTableReferences
                             ._feeDuesRefsTable(db),
@@ -46038,14 +46086,14 @@ class $$FeeStructuresTableTableManager extends RootTableManager<
 typedef $$FeeStructuresTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $FeeStructuresTable,
-    FeeStructure,
+    FeeStructuresData,
     $$FeeStructuresTableFilterComposer,
     $$FeeStructuresTableOrderingComposer,
     $$FeeStructuresTableAnnotationComposer,
     $$FeeStructuresTableCreateCompanionBuilder,
     $$FeeStructuresTableUpdateCompanionBuilder,
-    (FeeStructure, $$FeeStructuresTableReferences),
-    FeeStructure,
+    (FeeStructuresData, $$FeeStructuresTableReferences),
+    FeeStructuresData,
     PrefetchHooks Function({bool classId, bool feeDuesRefs})>;
 typedef $$FeeDuesTableCreateCompanionBuilder = FeeDuesCompanion Function({
   Value<int> id,
@@ -46075,7 +46123,7 @@ typedef $$FeeDuesTableUpdateCompanionBuilder = FeeDuesCompanion Function({
 });
 
 final class $$FeeDuesTableReferences
-    extends BaseReferences<_$AppDatabase, $FeeDuesTable, FeeDue> {
+    extends BaseReferences<_$AppDatabase, $FeeDuesTable, FeeDuesData> {
   $$FeeDuesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $StudentsTable _studentIdTable(_$AppDatabase db) => db.students
@@ -46107,7 +46155,7 @@ final class $$FeeDuesTableReferences
         manager.$state.copyWith(prefetchedData: [item]));
   }
 
-  static MultiTypedResultKey<$FeeReceiptsTable, List<FeeReceipt>>
+  static MultiTypedResultKey<$FeeReceiptsTable, List<FeeReceiptsData>>
       _feeReceiptsRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.feeReceipts,
               aliasName:
@@ -46401,14 +46449,14 @@ class $$FeeDuesTableAnnotationComposer
 class $$FeeDuesTableTableManager extends RootTableManager<
     _$AppDatabase,
     $FeeDuesTable,
-    FeeDue,
+    FeeDuesData,
     $$FeeDuesTableFilterComposer,
     $$FeeDuesTableOrderingComposer,
     $$FeeDuesTableAnnotationComposer,
     $$FeeDuesTableCreateCompanionBuilder,
     $$FeeDuesTableUpdateCompanionBuilder,
-    (FeeDue, $$FeeDuesTableReferences),
-    FeeDue,
+    (FeeDuesData, $$FeeDuesTableReferences),
+    FeeDuesData,
     PrefetchHooks Function(
         {bool studentId, bool feeStructureId, bool feeReceiptsRefs})> {
   $$FeeDuesTableTableManager(_$AppDatabase db, $FeeDuesTable table)
@@ -46523,8 +46571,8 @@ class $$FeeDuesTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (feeReceiptsRefs)
-                    await $_getPrefetchedData<FeeDue, $FeeDuesTable,
-                            FeeReceipt>(
+                    await $_getPrefetchedData<FeeDuesData, $FeeDuesTable,
+                            FeeReceiptsData>(
                         currentTable: table,
                         referencedTable:
                             $$FeeDuesTableReferences._feeReceiptsRefsTable(db),
@@ -46545,14 +46593,14 @@ class $$FeeDuesTableTableManager extends RootTableManager<
 typedef $$FeeDuesTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $FeeDuesTable,
-    FeeDue,
+    FeeDuesData,
     $$FeeDuesTableFilterComposer,
     $$FeeDuesTableOrderingComposer,
     $$FeeDuesTableAnnotationComposer,
     $$FeeDuesTableCreateCompanionBuilder,
     $$FeeDuesTableUpdateCompanionBuilder,
-    (FeeDue, $$FeeDuesTableReferences),
-    FeeDue,
+    (FeeDuesData, $$FeeDuesTableReferences),
+    FeeDuesData,
     PrefetchHooks Function(
         {bool studentId, bool feeStructureId, bool feeReceiptsRefs})>;
 typedef $$FeeReceiptsTableCreateCompanionBuilder = FeeReceiptsCompanion
@@ -46585,7 +46633,7 @@ typedef $$FeeReceiptsTableUpdateCompanionBuilder = FeeReceiptsCompanion
 });
 
 final class $$FeeReceiptsTableReferences
-    extends BaseReferences<_$AppDatabase, $FeeReceiptsTable, FeeReceipt> {
+    extends BaseReferences<_$AppDatabase, $FeeReceiptsTable, FeeReceiptsData> {
   $$FeeReceiptsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $StudentsTable _studentIdTable(_$AppDatabase db) =>
@@ -46854,14 +46902,14 @@ class $$FeeReceiptsTableAnnotationComposer
 class $$FeeReceiptsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $FeeReceiptsTable,
-    FeeReceipt,
+    FeeReceiptsData,
     $$FeeReceiptsTableFilterComposer,
     $$FeeReceiptsTableOrderingComposer,
     $$FeeReceiptsTableAnnotationComposer,
     $$FeeReceiptsTableCreateCompanionBuilder,
     $$FeeReceiptsTableUpdateCompanionBuilder,
-    (FeeReceipt, $$FeeReceiptsTableReferences),
-    FeeReceipt,
+    (FeeReceiptsData, $$FeeReceiptsTableReferences),
+    FeeReceiptsData,
     PrefetchHooks Function({bool studentId, bool feeDueId})> {
   $$FeeReceiptsTableTableManager(_$AppDatabase db, $FeeReceiptsTable table)
       : super(TableManagerState(
@@ -46982,14 +47030,14 @@ class $$FeeReceiptsTableTableManager extends RootTableManager<
 typedef $$FeeReceiptsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $FeeReceiptsTable,
-    FeeReceipt,
+    FeeReceiptsData,
     $$FeeReceiptsTableFilterComposer,
     $$FeeReceiptsTableOrderingComposer,
     $$FeeReceiptsTableAnnotationComposer,
     $$FeeReceiptsTableCreateCompanionBuilder,
     $$FeeReceiptsTableUpdateCompanionBuilder,
-    (FeeReceipt, $$FeeReceiptsTableReferences),
-    FeeReceipt,
+    (FeeReceiptsData, $$FeeReceiptsTableReferences),
+    FeeReceiptsData,
     PrefetchHooks Function({bool studentId, bool feeDueId})>;
 typedef $$ScholarshipsTableCreateCompanionBuilder = ScholarshipsCompanion
     Function({
@@ -47012,12 +47060,12 @@ typedef $$ScholarshipsTableUpdateCompanionBuilder = ScholarshipsCompanion
   Value<double?> amount,
 });
 
-final class $$ScholarshipsTableReferences
-    extends BaseReferences<_$AppDatabase, $ScholarshipsTable, Scholarship> {
+final class $$ScholarshipsTableReferences extends BaseReferences<_$AppDatabase,
+    $ScholarshipsTable, ScholarshipsData> {
   $$ScholarshipsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static MultiTypedResultKey<$ScholarshipApplicationsTable,
-      List<ScholarshipApplication>> _scholarshipApplicationsRefsTable(
+      List<ScholarshipApplicationsData>> _scholarshipApplicationsRefsTable(
           _$AppDatabase db) =>
       MultiTypedResultKey.fromTable(db.scholarshipApplications,
           aliasName: $_aliasNameGenerator(
@@ -47179,14 +47227,14 @@ class $$ScholarshipsTableAnnotationComposer
 class $$ScholarshipsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $ScholarshipsTable,
-    Scholarship,
+    ScholarshipsData,
     $$ScholarshipsTableFilterComposer,
     $$ScholarshipsTableOrderingComposer,
     $$ScholarshipsTableAnnotationComposer,
     $$ScholarshipsTableCreateCompanionBuilder,
     $$ScholarshipsTableUpdateCompanionBuilder,
-    (Scholarship, $$ScholarshipsTableReferences),
-    Scholarship,
+    (ScholarshipsData, $$ScholarshipsTableReferences),
+    ScholarshipsData,
     PrefetchHooks Function({bool scholarshipApplicationsRefs})> {
   $$ScholarshipsTableTableManager(_$AppDatabase db, $ScholarshipsTable table)
       : super(TableManagerState(
@@ -47250,8 +47298,8 @@ class $$ScholarshipsTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (scholarshipApplicationsRefs)
-                    await $_getPrefetchedData<Scholarship, $ScholarshipsTable,
-                            ScholarshipApplication>(
+                    await $_getPrefetchedData<ScholarshipsData,
+                            $ScholarshipsTable, ScholarshipApplicationsData>(
                         currentTable: table,
                         referencedTable: $$ScholarshipsTableReferences
                             ._scholarshipApplicationsRefsTable(db),
@@ -47272,14 +47320,14 @@ class $$ScholarshipsTableTableManager extends RootTableManager<
 typedef $$ScholarshipsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $ScholarshipsTable,
-    Scholarship,
+    ScholarshipsData,
     $$ScholarshipsTableFilterComposer,
     $$ScholarshipsTableOrderingComposer,
     $$ScholarshipsTableAnnotationComposer,
     $$ScholarshipsTableCreateCompanionBuilder,
     $$ScholarshipsTableUpdateCompanionBuilder,
-    (Scholarship, $$ScholarshipsTableReferences),
-    Scholarship,
+    (ScholarshipsData, $$ScholarshipsTableReferences),
+    ScholarshipsData,
     PrefetchHooks Function({bool scholarshipApplicationsRefs})>;
 typedef $$ScholarshipApplicationsTableCreateCompanionBuilder
     = ScholarshipApplicationsCompanion Function({
@@ -47309,7 +47357,7 @@ typedef $$ScholarshipApplicationsTableUpdateCompanionBuilder
 });
 
 final class $$ScholarshipApplicationsTableReferences extends BaseReferences<
-    _$AppDatabase, $ScholarshipApplicationsTable, ScholarshipApplication> {
+    _$AppDatabase, $ScholarshipApplicationsTable, ScholarshipApplicationsData> {
   $$ScholarshipApplicationsTableReferences(
       super.$_db, super.$_table, super.$_typedResult);
 
@@ -47570,14 +47618,14 @@ class $$ScholarshipApplicationsTableAnnotationComposer
 class $$ScholarshipApplicationsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $ScholarshipApplicationsTable,
-    ScholarshipApplication,
+    ScholarshipApplicationsData,
     $$ScholarshipApplicationsTableFilterComposer,
     $$ScholarshipApplicationsTableOrderingComposer,
     $$ScholarshipApplicationsTableAnnotationComposer,
     $$ScholarshipApplicationsTableCreateCompanionBuilder,
     $$ScholarshipApplicationsTableUpdateCompanionBuilder,
-    (ScholarshipApplication, $$ScholarshipApplicationsTableReferences),
-    ScholarshipApplication,
+    (ScholarshipApplicationsData, $$ScholarshipApplicationsTableReferences),
+    ScholarshipApplicationsData,
     PrefetchHooks Function({bool studentId, bool scholarshipId})> {
   $$ScholarshipApplicationsTableTableManager(
       _$AppDatabase db, $ScholarshipApplicationsTable table)
@@ -47701,14 +47749,14 @@ typedef $$ScholarshipApplicationsTableProcessedTableManager
     = ProcessedTableManager<
         _$AppDatabase,
         $ScholarshipApplicationsTable,
-        ScholarshipApplication,
+        ScholarshipApplicationsData,
         $$ScholarshipApplicationsTableFilterComposer,
         $$ScholarshipApplicationsTableOrderingComposer,
         $$ScholarshipApplicationsTableAnnotationComposer,
         $$ScholarshipApplicationsTableCreateCompanionBuilder,
         $$ScholarshipApplicationsTableUpdateCompanionBuilder,
-        (ScholarshipApplication, $$ScholarshipApplicationsTableReferences),
-        ScholarshipApplication,
+        (ScholarshipApplicationsData, $$ScholarshipApplicationsTableReferences),
+        ScholarshipApplicationsData,
         PrefetchHooks Function({bool studentId, bool scholarshipId})>;
 typedef $$LedgersTableCreateCompanionBuilder = LedgersCompanion Function({
   Value<int> id,
@@ -47728,10 +47776,10 @@ typedef $$LedgersTableUpdateCompanionBuilder = LedgersCompanion Function({
 });
 
 final class $$LedgersTableReferences
-    extends BaseReferences<_$AppDatabase, $LedgersTable, Ledger> {
+    extends BaseReferences<_$AppDatabase, $LedgersTable, LedgersData> {
   $$LedgersTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$VoucherLinesTable, List<VoucherLine>>
+  static MultiTypedResultKey<$VoucherLinesTable, List<VoucherLinesData>>
       _voucherLinesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
           db.voucherLines,
           aliasName:
@@ -47877,14 +47925,14 @@ class $$LedgersTableAnnotationComposer
 class $$LedgersTableTableManager extends RootTableManager<
     _$AppDatabase,
     $LedgersTable,
-    Ledger,
+    LedgersData,
     $$LedgersTableFilterComposer,
     $$LedgersTableOrderingComposer,
     $$LedgersTableAnnotationComposer,
     $$LedgersTableCreateCompanionBuilder,
     $$LedgersTableUpdateCompanionBuilder,
-    (Ledger, $$LedgersTableReferences),
-    Ledger,
+    (LedgersData, $$LedgersTableReferences),
+    LedgersData,
     PrefetchHooks Function({bool voucherLinesRefs})> {
   $$LedgersTableTableManager(_$AppDatabase db, $LedgersTable table)
       : super(TableManagerState(
@@ -47940,8 +47988,8 @@ class $$LedgersTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (voucherLinesRefs)
-                    await $_getPrefetchedData<Ledger, $LedgersTable,
-                            VoucherLine>(
+                    await $_getPrefetchedData<LedgersData, $LedgersTable,
+                            VoucherLinesData>(
                         currentTable: table,
                         referencedTable:
                             $$LedgersTableReferences._voucherLinesRefsTable(db),
@@ -47962,14 +48010,14 @@ class $$LedgersTableTableManager extends RootTableManager<
 typedef $$LedgersTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $LedgersTable,
-    Ledger,
+    LedgersData,
     $$LedgersTableFilterComposer,
     $$LedgersTableOrderingComposer,
     $$LedgersTableAnnotationComposer,
     $$LedgersTableCreateCompanionBuilder,
     $$LedgersTableUpdateCompanionBuilder,
-    (Ledger, $$LedgersTableReferences),
-    Ledger,
+    (LedgersData, $$LedgersTableReferences),
+    LedgersData,
     PrefetchHooks Function({bool voucherLinesRefs})>;
 typedef $$VouchersTableCreateCompanionBuilder = VouchersCompanion Function({
   Value<int> id,
@@ -47993,10 +48041,10 @@ typedef $$VouchersTableUpdateCompanionBuilder = VouchersCompanion Function({
 });
 
 final class $$VouchersTableReferences
-    extends BaseReferences<_$AppDatabase, $VouchersTable, Voucher> {
+    extends BaseReferences<_$AppDatabase, $VouchersTable, VouchersData> {
   $$VouchersTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$VoucherLinesTable, List<VoucherLine>>
+  static MultiTypedResultKey<$VoucherLinesTable, List<VoucherLinesData>>
       _voucherLinesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
           db.voucherLines,
           aliasName:
@@ -48160,14 +48208,14 @@ class $$VouchersTableAnnotationComposer
 class $$VouchersTableTableManager extends RootTableManager<
     _$AppDatabase,
     $VouchersTable,
-    Voucher,
+    VouchersData,
     $$VouchersTableFilterComposer,
     $$VouchersTableOrderingComposer,
     $$VouchersTableAnnotationComposer,
     $$VouchersTableCreateCompanionBuilder,
     $$VouchersTableUpdateCompanionBuilder,
-    (Voucher, $$VouchersTableReferences),
-    Voucher,
+    (VouchersData, $$VouchersTableReferences),
+    VouchersData,
     PrefetchHooks Function({bool voucherLinesRefs})> {
   $$VouchersTableTableManager(_$AppDatabase db, $VouchersTable table)
       : super(TableManagerState(
@@ -48231,8 +48279,7 @@ class $$VouchersTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (voucherLinesRefs)
-                    await $_getPrefetchedData<Voucher, $VouchersTable,
-                            VoucherLine>(
+                    await $_getPrefetchedData<VouchersData, $VouchersTable, VoucherLinesData>(
                         currentTable: table,
                         referencedTable: $$VouchersTableReferences
                             ._voucherLinesRefsTable(db),
@@ -48253,14 +48300,14 @@ class $$VouchersTableTableManager extends RootTableManager<
 typedef $$VouchersTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $VouchersTable,
-    Voucher,
+    VouchersData,
     $$VouchersTableFilterComposer,
     $$VouchersTableOrderingComposer,
     $$VouchersTableAnnotationComposer,
     $$VouchersTableCreateCompanionBuilder,
     $$VouchersTableUpdateCompanionBuilder,
-    (Voucher, $$VouchersTableReferences),
-    Voucher,
+    (VouchersData, $$VouchersTableReferences),
+    VouchersData,
     PrefetchHooks Function({bool voucherLinesRefs})>;
 typedef $$VoucherLinesTableCreateCompanionBuilder = VoucherLinesCompanion
     Function({
@@ -48287,8 +48334,8 @@ typedef $$VoucherLinesTableUpdateCompanionBuilder = VoucherLinesCompanion
   Value<double> credit,
 });
 
-final class $$VoucherLinesTableReferences
-    extends BaseReferences<_$AppDatabase, $VoucherLinesTable, VoucherLine> {
+final class $$VoucherLinesTableReferences extends BaseReferences<_$AppDatabase,
+    $VoucherLinesTable, VoucherLinesData> {
   $$VoucherLinesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $VouchersTable _voucherIdTable(_$AppDatabase db) =>
@@ -48539,14 +48586,14 @@ class $$VoucherLinesTableAnnotationComposer
 class $$VoucherLinesTableTableManager extends RootTableManager<
     _$AppDatabase,
     $VoucherLinesTable,
-    VoucherLine,
+    VoucherLinesData,
     $$VoucherLinesTableFilterComposer,
     $$VoucherLinesTableOrderingComposer,
     $$VoucherLinesTableAnnotationComposer,
     $$VoucherLinesTableCreateCompanionBuilder,
     $$VoucherLinesTableUpdateCompanionBuilder,
-    (VoucherLine, $$VoucherLinesTableReferences),
-    VoucherLine,
+    (VoucherLinesData, $$VoucherLinesTableReferences),
+    VoucherLinesData,
     PrefetchHooks Function({bool voucherId, bool ledgerId})> {
   $$VoucherLinesTableTableManager(_$AppDatabase db, $VoucherLinesTable table)
       : super(TableManagerState(
@@ -48659,14 +48706,14 @@ class $$VoucherLinesTableTableManager extends RootTableManager<
 typedef $$VoucherLinesTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $VoucherLinesTable,
-    VoucherLine,
+    VoucherLinesData,
     $$VoucherLinesTableFilterComposer,
     $$VoucherLinesTableOrderingComposer,
     $$VoucherLinesTableAnnotationComposer,
     $$VoucherLinesTableCreateCompanionBuilder,
     $$VoucherLinesTableUpdateCompanionBuilder,
-    (VoucherLine, $$VoucherLinesTableReferences),
-    VoucherLine,
+    (VoucherLinesData, $$VoucherLinesTableReferences),
+    VoucherLinesData,
     PrefetchHooks Function({bool voucherId, bool ledgerId})>;
 typedef $$StaffTableCreateCompanionBuilder = StaffCompanion Function({
   Value<int> id,
@@ -48716,7 +48763,7 @@ final class $$StaffTableReferences
         manager.$state.copyWith(prefetchedData: cache));
   }
 
-  static MultiTypedResultKey<$LeavesTable, List<Leave>> _leavesRefsTable(
+  static MultiTypedResultKey<$LeavesTable, List<LeavesData>> _leavesRefsTable(
           _$AppDatabase db) =>
       MultiTypedResultKey.fromTable(db.leaves,
           aliasName: $_aliasNameGenerator(db.staff.id, db.leaves.staffId));
@@ -49108,7 +49155,8 @@ class $$StaffTableTableManager extends RootTableManager<
                             referencedItems.where((e) => e.staffId == item.id),
                         typedResults: items),
                   if (leavesRefs)
-                    await $_getPrefetchedData<StaffData, $StaffTable, Leave>(
+                    await $_getPrefetchedData<StaffData, $StaffTable,
+                            LeavesData>(
                         currentTable: table,
                         referencedTable:
                             $$StaffTableReferences._leavesRefsTable(db),
@@ -49490,7 +49538,7 @@ typedef $$LeavesTableUpdateCompanionBuilder = LeavesCompanion Function({
 });
 
 final class $$LeavesTableReferences
-    extends BaseReferences<_$AppDatabase, $LeavesTable, Leave> {
+    extends BaseReferences<_$AppDatabase, $LeavesTable, LeavesData> {
   $$LeavesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $StaffTable _staffIdTable(_$AppDatabase db) => db.staff
@@ -49674,14 +49722,14 @@ class $$LeavesTableAnnotationComposer
 class $$LeavesTableTableManager extends RootTableManager<
     _$AppDatabase,
     $LeavesTable,
-    Leave,
+    LeavesData,
     $$LeavesTableFilterComposer,
     $$LeavesTableOrderingComposer,
     $$LeavesTableAnnotationComposer,
     $$LeavesTableCreateCompanionBuilder,
     $$LeavesTableUpdateCompanionBuilder,
-    (Leave, $$LeavesTableReferences),
-    Leave,
+    (LeavesData, $$LeavesTableReferences),
+    LeavesData,
     PrefetchHooks Function({bool staffId})> {
   $$LeavesTableTableManager(_$AppDatabase db, $LeavesTable table)
       : super(TableManagerState(
@@ -49781,14 +49829,14 @@ class $$LeavesTableTableManager extends RootTableManager<
 typedef $$LeavesTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $LeavesTable,
-    Leave,
+    LeavesData,
     $$LeavesTableFilterComposer,
     $$LeavesTableOrderingComposer,
     $$LeavesTableAnnotationComposer,
     $$LeavesTableCreateCompanionBuilder,
     $$LeavesTableUpdateCompanionBuilder,
-    (Leave, $$LeavesTableReferences),
-    Leave,
+    (LeavesData, $$LeavesTableReferences),
+    LeavesData,
     PrefetchHooks Function({bool staffId})>;
 typedef $$PayrollTableCreateCompanionBuilder = PayrollCompanion Function({
   Value<int> id,
@@ -50136,10 +50184,10 @@ typedef $$BooksTableUpdateCompanionBuilder = BooksCompanion Function({
 });
 
 final class $$BooksTableReferences
-    extends BaseReferences<_$AppDatabase, $BooksTable, Book> {
+    extends BaseReferences<_$AppDatabase, $BooksTable, BooksData> {
   $$BooksTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$BookIssuesTable, List<BookIssue>>
+  static MultiTypedResultKey<$BookIssuesTable, List<BookIssuesData>>
       _bookIssuesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
           db.bookIssues,
           aliasName: $_aliasNameGenerator(db.books.id, db.bookIssues.bookId));
@@ -50301,14 +50349,14 @@ class $$BooksTableAnnotationComposer
 class $$BooksTableTableManager extends RootTableManager<
     _$AppDatabase,
     $BooksTable,
-    Book,
+    BooksData,
     $$BooksTableFilterComposer,
     $$BooksTableOrderingComposer,
     $$BooksTableAnnotationComposer,
     $$BooksTableCreateCompanionBuilder,
     $$BooksTableUpdateCompanionBuilder,
-    (Book, $$BooksTableReferences),
-    Book,
+    (BooksData, $$BooksTableReferences),
+    BooksData,
     PrefetchHooks Function({bool bookIssuesRefs})> {
   $$BooksTableTableManager(_$AppDatabase db, $BooksTable table)
       : super(TableManagerState(
@@ -50372,7 +50420,8 @@ class $$BooksTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (bookIssuesRefs)
-                    await $_getPrefetchedData<Book, $BooksTable, BookIssue>(
+                    await $_getPrefetchedData<BooksData, $BooksTable,
+                            BookIssuesData>(
                         currentTable: table,
                         referencedTable:
                             $$BooksTableReferences._bookIssuesRefsTable(db),
@@ -50393,14 +50442,14 @@ class $$BooksTableTableManager extends RootTableManager<
 typedef $$BooksTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $BooksTable,
-    Book,
+    BooksData,
     $$BooksTableFilterComposer,
     $$BooksTableOrderingComposer,
     $$BooksTableAnnotationComposer,
     $$BooksTableCreateCompanionBuilder,
     $$BooksTableUpdateCompanionBuilder,
-    (Book, $$BooksTableReferences),
-    Book,
+    (BooksData, $$BooksTableReferences),
+    BooksData,
     PrefetchHooks Function({bool bookIssuesRefs})>;
 typedef $$BookIssuesTableCreateCompanionBuilder = BookIssuesCompanion Function({
   Value<int> id,
@@ -50430,7 +50479,7 @@ typedef $$BookIssuesTableUpdateCompanionBuilder = BookIssuesCompanion Function({
 });
 
 final class $$BookIssuesTableReferences
-    extends BaseReferences<_$AppDatabase, $BookIssuesTable, BookIssue> {
+    extends BaseReferences<_$AppDatabase, $BookIssuesTable, BookIssuesData> {
   $$BookIssuesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $BooksTable _bookIdTable(_$AppDatabase db) => db.books
@@ -50632,14 +50681,14 @@ class $$BookIssuesTableAnnotationComposer
 class $$BookIssuesTableTableManager extends RootTableManager<
     _$AppDatabase,
     $BookIssuesTable,
-    BookIssue,
+    BookIssuesData,
     $$BookIssuesTableFilterComposer,
     $$BookIssuesTableOrderingComposer,
     $$BookIssuesTableAnnotationComposer,
     $$BookIssuesTableCreateCompanionBuilder,
     $$BookIssuesTableUpdateCompanionBuilder,
-    (BookIssue, $$BookIssuesTableReferences),
-    BookIssue,
+    (BookIssuesData, $$BookIssuesTableReferences),
+    BookIssuesData,
     PrefetchHooks Function({bool bookId})> {
   $$BookIssuesTableTableManager(_$AppDatabase db, $BookIssuesTable table)
       : super(TableManagerState(
@@ -50750,14 +50799,14 @@ class $$BookIssuesTableTableManager extends RootTableManager<
 typedef $$BookIssuesTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $BookIssuesTable,
-    BookIssue,
+    BookIssuesData,
     $$BookIssuesTableFilterComposer,
     $$BookIssuesTableOrderingComposer,
     $$BookIssuesTableAnnotationComposer,
     $$BookIssuesTableCreateCompanionBuilder,
     $$BookIssuesTableUpdateCompanionBuilder,
-    (BookIssue, $$BookIssuesTableReferences),
-    BookIssue,
+    (BookIssuesData, $$BookIssuesTableReferences),
+    BookIssuesData,
     PrefetchHooks Function({bool bookId})>;
 typedef $$VehiclesTableCreateCompanionBuilder = VehiclesCompanion Function({
   Value<int> id,
@@ -50785,11 +50834,11 @@ typedef $$VehiclesTableUpdateCompanionBuilder = VehiclesCompanion Function({
 });
 
 final class $$VehiclesTableReferences
-    extends BaseReferences<_$AppDatabase, $VehiclesTable, Vehicle> {
+    extends BaseReferences<_$AppDatabase, $VehiclesTable, VehiclesData> {
   $$VehiclesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static MultiTypedResultKey<$TransportAllocationsTable,
-      List<TransportAllocation>> _transportAllocationsRefsTable(
+      List<TransportAllocationsData>> _transportAllocationsRefsTable(
           _$AppDatabase db) =>
       MultiTypedResultKey.fromTable(db.transportAllocations,
           aliasName: $_aliasNameGenerator(
@@ -50977,14 +51026,14 @@ class $$VehiclesTableAnnotationComposer
 class $$VehiclesTableTableManager extends RootTableManager<
     _$AppDatabase,
     $VehiclesTable,
-    Vehicle,
+    VehiclesData,
     $$VehiclesTableFilterComposer,
     $$VehiclesTableOrderingComposer,
     $$VehiclesTableAnnotationComposer,
     $$VehiclesTableCreateCompanionBuilder,
     $$VehiclesTableUpdateCompanionBuilder,
-    (Vehicle, $$VehiclesTableReferences),
-    Vehicle,
+    (VehiclesData, $$VehiclesTableReferences),
+    VehiclesData,
     PrefetchHooks Function({bool transportAllocationsRefs})> {
   $$VehiclesTableTableManager(_$AppDatabase db, $VehiclesTable table)
       : super(TableManagerState(
@@ -51058,8 +51107,8 @@ class $$VehiclesTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (transportAllocationsRefs)
-                    await $_getPrefetchedData<Vehicle, $VehiclesTable,
-                            TransportAllocation>(
+                    await $_getPrefetchedData<VehiclesData, $VehiclesTable,
+                            TransportAllocationsData>(
                         currentTable: table,
                         referencedTable: $$VehiclesTableReferences
                             ._transportAllocationsRefsTable(db),
@@ -51080,14 +51129,14 @@ class $$VehiclesTableTableManager extends RootTableManager<
 typedef $$VehiclesTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $VehiclesTable,
-    Vehicle,
+    VehiclesData,
     $$VehiclesTableFilterComposer,
     $$VehiclesTableOrderingComposer,
     $$VehiclesTableAnnotationComposer,
     $$VehiclesTableCreateCompanionBuilder,
     $$VehiclesTableUpdateCompanionBuilder,
-    (Vehicle, $$VehiclesTableReferences),
-    Vehicle,
+    (VehiclesData, $$VehiclesTableReferences),
+    VehiclesData,
     PrefetchHooks Function({bool transportAllocationsRefs})>;
 typedef $$RoutesTableCreateCompanionBuilder = RoutesCompanion Function({
   Value<int> id,
@@ -51107,10 +51156,10 @@ typedef $$RoutesTableUpdateCompanionBuilder = RoutesCompanion Function({
 });
 
 final class $$RoutesTableReferences
-    extends BaseReferences<_$AppDatabase, $RoutesTable, Route> {
+    extends BaseReferences<_$AppDatabase, $RoutesTable, RoutesData> {
   $$RoutesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$StopsTable, List<Stop>> _stopsRefsTable(
+  static MultiTypedResultKey<$StopsTable, List<StopsData>> _stopsRefsTable(
           _$AppDatabase db) =>
       MultiTypedResultKey.fromTable(db.stops,
           aliasName: $_aliasNameGenerator(db.routes.id, db.stops.routeId));
@@ -51125,7 +51174,7 @@ final class $$RoutesTableReferences
   }
 
   static MultiTypedResultKey<$TransportAllocationsTable,
-      List<TransportAllocation>> _transportAllocationsRefsTable(
+      List<TransportAllocationsData>> _transportAllocationsRefsTable(
           _$AppDatabase db) =>
       MultiTypedResultKey.fromTable(db.transportAllocations,
           aliasName: $_aliasNameGenerator(
@@ -51319,14 +51368,14 @@ class $$RoutesTableAnnotationComposer
 class $$RoutesTableTableManager extends RootTableManager<
     _$AppDatabase,
     $RoutesTable,
-    Route,
+    RoutesData,
     $$RoutesTableFilterComposer,
     $$RoutesTableOrderingComposer,
     $$RoutesTableAnnotationComposer,
     $$RoutesTableCreateCompanionBuilder,
     $$RoutesTableUpdateCompanionBuilder,
-    (Route, $$RoutesTableReferences),
-    Route,
+    (RoutesData, $$RoutesTableReferences),
+    RoutesData,
     PrefetchHooks Function({bool stopsRefs, bool transportAllocationsRefs})> {
   $$RoutesTableTableManager(_$AppDatabase db, $RoutesTable table)
       : super(TableManagerState(
@@ -51386,7 +51435,8 @@ class $$RoutesTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (stopsRefs)
-                    await $_getPrefetchedData<Route, $RoutesTable, Stop>(
+                    await $_getPrefetchedData<RoutesData, $RoutesTable,
+                            StopsData>(
                         currentTable: table,
                         referencedTable:
                             $$RoutesTableReferences._stopsRefsTable(db),
@@ -51397,8 +51447,8 @@ class $$RoutesTableTableManager extends RootTableManager<
                             referencedItems.where((e) => e.routeId == item.id),
                         typedResults: items),
                   if (transportAllocationsRefs)
-                    await $_getPrefetchedData<Route, $RoutesTable,
-                            TransportAllocation>(
+                    await $_getPrefetchedData<RoutesData, $RoutesTable,
+                            TransportAllocationsData>(
                         currentTable: table,
                         referencedTable: $$RoutesTableReferences
                             ._transportAllocationsRefsTable(db),
@@ -51419,14 +51469,14 @@ class $$RoutesTableTableManager extends RootTableManager<
 typedef $$RoutesTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $RoutesTable,
-    Route,
+    RoutesData,
     $$RoutesTableFilterComposer,
     $$RoutesTableOrderingComposer,
     $$RoutesTableAnnotationComposer,
     $$RoutesTableCreateCompanionBuilder,
     $$RoutesTableUpdateCompanionBuilder,
-    (Route, $$RoutesTableReferences),
-    Route,
+    (RoutesData, $$RoutesTableReferences),
+    RoutesData,
     PrefetchHooks Function({bool stopsRefs, bool transportAllocationsRefs})>;
 typedef $$StopsTableCreateCompanionBuilder = StopsCompanion Function({
   Value<int> id,
@@ -51448,7 +51498,7 @@ typedef $$StopsTableUpdateCompanionBuilder = StopsCompanion Function({
 });
 
 final class $$StopsTableReferences
-    extends BaseReferences<_$AppDatabase, $StopsTable, Stop> {
+    extends BaseReferences<_$AppDatabase, $StopsTable, StopsData> {
   $$StopsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $RoutesTable _routeIdTable(_$AppDatabase db) => db.routes
@@ -51466,7 +51516,7 @@ final class $$StopsTableReferences
   }
 
   static MultiTypedResultKey<$TransportAllocationsTable,
-      List<TransportAllocation>> _transportAllocationsRefsTable(
+      List<TransportAllocationsData>> _transportAllocationsRefsTable(
           _$AppDatabase db) =>
       MultiTypedResultKey.fromTable(db.transportAllocations,
           aliasName: $_aliasNameGenerator(
@@ -51677,14 +51727,14 @@ class $$StopsTableAnnotationComposer
 class $$StopsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $StopsTable,
-    Stop,
+    StopsData,
     $$StopsTableFilterComposer,
     $$StopsTableOrderingComposer,
     $$StopsTableAnnotationComposer,
     $$StopsTableCreateCompanionBuilder,
     $$StopsTableUpdateCompanionBuilder,
-    (Stop, $$StopsTableReferences),
-    Stop,
+    (StopsData, $$StopsTableReferences),
+    StopsData,
     PrefetchHooks Function({bool routeId, bool transportAllocationsRefs})> {
   $$StopsTableTableManager(_$AppDatabase db, $StopsTable table)
       : super(TableManagerState(
@@ -51771,8 +51821,8 @@ class $$StopsTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (transportAllocationsRefs)
-                    await $_getPrefetchedData<Stop, $StopsTable,
-                            TransportAllocation>(
+                    await $_getPrefetchedData<StopsData, $StopsTable,
+                            TransportAllocationsData>(
                         currentTable: table,
                         referencedTable: $$StopsTableReferences
                             ._transportAllocationsRefsTable(db),
@@ -51793,14 +51843,14 @@ class $$StopsTableTableManager extends RootTableManager<
 typedef $$StopsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $StopsTable,
-    Stop,
+    StopsData,
     $$StopsTableFilterComposer,
     $$StopsTableOrderingComposer,
     $$StopsTableAnnotationComposer,
     $$StopsTableCreateCompanionBuilder,
     $$StopsTableUpdateCompanionBuilder,
-    (Stop, $$StopsTableReferences),
-    Stop,
+    (StopsData, $$StopsTableReferences),
+    StopsData,
     PrefetchHooks Function({bool routeId, bool transportAllocationsRefs})>;
 typedef $$TransportAllocationsTableCreateCompanionBuilder
     = TransportAllocationsCompanion Function({
@@ -51828,7 +51878,7 @@ typedef $$TransportAllocationsTableUpdateCompanionBuilder
 });
 
 final class $$TransportAllocationsTableReferences extends BaseReferences<
-    _$AppDatabase, $TransportAllocationsTable, TransportAllocation> {
+    _$AppDatabase, $TransportAllocationsTable, TransportAllocationsData> {
   $$TransportAllocationsTableReferences(
       super.$_db, super.$_table, super.$_typedResult);
 
@@ -52210,14 +52260,14 @@ class $$TransportAllocationsTableAnnotationComposer
 class $$TransportAllocationsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $TransportAllocationsTable,
-    TransportAllocation,
+    TransportAllocationsData,
     $$TransportAllocationsTableFilterComposer,
     $$TransportAllocationsTableOrderingComposer,
     $$TransportAllocationsTableAnnotationComposer,
     $$TransportAllocationsTableCreateCompanionBuilder,
     $$TransportAllocationsTableUpdateCompanionBuilder,
-    (TransportAllocation, $$TransportAllocationsTableReferences),
-    TransportAllocation,
+    (TransportAllocationsData, $$TransportAllocationsTableReferences),
+    TransportAllocationsData,
     PrefetchHooks Function(
         {bool studentId, bool routeId, bool stopId, bool vehicleId})> {
   $$TransportAllocationsTableTableManager(
@@ -52363,14 +52413,14 @@ typedef $$TransportAllocationsTableProcessedTableManager
     = ProcessedTableManager<
         _$AppDatabase,
         $TransportAllocationsTable,
-        TransportAllocation,
+        TransportAllocationsData,
         $$TransportAllocationsTableFilterComposer,
         $$TransportAllocationsTableOrderingComposer,
         $$TransportAllocationsTableAnnotationComposer,
         $$TransportAllocationsTableCreateCompanionBuilder,
         $$TransportAllocationsTableUpdateCompanionBuilder,
-        (TransportAllocation, $$TransportAllocationsTableReferences),
-        TransportAllocation,
+        (TransportAllocationsData, $$TransportAllocationsTableReferences),
+        TransportAllocationsData,
         PrefetchHooks Function(
             {bool studentId, bool routeId, bool stopId, bool vehicleId})>;
 typedef $$RoomsTableCreateCompanionBuilder = RoomsCompanion Function({
@@ -52395,14 +52445,15 @@ typedef $$RoomsTableUpdateCompanionBuilder = RoomsCompanion Function({
 });
 
 final class $$RoomsTableReferences
-    extends BaseReferences<_$AppDatabase, $RoomsTable, Room> {
+    extends BaseReferences<_$AppDatabase, $RoomsTable, RoomsData> {
   $$RoomsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$HostelAllocationsTable, List<HostelAllocation>>
-      _hostelAllocationsRefsTable(_$AppDatabase db) =>
-          MultiTypedResultKey.fromTable(db.hostelAllocations,
-              aliasName: $_aliasNameGenerator(
-                  db.rooms.id, db.hostelAllocations.roomId));
+  static MultiTypedResultKey<$HostelAllocationsTable,
+      List<HostelAllocationsData>> _hostelAllocationsRefsTable(
+          _$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(db.hostelAllocations,
+          aliasName:
+              $_aliasNameGenerator(db.rooms.id, db.hostelAllocations.roomId));
 
   $$HostelAllocationsTableProcessedTableManager get hostelAllocationsRefs {
     final manager =
@@ -52564,14 +52615,14 @@ class $$RoomsTableAnnotationComposer
 class $$RoomsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $RoomsTable,
-    Room,
+    RoomsData,
     $$RoomsTableFilterComposer,
     $$RoomsTableOrderingComposer,
     $$RoomsTableAnnotationComposer,
     $$RoomsTableCreateCompanionBuilder,
     $$RoomsTableUpdateCompanionBuilder,
-    (Room, $$RoomsTableReferences),
-    Room,
+    (RoomsData, $$RoomsTableReferences),
+    RoomsData,
     PrefetchHooks Function({bool hostelAllocationsRefs})> {
   $$RoomsTableTableManager(_$AppDatabase db, $RoomsTable table)
       : super(TableManagerState(
@@ -52637,8 +52688,8 @@ class $$RoomsTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (hostelAllocationsRefs)
-                    await $_getPrefetchedData<Room, $RoomsTable,
-                            HostelAllocation>(
+                    await $_getPrefetchedData<RoomsData, $RoomsTable,
+                            HostelAllocationsData>(
                         currentTable: table,
                         referencedTable: $$RoomsTableReferences
                             ._hostelAllocationsRefsTable(db),
@@ -52659,14 +52710,14 @@ class $$RoomsTableTableManager extends RootTableManager<
 typedef $$RoomsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $RoomsTable,
-    Room,
+    RoomsData,
     $$RoomsTableFilterComposer,
     $$RoomsTableOrderingComposer,
     $$RoomsTableAnnotationComposer,
     $$RoomsTableCreateCompanionBuilder,
     $$RoomsTableUpdateCompanionBuilder,
-    (Room, $$RoomsTableReferences),
-    Room,
+    (RoomsData, $$RoomsTableReferences),
+    RoomsData,
     PrefetchHooks Function({bool hostelAllocationsRefs})>;
 typedef $$HostelAllocationsTableCreateCompanionBuilder
     = HostelAllocationsCompanion Function({
@@ -52692,7 +52743,7 @@ typedef $$HostelAllocationsTableUpdateCompanionBuilder
 });
 
 final class $$HostelAllocationsTableReferences extends BaseReferences<
-    _$AppDatabase, $HostelAllocationsTable, HostelAllocation> {
+    _$AppDatabase, $HostelAllocationsTable, HostelAllocationsData> {
   $$HostelAllocationsTableReferences(
       super.$_db, super.$_table, super.$_typedResult);
 
@@ -52934,14 +52985,14 @@ class $$HostelAllocationsTableAnnotationComposer
 class $$HostelAllocationsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $HostelAllocationsTable,
-    HostelAllocation,
+    HostelAllocationsData,
     $$HostelAllocationsTableFilterComposer,
     $$HostelAllocationsTableOrderingComposer,
     $$HostelAllocationsTableAnnotationComposer,
     $$HostelAllocationsTableCreateCompanionBuilder,
     $$HostelAllocationsTableUpdateCompanionBuilder,
-    (HostelAllocation, $$HostelAllocationsTableReferences),
-    HostelAllocation,
+    (HostelAllocationsData, $$HostelAllocationsTableReferences),
+    HostelAllocationsData,
     PrefetchHooks Function({bool studentId, bool roomId})> {
   $$HostelAllocationsTableTableManager(
       _$AppDatabase db, $HostelAllocationsTable table)
@@ -53053,14 +53104,14 @@ class $$HostelAllocationsTableTableManager extends RootTableManager<
 typedef $$HostelAllocationsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $HostelAllocationsTable,
-    HostelAllocation,
+    HostelAllocationsData,
     $$HostelAllocationsTableFilterComposer,
     $$HostelAllocationsTableOrderingComposer,
     $$HostelAllocationsTableAnnotationComposer,
     $$HostelAllocationsTableCreateCompanionBuilder,
     $$HostelAllocationsTableUpdateCompanionBuilder,
-    (HostelAllocation, $$HostelAllocationsTableReferences),
-    HostelAllocation,
+    (HostelAllocationsData, $$HostelAllocationsTableReferences),
+    HostelAllocationsData,
     PrefetchHooks Function({bool studentId, bool roomId})>;
 typedef $$GatePassesTableCreateCompanionBuilder = GatePassesCompanion Function({
   Value<int> id,
@@ -53399,10 +53450,10 @@ typedef $$ItemsTableUpdateCompanionBuilder = ItemsCompanion Function({
 });
 
 final class $$ItemsTableReferences
-    extends BaseReferences<_$AppDatabase, $ItemsTable, Item> {
+    extends BaseReferences<_$AppDatabase, $ItemsTable, ItemsData> {
   $$ItemsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$StockMovementsTable, List<StockMovement>>
+  static MultiTypedResultKey<$StockMovementsTable, List<StockMovementsData>>
       _stockMovementsRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.stockMovements,
               aliasName:
@@ -53575,14 +53626,14 @@ class $$ItemsTableAnnotationComposer
 class $$ItemsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $ItemsTable,
-    Item,
+    ItemsData,
     $$ItemsTableFilterComposer,
     $$ItemsTableOrderingComposer,
     $$ItemsTableAnnotationComposer,
     $$ItemsTableCreateCompanionBuilder,
     $$ItemsTableUpdateCompanionBuilder,
-    (Item, $$ItemsTableReferences),
-    Item,
+    (ItemsData, $$ItemsTableReferences),
+    ItemsData,
     PrefetchHooks Function({bool stockMovementsRefs})> {
   $$ItemsTableTableManager(_$AppDatabase db, $ItemsTable table)
       : super(TableManagerState(
@@ -53652,7 +53703,8 @@ class $$ItemsTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (stockMovementsRefs)
-                    await $_getPrefetchedData<Item, $ItemsTable, StockMovement>(
+                    await $_getPrefetchedData<ItemsData, $ItemsTable,
+                            StockMovementsData>(
                         currentTable: table,
                         referencedTable:
                             $$ItemsTableReferences._stockMovementsRefsTable(db),
@@ -53673,14 +53725,14 @@ class $$ItemsTableTableManager extends RootTableManager<
 typedef $$ItemsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $ItemsTable,
-    Item,
+    ItemsData,
     $$ItemsTableFilterComposer,
     $$ItemsTableOrderingComposer,
     $$ItemsTableAnnotationComposer,
     $$ItemsTableCreateCompanionBuilder,
     $$ItemsTableUpdateCompanionBuilder,
-    (Item, $$ItemsTableReferences),
-    Item,
+    (ItemsData, $$ItemsTableReferences),
+    ItemsData,
     PrefetchHooks Function({bool stockMovementsRefs})>;
 typedef $$StockMovementsTableCreateCompanionBuilder = StockMovementsCompanion
     Function({
@@ -53707,8 +53759,8 @@ typedef $$StockMovementsTableUpdateCompanionBuilder = StockMovementsCompanion
   Value<String?> party,
 });
 
-final class $$StockMovementsTableReferences
-    extends BaseReferences<_$AppDatabase, $StockMovementsTable, StockMovement> {
+final class $$StockMovementsTableReferences extends BaseReferences<
+    _$AppDatabase, $StockMovementsTable, StockMovementsData> {
   $$StockMovementsTableReferences(
       super.$_db, super.$_table, super.$_typedResult);
 
@@ -53894,14 +53946,14 @@ class $$StockMovementsTableAnnotationComposer
 class $$StockMovementsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $StockMovementsTable,
-    StockMovement,
+    StockMovementsData,
     $$StockMovementsTableFilterComposer,
     $$StockMovementsTableOrderingComposer,
     $$StockMovementsTableAnnotationComposer,
     $$StockMovementsTableCreateCompanionBuilder,
     $$StockMovementsTableUpdateCompanionBuilder,
-    (StockMovement, $$StockMovementsTableReferences),
-    StockMovement,
+    (StockMovementsData, $$StockMovementsTableReferences),
+    StockMovementsData,
     PrefetchHooks Function({bool itemId})> {
   $$StockMovementsTableTableManager(
       _$AppDatabase db, $StockMovementsTable table)
@@ -54005,14 +54057,14 @@ class $$StockMovementsTableTableManager extends RootTableManager<
 typedef $$StockMovementsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $StockMovementsTable,
-    StockMovement,
+    StockMovementsData,
     $$StockMovementsTableFilterComposer,
     $$StockMovementsTableOrderingComposer,
     $$StockMovementsTableAnnotationComposer,
     $$StockMovementsTableCreateCompanionBuilder,
     $$StockMovementsTableUpdateCompanionBuilder,
-    (StockMovement, $$StockMovementsTableReferences),
-    StockMovement,
+    (StockMovementsData, $$StockMovementsTableReferences),
+    StockMovementsData,
     PrefetchHooks Function({bool itemId})>;
 typedef $$AssetsTableCreateCompanionBuilder = AssetsCompanion Function({
   Value<int> id,
@@ -54130,14 +54182,14 @@ class $$AssetsTableAnnotationComposer
 class $$AssetsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $AssetsTable,
-    Asset,
+    AssetsData,
     $$AssetsTableFilterComposer,
     $$AssetsTableOrderingComposer,
     $$AssetsTableAnnotationComposer,
     $$AssetsTableCreateCompanionBuilder,
     $$AssetsTableUpdateCompanionBuilder,
-    (Asset, BaseReferences<_$AppDatabase, $AssetsTable, Asset>),
-    Asset,
+    (AssetsData, BaseReferences<_$AppDatabase, $AssetsTable, AssetsData>),
+    AssetsData,
     PrefetchHooks Function()> {
   $$AssetsTableTableManager(_$AppDatabase db, $AssetsTable table)
       : super(TableManagerState(
@@ -54195,14 +54247,14 @@ class $$AssetsTableTableManager extends RootTableManager<
 typedef $$AssetsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $AssetsTable,
-    Asset,
+    AssetsData,
     $$AssetsTableFilterComposer,
     $$AssetsTableOrderingComposer,
     $$AssetsTableAnnotationComposer,
     $$AssetsTableCreateCompanionBuilder,
     $$AssetsTableUpdateCompanionBuilder,
-    (Asset, BaseReferences<_$AppDatabase, $AssetsTable, Asset>),
-    Asset,
+    (AssetsData, BaseReferences<_$AppDatabase, $AssetsTable, AssetsData>),
+    AssetsData,
     PrefetchHooks Function()>;
 typedef $$NoticesTableCreateCompanionBuilder = NoticesCompanion Function({
   Value<int> id,
@@ -54226,10 +54278,10 @@ typedef $$NoticesTableUpdateCompanionBuilder = NoticesCompanion Function({
 });
 
 final class $$NoticesTableReferences
-    extends BaseReferences<_$AppDatabase, $NoticesTable, Notice> {
+    extends BaseReferences<_$AppDatabase, $NoticesTable, NoticesData> {
   $$NoticesTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
-  static MultiTypedResultKey<$MessageLogsTable, List<MessageLog>>
+  static MultiTypedResultKey<$MessageLogsTable, List<MessageLogsData>>
       _messageLogsRefsTable(_$AppDatabase db) =>
           MultiTypedResultKey.fromTable(db.messageLogs,
               aliasName:
@@ -54393,14 +54445,14 @@ class $$NoticesTableAnnotationComposer
 class $$NoticesTableTableManager extends RootTableManager<
     _$AppDatabase,
     $NoticesTable,
-    Notice,
+    NoticesData,
     $$NoticesTableFilterComposer,
     $$NoticesTableOrderingComposer,
     $$NoticesTableAnnotationComposer,
     $$NoticesTableCreateCompanionBuilder,
     $$NoticesTableUpdateCompanionBuilder,
-    (Notice, $$NoticesTableReferences),
-    Notice,
+    (NoticesData, $$NoticesTableReferences),
+    NoticesData,
     PrefetchHooks Function({bool messageLogsRefs})> {
   $$NoticesTableTableManager(_$AppDatabase db, $NoticesTable table)
       : super(TableManagerState(
@@ -54464,8 +54516,8 @@ class $$NoticesTableTableManager extends RootTableManager<
               getPrefetchedDataCallback: (items) async {
                 return [
                   if (messageLogsRefs)
-                    await $_getPrefetchedData<Notice, $NoticesTable,
-                            MessageLog>(
+                    await $_getPrefetchedData<NoticesData, $NoticesTable,
+                            MessageLogsData>(
                         currentTable: table,
                         referencedTable:
                             $$NoticesTableReferences._messageLogsRefsTable(db),
@@ -54486,14 +54538,14 @@ class $$NoticesTableTableManager extends RootTableManager<
 typedef $$NoticesTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $NoticesTable,
-    Notice,
+    NoticesData,
     $$NoticesTableFilterComposer,
     $$NoticesTableOrderingComposer,
     $$NoticesTableAnnotationComposer,
     $$NoticesTableCreateCompanionBuilder,
     $$NoticesTableUpdateCompanionBuilder,
-    (Notice, $$NoticesTableReferences),
-    Notice,
+    (NoticesData, $$NoticesTableReferences),
+    NoticesData,
     PrefetchHooks Function({bool messageLogsRefs})>;
 typedef $$MessageLogsTableCreateCompanionBuilder = MessageLogsCompanion
     Function({
@@ -54519,7 +54571,7 @@ typedef $$MessageLogsTableUpdateCompanionBuilder = MessageLogsCompanion
 });
 
 final class $$MessageLogsTableReferences
-    extends BaseReferences<_$AppDatabase, $MessageLogsTable, MessageLog> {
+    extends BaseReferences<_$AppDatabase, $MessageLogsTable, MessageLogsData> {
   $$MessageLogsTableReferences(super.$_db, super.$_table, super.$_typedResult);
 
   static $NoticesTable _noticeIdTable(_$AppDatabase db) =>
@@ -54695,14 +54747,14 @@ class $$MessageLogsTableAnnotationComposer
 class $$MessageLogsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $MessageLogsTable,
-    MessageLog,
+    MessageLogsData,
     $$MessageLogsTableFilterComposer,
     $$MessageLogsTableOrderingComposer,
     $$MessageLogsTableAnnotationComposer,
     $$MessageLogsTableCreateCompanionBuilder,
     $$MessageLogsTableUpdateCompanionBuilder,
-    (MessageLog, $$MessageLogsTableReferences),
-    MessageLog,
+    (MessageLogsData, $$MessageLogsTableReferences),
+    MessageLogsData,
     PrefetchHooks Function({bool noticeId})> {
   $$MessageLogsTableTableManager(_$AppDatabase db, $MessageLogsTable table)
       : super(TableManagerState(
@@ -54801,14 +54853,14 @@ class $$MessageLogsTableTableManager extends RootTableManager<
 typedef $$MessageLogsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $MessageLogsTable,
-    MessageLog,
+    MessageLogsData,
     $$MessageLogsTableFilterComposer,
     $$MessageLogsTableOrderingComposer,
     $$MessageLogsTableAnnotationComposer,
     $$MessageLogsTableCreateCompanionBuilder,
     $$MessageLogsTableUpdateCompanionBuilder,
-    (MessageLog, $$MessageLogsTableReferences),
-    MessageLog,
+    (MessageLogsData, $$MessageLogsTableReferences),
+    MessageLogsData,
     PrefetchHooks Function({bool noticeId})>;
 typedef $$PortalRequestsTableCreateCompanionBuilder = PortalRequestsCompanion
     Function({
@@ -54839,8 +54891,8 @@ typedef $$PortalRequestsTableUpdateCompanionBuilder = PortalRequestsCompanion
   Value<String?> attachment,
 });
 
-final class $$PortalRequestsTableReferences
-    extends BaseReferences<_$AppDatabase, $PortalRequestsTable, PortalRequest> {
+final class $$PortalRequestsTableReferences extends BaseReferences<
+    _$AppDatabase, $PortalRequestsTable, PortalRequestsData> {
   $$PortalRequestsTableReferences(
       super.$_db, super.$_table, super.$_typedResult);
 
@@ -55044,14 +55096,14 @@ class $$PortalRequestsTableAnnotationComposer
 class $$PortalRequestsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $PortalRequestsTable,
-    PortalRequest,
+    PortalRequestsData,
     $$PortalRequestsTableFilterComposer,
     $$PortalRequestsTableOrderingComposer,
     $$PortalRequestsTableAnnotationComposer,
     $$PortalRequestsTableCreateCompanionBuilder,
     $$PortalRequestsTableUpdateCompanionBuilder,
-    (PortalRequest, $$PortalRequestsTableReferences),
-    PortalRequest,
+    (PortalRequestsData, $$PortalRequestsTableReferences),
+    PortalRequestsData,
     PrefetchHooks Function({bool studentId})> {
   $$PortalRequestsTableTableManager(
       _$AppDatabase db, $PortalRequestsTable table)
@@ -55163,14 +55215,14 @@ class $$PortalRequestsTableTableManager extends RootTableManager<
 typedef $$PortalRequestsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $PortalRequestsTable,
-    PortalRequest,
+    PortalRequestsData,
     $$PortalRequestsTableFilterComposer,
     $$PortalRequestsTableOrderingComposer,
     $$PortalRequestsTableAnnotationComposer,
     $$PortalRequestsTableCreateCompanionBuilder,
     $$PortalRequestsTableUpdateCompanionBuilder,
-    (PortalRequest, $$PortalRequestsTableReferences),
-    PortalRequest,
+    (PortalRequestsData, $$PortalRequestsTableReferences),
+    PortalRequestsData,
     PrefetchHooks Function({bool studentId})>;
 typedef $$SavedReportsTableCreateCompanionBuilder = SavedReportsCompanion
     Function({
@@ -55312,17 +55364,17 @@ class $$SavedReportsTableAnnotationComposer
 class $$SavedReportsTableTableManager extends RootTableManager<
     _$AppDatabase,
     $SavedReportsTable,
-    SavedReport,
+    SavedReportsData,
     $$SavedReportsTableFilterComposer,
     $$SavedReportsTableOrderingComposer,
     $$SavedReportsTableAnnotationComposer,
     $$SavedReportsTableCreateCompanionBuilder,
     $$SavedReportsTableUpdateCompanionBuilder,
     (
-      SavedReport,
-      BaseReferences<_$AppDatabase, $SavedReportsTable, SavedReport>
+      SavedReportsData,
+      BaseReferences<_$AppDatabase, $SavedReportsTable, SavedReportsData>
     ),
-    SavedReport,
+    SavedReportsData,
     PrefetchHooks Function()> {
   $$SavedReportsTableTableManager(_$AppDatabase db, $SavedReportsTable table)
       : super(TableManagerState(
@@ -55388,17 +55440,17 @@ class $$SavedReportsTableTableManager extends RootTableManager<
 typedef $$SavedReportsTableProcessedTableManager = ProcessedTableManager<
     _$AppDatabase,
     $SavedReportsTable,
-    SavedReport,
+    SavedReportsData,
     $$SavedReportsTableFilterComposer,
     $$SavedReportsTableOrderingComposer,
     $$SavedReportsTableAnnotationComposer,
     $$SavedReportsTableCreateCompanionBuilder,
     $$SavedReportsTableUpdateCompanionBuilder,
     (
-      SavedReport,
-      BaseReferences<_$AppDatabase, $SavedReportsTable, SavedReport>
+      SavedReportsData,
+      BaseReferences<_$AppDatabase, $SavedReportsTable, SavedReportsData>
     ),
-    SavedReport,
+    SavedReportsData,
     PrefetchHooks Function()>;
 
 class $AppDatabaseManager {

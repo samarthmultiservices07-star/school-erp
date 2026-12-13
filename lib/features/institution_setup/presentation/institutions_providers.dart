@@ -3,6 +3,7 @@ import 'package:school_erp/core/error/result.dart';
 import 'package:school_erp/data/database/app_database.dart';
 import 'package:school_erp/features/institution_setup/data/institutions_repository.dart';
 import 'package:school_erp/features/institution_setup/domain/institution.dart';
+import 'package:school_erp/core/providers/app_providers.dart';
 
 /// Repository provider — real impl wired via ProviderScope override.
 final institutionsRepositoryProvider = Provider<InstitutionsRepository>((ref) {

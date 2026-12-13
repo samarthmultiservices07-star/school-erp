@@ -39,7 +39,7 @@ class AssignmentsRepositoryImpl implements AssignmentsRepository {
         subjectId: row.subjectId,
         instructions: row.instructions,
         fileUrl: row.fileUrl,
-        dueDate: row.dueDate,
+        dueDate: row.dueDate ?? DateTime.now(),
         institutionId: row.institutionId ?? 0,
       );
 
@@ -153,9 +153,9 @@ class AssignmentsRepositoryImpl implements AssignmentsRepository {
   Stream<List<Assignment>> watchAssignments({
     required int institutionId,
   }) {
-    return _db.select(_db.assignments)
+    return (_db.select(_db.assignments)
       ..where((t) => t.institutionId.equals(institutionId))
-      ..watch()
+      ).watch()
       .map((rows) => rows.map(_map).toList());
   }
 }

@@ -23,7 +23,7 @@ class _SubjectsListScreenState extends ConsumerState<SubjectsListScreen> {
   int _selectedClassId = 0;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final institutionId = int.tryParse(
       context.queryParameters['inst'] ?? "0",
     ) ??

@@ -1,8 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:school_erp/core/error/result.dart';
-import 'package:school_erp/data/database/app_database.dart';
+import 'package:school_erp/data/database/app_database.dart' hide Staff;
 import 'package:school_erp/features/staff/data/staff_repository.dart';
 import 'package:school_erp/features/staff/domain/staff.dart';
+import 'package:school_erp/core/providers/app_providers.dart';
 
 final staffRepositoryProvider = Provider<StaffRepository>((ref) { final db = ref.watch(appDatabaseProvider); return StaffRepositoryImpl(db); });
 

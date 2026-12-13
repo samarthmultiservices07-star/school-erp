@@ -128,9 +128,9 @@ class InstitutionsRepositoryImpl implements InstitutionsRepository {
   Stream<List<Institution>> watchInstitutions({
     required int institutionId,
   }) {
-    return _db.select(_db.institutions)
+    return (_db.select(_db.institutions)
       ..where((t) => t.institutionId.equals(institutionId))
-      ..watch()
+      ).watch()
       .map((rows) => rows.map(_map).toList());
   }
 }

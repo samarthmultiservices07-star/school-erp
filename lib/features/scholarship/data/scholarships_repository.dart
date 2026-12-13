@@ -53,8 +53,8 @@ class ScholarshipsRepositoryImpl implements ScholarshipsRepository {
         studentId: row.studentId,
         scholarshipId: row.scholarshipId,
         portalRef: row.portalRef,
-        amount: row.amount,
-        documents: row.documents,
+        amount: row.amount ?? 0,
+        documents: null,
         status: row.status,
         institutionId: row.institutionId ?? 0,
       );
@@ -162,7 +162,6 @@ class ScholarshipsRepositoryImpl implements ScholarshipsRepository {
                 scholarshipId: Value(app.scholarshipId),
                 portalRef: Value(app.portalRef),
                 amount: Value(app.amount),
-                documents: Value(app.documents),
                 status: Value(app.status),
                 institutionId: Value(app.institutionId),
                 createdBy: const Value(null),
@@ -204,9 +203,9 @@ class ScholarshipsRepositoryImpl implements ScholarshipsRepository {
   Stream<List<Scholarship>> watchSchemes({
     required int institutionId,
   }) {
-    return _db.select(_db.scholarships)
+    return (_db.select(_db.scholarships)
       ..where((t) => t.institutionId.equals(institutionId))
-      ..watch()
+      ).watch()
       .map((rows) => rows.map(_map).toList());
   }
 }

@@ -3,6 +3,7 @@ import 'package:school_erp/core/error/result.dart';
 import 'package:school_erp/data/database/app_database.dart';
 import 'package:school_erp/features/accounting/data/accounting_repository.dart';
 import 'package:school_erp/features/accounting/domain/accounting.dart';
+import 'package:school_erp/core/providers/app_providers.dart';
 
 final accountingRepositoryProvider = Provider<AccountingRepository>((ref) { final db = ref.watch(appDatabaseProvider); return AccountingRepositoryImpl(db); });
 

@@ -3,6 +3,7 @@ import 'package:school_erp/core/error/result.dart';
 import 'package:school_erp/data/database/app_database.dart';
 import 'package:school_erp/features/courses_semesters/data/courses_repository.dart';
 import 'package:school_erp/features/courses_semesters/domain/course.dart';
+import 'package:school_erp/core/providers/app_providers.dart';
 
 final coursesRepositoryProvider = Provider<CoursesRepository>((ref) { final db = ref.watch(appDatabaseProvider); return CoursesRepositoryImpl(db); });
 

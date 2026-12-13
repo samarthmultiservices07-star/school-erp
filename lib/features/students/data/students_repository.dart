@@ -87,7 +87,7 @@ class StudentsRepositoryImpl implements StudentsRepository {
                 fullName: Value(student.fullName),
                 gender: Value(student.gender),
                 dob: Value(student.dob),
-                divisionId: Value(student.divisionId),
+                divisionId: Value(student.divisionId ?? 0),
                 rollNo: Value(student.rollNo),
                 photoUrl: Value(student.photoUrl),
                 institutionId: Value(student.institutionId),
@@ -116,7 +116,7 @@ class StudentsRepositoryImpl implements StudentsRepository {
                 fullName: Value(student.fullName),
                 gender: Value(student.gender),
                 dob: Value(student.dob),
-                divisionId: Value(student.divisionId),
+                divisionId: Value(student.divisionId ?? 0),
                 rollNo: Value(student.rollNo),
                 photoUrl: Value(student.photoUrl),
                 updatedAt: Value(DateTime.now()),
@@ -131,9 +131,9 @@ class StudentsRepositoryImpl implements StudentsRepository {
 
   @override
   Stream<List<Student>> watchStudents({required int institutionId}) {
-    return _db.select(_db.students)
+    return (_db.select(_db.students)
       ..where((t) => t.institutionId.equals(institutionId))
-      ..watch()
+      ).watch()
       .map((rows) => rows.map(_map).toList());
   }
 }

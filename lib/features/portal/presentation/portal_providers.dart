@@ -3,6 +3,7 @@ import 'package:school_erp/core/error/result.dart';
 import 'package:school_erp/data/database/app_database.dart';
 import 'package:school_erp/features/portal/data/portal_repository.dart';
 import 'package:school_erp/features/portal/domain/portal.dart';
+import 'package:school_erp/core/providers/app_providers.dart';
 
 final portalRepositoryProvider = Provider<PortalRepository>((ref) { final db = ref.watch(appDatabaseProvider); return PortalRepositoryImpl(db); });
 

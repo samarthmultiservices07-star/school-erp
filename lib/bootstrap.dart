@@ -8,7 +8,7 @@ AppDatabase? _database;
 Future<AppDatabase> bootstrap() async {
   _database = AppDatabase();
   // Non-blocking warm-up: verify the connection can open.
-  await _database.customStatement('SELECT 1');
+  await _database!.customStatement('SELECT 1');
   if (kDebugMode) {
     debugPrint('bootstrap: AppDatabase opened');
   }

@@ -29,11 +29,12 @@ void _onFlutterError(FlutterErrorDetails details) {
   }
 }
 
-void _onPlatformError(Object error, StackTrace stack) {
+bool _onPlatformError(Object error, StackTrace stack) {
   // Recoverable failures surface as values; only bugs reach here.
   final message = error.toString();
   if (kDebugMode) {
     debugPrint('PlatformDispatcher error: $message');
     debugPrint('$stack');
   }
+  return true;
 }

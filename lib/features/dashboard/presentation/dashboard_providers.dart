@@ -3,6 +3,7 @@ import 'package:school_erp/core/error/result.dart';
 import 'package:school_erp/data/database/app_database.dart';
 import 'package:school_erp/features/dashboard/data/dashboard_repository.dart';
 import 'package:school_erp/features/dashboard/domain/dashboard.dart';
+import 'package:school_erp/core/providers/app_providers.dart';
 
 final dashboardRepositoryProvider = Provider<DashboardRepository>((ref) {
   final db = ref.watch(appDatabaseProvider);

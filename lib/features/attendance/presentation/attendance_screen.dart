@@ -27,7 +27,7 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
   DateTime _selectedDate = DateTime.now();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final institutionId = int.tryParse(
       context.queryParameters['inst'] ?? "0",
     ) ??
@@ -45,21 +45,21 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
     // Watch attendance records for division/date
     final attendanceAsync = ref.watch(
       attendanceNotifierProvider(
-        {
-          'institutionId': institutionId,
-          'divisionId': divisionId,
-          'date': _selectedDate,
-        },
+        (
+          institutionId: institutionId,
+          divisionId: divisionId,
+          date: _selectedDate,
+        ),
       ).select((s) => s.value),
     );
 
     final isLoading = ref.watch(
       attendanceNotifierProvider(
-        {
-          'institutionId': institutionId,
-          'divisionId': divisionId,
-          'date': _selectedDate,
-        },
+        (
+          institutionId: institutionId,
+          divisionId: divisionId,
+          date: _selectedDate,
+        ),
       ).select((s) => s.isLoading),
     );
 
@@ -123,11 +123,11 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
                             setState(() => _selectedDate = picked);
                             ref.invalidate(
                               attendanceNotifierProvider(
-                                {
-                                  'institutionId': institutionId,
-                                  'divisionId': divisionId,
-                                  'date': picked,
-                                },
+                                (
+                                  institutionId: institutionId,
+                                  divisionId: divisionId,
+                                  date: picked,
+                                ),
                               ),
                             );
                             _statusByStudent.clear();
@@ -208,11 +208,11 @@ class _AttendanceScreenState extends ConsumerState<AttendanceScreen> {
         );
         ref.invalidate(
           attendanceNotifierProvider(
-            {
-              'institutionId': institutionId,
-              'divisionId': divisionId,
-              'date': _selectedDate,
-            },
+            (
+              institutionId: institutionId,
+              divisionId: divisionId,
+              date: _selectedDate,
+            ),
           ),
         );
       },

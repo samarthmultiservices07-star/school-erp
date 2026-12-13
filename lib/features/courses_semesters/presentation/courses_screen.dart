@@ -17,7 +17,7 @@ class CoursesScreen extends ConsumerWidget {
     final loading = ref.watch(coursesNotifierProvider(inst).select((s) => s.isLoading));
     return Scaffold(
       appBar: AppBar(title: const Text('Courses, Semesters & Credits'), centerTitle: false, actions: [IconButton(icon: const Icon(Icons.add), onPressed: () => context.push('/courses/new'), tooltip: 'New course')]),
-      body: SafeArea(child: loading ? const Center(child: CircularProgressIndicator()) : ListView.builder(itemCount: courses?.length ?? 0, itemBuilder: (c, i) { final x = courses![i]; return ListTile(leading: const Icon(Icons.school), title: Text(x.name), subtitle: Text('Semesters: ${x.semesterCount}'), trailing: const Icon(Icons.chevron_right), onTap: () => context.push('/courses/${x.id}')); }))),
+      body: SafeArea(child: loading ? const Center(child: CircularProgressIndicator()) : ListView.builder(itemCount: courses?.length ?? 0, itemBuilder: (c, i) { final x = courses![i]; return ListTile(leading: const Icon(Icons.school), title: Text(x.name), subtitle: Text('Semesters: ${x.semesterCount}'), trailing: const Icon(Icons.chevron_right), onTap: () => context.push('/courses/${x.id}')); })),
       floatingActionButton: FloatingActionButton(onPressed: () => context.push('/courses/new'), child: const Icon(Icons.add)),
     );
   }

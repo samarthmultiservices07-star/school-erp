@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 /// Measured design tokens. All raw values live here — nothing else uses hex
 /// literals, BorderRadius, Duration, or font sizes directly.
 class AppRadius {
@@ -16,13 +18,13 @@ class AppSpacing {
   static const double lg = 24;
   static const double xl = 32;
 
-  static const EdgeInsetsGeometry buttonPadding =
+  static const EdgeInsets buttonPadding =
       EdgeInsets.symmetric(vertical: 12, horizontal: 16);
-  static const EdgeInsetsGeometry inputContentPadding =
+  static const EdgeInsets inputContentPadding =
       EdgeInsets.symmetric(vertical: 14, horizontal: 16);
-  static const EdgeInsetsGeometry pagePadding =
+  static const EdgeInsetsDirectional pagePadding =
       EdgeInsetsDirectional.all(16);
-  static const EdgeInsetsGeometry cardPadding =
+  static const EdgeInsetsDirectional cardPadding =
       EdgeInsetsDirectional.all(16);
 }
 

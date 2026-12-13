@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:school_erp/features/timetable/presentation/timetable_screen.dart';
 

@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 /// Base class for all recoverable, typed failures.
 ///
 /// Each concrete failure carries a stable [code] and typed [params] (never a
@@ -16,7 +17,7 @@ sealed class Failure implements Exception {
   });
 
   /// Human-readable message for the current locale (filled in by the UI layer).
-  String message(BuildContext context);
+  String message(BuildContext context) => code;
 
   @override
   String toString() => 'Failure($code${params.isEmpty ? '' : ' $params'})';

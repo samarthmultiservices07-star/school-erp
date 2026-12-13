@@ -3,6 +3,7 @@ import 'package:school_erp/core/error/result.dart';
 import 'package:school_erp/data/database/app_database.dart';
 import 'package:school_erp/features/notices/data/notices_repository.dart';
 import 'package:school_erp/features/notices/domain/notice.dart';
+import 'package:school_erp/core/providers/app_providers.dart';
 
 final noticesRepositoryProvider = Provider<NoticesRepository>((ref) { final db = ref.watch(appDatabaseProvider); return NoticesRepositoryImpl(db); });
 

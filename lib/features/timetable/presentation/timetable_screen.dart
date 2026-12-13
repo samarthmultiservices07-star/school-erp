@@ -32,7 +32,7 @@ class _TimetableScreenState extends ConsumerState<TimetableScreen> {
   final int _periods = 8;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final institutionId = int.tryParse(
       context.queryParameters['inst'] ?? "0",
     ) ??
@@ -51,7 +51,10 @@ class _TimetableScreenState extends ConsumerState<TimetableScreen> {
 
     // Index slots by (weekday, period)
     final Map<String, TimetableSlot> byCell = {};
-    for (final s in slots ?? []) {
+    final slotList = slots is List<TimetableSlot>
+        ? slots
+        : const <TimetableSlot>[];
+    for (final s in slotList) {
       byCell['${s.weekday}|${s.periodNo}'] = s;
     }
 
@@ -89,7 +92,7 @@ class _TimetableScreenState extends ConsumerState<TimetableScreen> {
                   ? const Center(child: CircularProgressIndicator())
                   : GridView.builder(
                       padding: AppSpacing.cardPadding,
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: _periods + 1,
                         childAspectRatio: 1.6,
                         crossAxisSpacing: 4,

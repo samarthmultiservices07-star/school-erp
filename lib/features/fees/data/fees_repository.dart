@@ -34,9 +34,9 @@ class FeesRepositoryImpl implements FeesRepository {
         id: row.id,
         studentId: row.studentId,
         feeStructureId: row.feeStructureId,
-        installmentNo: row.installmentNo,
-        dueDate: row.dueDate,
-        amount: row.amount,
+        installmentNo: row.installmentNo ?? 0,
+        dueDate: row.dueDate ?? DateTime.now(),
+        amount: row.amount ?? 0,
         amountPaid: row.amountPaid,
         institutionId: row.institutionId ?? 0,
       );
@@ -44,14 +44,14 @@ class FeesRepositoryImpl implements FeesRepository {
   FeeReceipt _mapReceipt(FeeReceiptsData row) => FeeReceipt(
         id: row.id,
         studentId: row.studentId,
-        feeHead: row.feeHead,
-        classId: row.classId,
-        installmentNo: row.installmentNo,
-        dueDate: row.dueDate,
-        amountPaid: row.amountPaid,
+        feeHead: row.payMode,
+        classId: 0,
+        installmentNo: 0,
+        dueDate: row.paidAt ?? DateTime.now(),
+        amountPaid: row.amountPaid ?? 0,
         payMode: row.payMode,
         refNo: row.refNo,
-        paidAt: row.paidAt,
+        paidAt: row.paidAt ?? DateTime.now(),
         institutionId: row.institutionId ?? 0,
       );
 
@@ -139,9 +139,9 @@ class FeesRepositoryImpl implements FeesRepository {
   Stream<List<FeeDue>> watchDues({
     required int institutionId,
   }) {
-    return _db.select(_db.feeDues)
+    return (_db.select(_db.feeDues)
       ..where((t) => t.institutionId.equals(institutionId))
-      ..watch()
+      ).watch()
       .map((rows) => rows.map(_mapDue).toList());
   }
 }

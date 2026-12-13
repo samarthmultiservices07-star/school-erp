@@ -78,7 +78,7 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: _kLight,
       scaffoldBackgroundColor: _kLight.background,
-      cardTheme: const CardTheme(
+      cardTheme: const CardThemeData(
         color: Colors.white,
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -135,7 +135,7 @@ class AppTheme {
       useMaterial3: true,
       colorScheme: _kDark,
       scaffoldBackgroundColor: _kDark.background,
-      cardTheme: const CardTheme(
+      cardTheme: const CardThemeData(
         color: Color(0xFF1C1D20),
         elevation: 0,
         shape: RoundedRectangleBorder(

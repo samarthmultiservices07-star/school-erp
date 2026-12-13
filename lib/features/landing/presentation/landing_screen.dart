@@ -78,7 +78,7 @@ class LandingScreen extends ConsumerWidget {
                     spacing: 12,
                     runSpacing: 12,
                     children: const [
-                      _FeatureChip(icon: Icons.attendance, label: 'Attendance'),
+                      _FeatureChip(icon: Icons.event_available, label: 'Attendance'),
                       _FeatureChip(icon: Icons.payment, label: 'Fees'),
                       _FeatureChip(icon: Icons.assignment, label: 'Exams'),
                       _FeatureChip(icon: Icons.event_available, label: 'Timetable'),

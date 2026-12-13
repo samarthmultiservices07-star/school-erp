@@ -139,9 +139,9 @@ class AdmissionsRepositoryImpl implements AdmissionsRepository {
   Stream<List<Admission>> watchAdmissions({
     required int institutionId,
   }) {
-    return _db.select(_db.admissions)
+    return (_db.select(_db.admissions)
       ..where((t) => t.institutionId.equals(institutionId))
-      ..watch()
+      ).watch()
       .map((rows) => rows.map(_map).toList());
   }
 }

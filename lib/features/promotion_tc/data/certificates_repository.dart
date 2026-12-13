@@ -33,7 +33,7 @@ class CertificatesRepositoryImpl implements CertificatesRepository {
         studentId: row.studentId,
         certType: row.certType,
         certNo: row.certNo,
-        issueDate: row.issueDate,
+        issueDate: row.issueDate ?? DateTime.now(),
         reason: row.reason,
         nextClassId: row.nextClassId,
         institutionId: row.institutionId ?? 0,
@@ -130,9 +130,9 @@ class CertificatesRepositoryImpl implements CertificatesRepository {
   Stream<List<Certificate>> watchCertificates({
     required int institutionId,
   }) {
-    return _db.select(_db.certificates)
+    return (_db.select(_db.certificates)
       ..where((t) => t.institutionId.equals(institutionId))
-      ..watch()
+      ).watch()
       .map((rows) => rows.map(_map).toList());
   }
 }

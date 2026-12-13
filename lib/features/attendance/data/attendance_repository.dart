@@ -42,7 +42,7 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
         id: row.id,
         studentId: row.studentId,
         divisionId: row.divisionId,
-        attDate: row.attDate,
+        attDate: row.attDate ?? DateTime.now(),
         periodNo: row.periodNo,
         status: row.status,
         remark: row.remark,
@@ -62,7 +62,7 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
             ..where((t) => t.institutionId.equals(institutionId))
             ..where((t) => t.divisionId.equals(divisionId))
             ..where((t) => t.attDate.isBiggerOrEqualValue(start))
-            ..where((t) => t.attDate.isSmallerValue(end)))
+            ..where((t) => t.attDate.isSmallerThanValue(end)))
           .get();
       return Ok(rows.map(_map).toList());
     } on Exception catch (e) {
@@ -105,7 +105,7 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
               ..where((t) => t.institutionId.equals(institutionId))
               ..where((t) => t.divisionId.equals(divisionId))
               ..where((t) => t.attDate.isBiggerOrEqualValue(start))
-              ..where((t) => t.attDate.isSmallerValue(end)))
+              ..where((t) => t.attDate.isSmallerThanValue(end)))
             .go();
 
         for (final entry in statusByStudentId.entries) {
@@ -139,12 +139,12 @@ class AttendanceRepositoryImpl implements AttendanceRepository {
   }) {
     final start = DateTime(date.year, date.month, date.day);
     final end = start.add(const Duration(days: 1));
-    return _db.select(_db.studentAttendance)
+    return (_db.select(_db.studentAttendance)
       ..where((t) => t.institutionId.equals(institutionId))
       ..where((t) => t.divisionId.equals(divisionId))
       ..where((t) => t.attDate.isBiggerOrEqualValue(start))
-      ..where((t) => t.attDate.isSmallerValue(end))
-      ..watch()
+      ..where((t) => t.attDate.isSmallerThanValue(end))
+      ).watch()
       .map((rows) => rows.map(_map).toList());
   }
 }

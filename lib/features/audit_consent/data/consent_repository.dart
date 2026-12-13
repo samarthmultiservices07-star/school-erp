@@ -137,9 +137,9 @@ class ConsentRepositoryImpl implements ConsentRepository {
   Stream<List<Consent>> watchConsents({
     required int institutionId,
   }) {
-    return _db.select(_db.consents)
+    return (_db.select(_db.consents)
       ..where((t) => t.institutionId.equals(institutionId))
-      ..watch()
+      ).watch()
       .map((rows) => rows.map(_map).toList());
   }
 
@@ -157,6 +157,6 @@ class ConsentRepositoryImpl implements ConsentRepository {
     if (to != null) {
       sel = sel..where((t) => t.createdAt.isSmallerOrEqualValue(to));
     }
-    return sel.watch().map((rows) => rows.toMap());
+    return sel.watch().map((rows) => rows.map((r) => Map<String, Object?>.from(r.toJson())).toList());
   }
 }

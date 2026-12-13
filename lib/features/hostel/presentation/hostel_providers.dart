@@ -3,6 +3,7 @@ import 'package:school_erp/core/error/result.dart';
 import 'package:school_erp/data/database/app_database.dart';
 import 'package:school_erp/features/hostel/data/hostel_repository.dart';
 import 'package:school_erp/features/hostel/domain/hostel.dart';
+import 'package:school_erp/core/providers/app_providers.dart';
 
 final hostelRepositoryProvider = Provider<HostelRepository>((ref) { final db = ref.watch(appDatabaseProvider); return HostelRepositoryImpl(db); });
 

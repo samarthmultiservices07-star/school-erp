@@ -3,6 +3,7 @@ import 'package:school_erp/core/error/result.dart';
 import 'package:school_erp/data/database/app_database.dart';
 import 'package:school_erp/features/audit_consent/data/consent_repository.dart';
 import 'package:school_erp/features/audit_consent/domain/consent.dart';
+import 'package:school_erp/core/providers/app_providers.dart';
 
 /// Repository provider — real impl wired via ProviderScope override.
 final consentRepositoryProvider = Provider<ConsentRepository>((ref) {

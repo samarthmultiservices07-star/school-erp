@@ -3,6 +3,7 @@ import 'package:school_erp/core/error/result.dart';
 import 'package:school_erp/data/database/app_database.dart';
 import 'package:school_erp/features/attendance/data/attendance_repository.dart';
 import 'package:school_erp/features/attendance/domain/attendance.dart';
+import 'package:school_erp/core/providers/app_providers.dart';
 
 /// Repository provider — real impl wired via ProviderScope override.
 final attendanceRepositoryProvider = Provider<AttendanceRepository>((ref) {
@@ -12,9 +13,7 @@ final attendanceRepositoryProvider = Provider<AttendanceRepository>((ref) {
 
 /// Notifier for the attendance screen. Holds [AttendanceState].
 class AttendanceNotifier extends StateNotifier<AsyncValue<List<StudentAttendanceRecord>>> {
-  AttendanceNotifier(this._repo) : super(const AsyncValue.loading()) {
-    load();
-  }
+  AttendanceNotifier(this._repo) : super(const AsyncValue.loading());
 
   final AttendanceRepository _repo;
   int _institutionId = 0;
