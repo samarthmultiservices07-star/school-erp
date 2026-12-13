@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:school_erp/data/database/app_database.dart';
+import 'package:school_erp/features/auth/data/auth_repository.dart';
+import 'package:school_erp/features/auth/presentation/session_gate.dart';
 
 AppDatabase? _database;
 
@@ -7,8 +9,9 @@ AppDatabase? _database;
 /// paints with dependencies already in place. Warm-up is non-blocking.
 Future<AppDatabase> bootstrap() async {
   _database = AppDatabase();
-  // Non-blocking warm-up: verify the connection can open.
   await _database!.customStatement('SELECT 1');
+  final session = await AuthRepositoryImpl(_database!).currentSession();
+  sessionGate.apply(session);
   if (kDebugMode) {
     debugPrint('bootstrap: AppDatabase opened');
   }

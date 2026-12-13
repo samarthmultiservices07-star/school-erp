@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:go_router/go_router.dart';
@@ -8,6 +7,10 @@ import 'package:school_erp/features/admission/presentation/admissions_router.dar
 import 'package:school_erp/features/audit_consent/presentation/consents_router.dart';
 import 'package:school_erp/features/attendance/presentation/attendance_router.dart';
 import 'package:school_erp/features/auth/presentation/login_screen.dart';
+import 'package:school_erp/features/auth/presentation/onboarding_screen.dart';
+import 'package:school_erp/features/auth/presentation/pin_screen.dart';
+import 'package:school_erp/features/auth/presentation/session_gate.dart';
+import 'package:school_erp/features/auth/presentation/signup_screen.dart';
 import 'package:school_erp/features/landing/presentation/landing_router.dart';
 import 'package:school_erp/features/exams/presentation/exams_router.dart';
 import 'package:school_erp/features/fees/presentation/fees_router.dart';
@@ -34,12 +37,8 @@ import 'package:school_erp/features/store_inventory/presentation/store_router.da
 /// App-wide GoRouter. Identity is carried in path params, never state.extra.
 final GoRouter appRouter = GoRouter(
   initialLocation: '/',
-  redirect: (context, state) {
-    // Auth gate: keep on login unless already at login.
-    final isLoggingIn = state.matchedLocation == '/login';
-    final isLanding = state.matchedLocation == '/';
-    return isLoggingIn || isLanding ? null : '/login';
-  },
+  refreshListenable: sessionGate,
+  redirect: (context, state) => sessionGate.redirect(state.uri.path),
   errorBuilder: (context, state) => const Scaffold(
     body: Center(child: Text('Route not found')),
   ),
@@ -48,6 +47,21 @@ final GoRouter appRouter = GoRouter(
       path: '/login',
       name: 'login',
       builder: (context, state) => const LoginScreen(),
+    ),
+    GoRoute(
+      path: '/signup',
+      name: 'signup',
+      builder: (context, state) => const SignupScreen(),
+    ),
+    GoRoute(
+      path: '/pin',
+      name: 'pin',
+      builder: (context, state) => const PinScreen(),
+    ),
+    GoRoute(
+      path: '/onboarding',
+      name: 'onboarding',
+      builder: (context, state) => const OnboardingScreen(),
     ),
     ...landingRoutes,
     ...studentsRoutes,
@@ -74,8 +88,6 @@ final GoRouter appRouter = GoRouter(
     ...transportRoutes,
     ...hostelRoutes,
     ...storeRoutes,
-    // Shell routes for remaining feature modules are registered in
-    // lib/features/<module>/presentation/<module>_router.dart and merged here.
   ],
 );
 
@@ -84,7 +96,6 @@ class SchoolErpApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // Theme mode read before first paint (see bootstrap).
     return MaterialApp.router(
       title: 'School & College ERP',
       routerConfig: appRouter,
